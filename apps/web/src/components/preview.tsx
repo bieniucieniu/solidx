@@ -1,3 +1,4 @@
+import FileCode from "@lucide/solid/icons/file-code";
 import {
   cn,
   CodeBlock,
@@ -16,6 +17,7 @@ import {
 } from "@solidx/kit/m3";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
+import { pageEnter, sectionTitle } from "~/components/layout";
 
 export function Preview(props: { children?: JSX.Element; class?: string }) {
   return (
@@ -59,10 +61,10 @@ export function DocsPage(props: {
   children: JSX.Element;
 }) {
   return (
-    <article class="space-y-6">
+    <article class={["space-y-6", pageEnter]}>
       <header class="space-y-2">
-        <h1 class="typescale-headline-medium text-on-surface">{props.title}</h1>
-        <p class="typescale-body-large text-on-surface-variant">{props.description}</p>
+        <h1 class={sectionTitle}>{props.title}</h1>
+        <p class="text-sm leading-relaxed">{props.description}</p>
       </header>
       <Show
         when={props.source}
@@ -89,25 +91,6 @@ export function DocsPage(props: {
   );
 }
 
-function FileCodeIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-      <path d="m10 13-2 2 2 2" />
-      <path d="m14 17 2-2-2-2" />
-    </svg>
-  );
-}
-
 /** A highlighted, copyable code sample with a title bar. */
 export function CodeExample(props: {
   code: string;
@@ -124,7 +107,7 @@ export function CodeExample(props: {
     <CodeBlock class={props.class}>
       <CodeBlockHeader>
         <CodeBlockTitle>
-          <FileCodeIcon />
+          <FileCode />
           {props.title ?? "Usage"}
         </CodeBlockTitle>
         <CodeBlockActions>

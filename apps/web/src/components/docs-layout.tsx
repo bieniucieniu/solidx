@@ -1,23 +1,28 @@
 import type { JSX } from "@solidjs/web";
-import { type PackageId, sidebars } from "~/nav";
-import { SidebarNav } from "./nav";
+import { For } from "solid-js";
+import { quietLink } from "~/components/links";
+import { type PackageId, packages, sidebars } from "~/nav";
 
 /**
- * M3 fixed-and-flexible layout: from the expanded breakpoint the package's pages sit in a fixed
- * pane beside the rail, and the page fills the flexible pane. Below it they move to the modal
- * drawer behind the app bar's menu button.
+ * A package's pages as a row of links above the page. It wraps from the small breakpoint and
+ * scrolls sideways below it.
  */
 export function DocsLayout(props: { pkg: PackageId; children: JSX.Element }) {
   return (
-    <>
-      <aside class="m3-chrome fixed top-0 bottom-0 left-24 z-20 hidden w-70 overflow-y-auto bg-surface expanded:block large:w-90">
-        <SidebarNav items={sidebars[props.pkg]} />
-      </aside>
-      <div class="expanded:pl-70 large:pl-90">
-        <div class="mx-auto w-full max-w-5xl min-w-0 px-4 pt-2 pb-8 medium:px-6">
-          {props.children}
-        </div>
-      </div>
-    </>
+    <div class="flex flex-col gap-8">
+      <nav
+        aria-label={`${packages.find((item) => item.id === props.pkg)?.title ?? props.pkg} pages`}
+        class="flex gap-x-4 gap-y-1 overflow-x-auto py-1 text-xs whitespace-nowrap sm:flex-wrap"
+      >
+        <For each={sidebars[props.pkg]}>
+          {(item) => (
+            <a href={item.href} class={quietLink}>
+              {item.title}
+            </a>
+          )}
+        </For>
+      </nav>
+      <main class="min-w-0">{props.children}</main>
+    </div>
   );
 }

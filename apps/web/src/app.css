@@ -1,39 +1,25 @@
 /* The ui theme declares `@layer ui-sdk;` first and imports Tailwind. */
 @import "@solidx/kit/ui/theme.css";
 @import "@solidx/kit/m3/tokens.css";
+@import "./theme.css";
 @source ".";
 @source "../../../packages/kit/src";
 
-:root {
-  --header-height: 4rem;
-}
-
 @layer base {
-  /* The M3 window background, over the ui theme's body colors. */
-  html,
-  body {
-    background: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface);
-  }
-
-  html.dark {
-    color-scheme: dark;
+  /* Keep the scrollbar's space on short pages, so the column doesn't jump between pages. */
+  html {
+    scrollbar-gutter: stable;
   }
 
   body {
+    /* Transparent, so the checker on <html> (theme.css) shows. */
+    background: transparent;
+    color: var(--foreground);
     margin: 0;
     min-height: 100vh;
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
-}
-
-/*
- * The app chrome (app bar, rail, navigation bar) is M3 on every page. `data-m3` would switch
- * primary / secondary to M3 for the whole page, including the ui demos, so map them here only.
- */
-.m3-chrome {
-  --primary: var(--md-sys-color-primary);
-  --secondary: var(--md-sys-color-secondary);
 }
 
 .tiptap-editor {
