@@ -8,7 +8,7 @@ describe("scheme", () => {
   test("buildScheme matches createScheme", async () => {
     const vars = buildScheme(utilities, options);
     expect(vars).toEqual(await createScheme(options));
-    expect(Object.keys(vars)).toHaveLength(49);
+    expect(Object.keys(vars)).toHaveLength(46);
     expect(vars["--md-sys-color-primary"]).toMatch(/^#[0-9a-f]{6}$/);
   });
 

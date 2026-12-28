@@ -113,3 +113,5 @@ devenv.local.nix
 
 # Vitest browser failure attachments
 .vitest-attachments
+/.claude
+/.DS_Store
