@@ -1,7 +1,7 @@
 import { render } from "@solidjs/testing-library";
 import { describe, expect, test, vi } from "vite-plus/test";
-import { MarkViewContent, SolidMarkViewContext } from "#kit/lib/tiptap/SolidMarkViewRenderer";
-import { SolidNodeViewContext } from "#kit/lib/tiptap/useSolidNodeView";
+import { MarkViewContent, SolidMarkViewContext } from "@/lib/tiptap/SolidMarkViewRenderer";
+import { SolidNodeViewContext } from "@/lib/tiptap/useSolidNodeView";
 import { NodeViewContent } from "./NodeViewContent";
 
 // The content elements hand themselves to the renderer through a context ref. A ref from the

@@ -9,7 +9,7 @@ import {
   sameMotionValues,
   stripTarget,
   transitionFor,
-} from "#kit/lib/utils/motion/resolve";
+} from "@/lib/utils/motion/resolve";
 import type {
   AnimationControls,
   AnimationRunner,

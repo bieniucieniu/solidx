@@ -4,6 +4,9 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 export default defineConfig({
   plugins: [solid()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   // One copy of @ui-sdk/core for the app and @ui-sdk/solid.
   optimizeDeps: {
     exclude: ["@ui-sdk/core"],
@@ -16,7 +19,7 @@ export default defineConfig({
       dts: true,
       unbundle: true,
       deps: {
-        neverBundle: [/^[^./#]/],
+        neverBundle: [/^(?!@\/)[^./]/],
       },
       platform: "browser",
       entry: {
@@ -37,7 +40,7 @@ export default defineConfig({
       dts: true,
       unbundle: true,
       deps: {
-        neverBundle: [/^[^./#]/],
+        neverBundle: [/^(?!@\/)[^./]/],
       },
       platform: "node",
       entry: { vite: "src/vite/m3-scheme.ts" },

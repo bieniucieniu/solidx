@@ -15,7 +15,7 @@
     "isolatedModules": true,
     "rewriteRelativeImportExtensions": true,
     "paths": {
-      "#kit/*": ["./src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src"]

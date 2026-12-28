@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
-import { type ClassValue, cn } from "#kit/lib/utils";
+import { type ClassValue, cn } from "@/lib/utils";
 
 const badgeVariantClasses = {
   default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",

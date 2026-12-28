@@ -1,5 +1,5 @@
 import { type Accessor, createMemo, createSignal, onCleanup } from "solid-js";
-import { CONTEXT_MENU_SEPARATOR, getLangCode, subscribeLangCode, t } from "#ex/core";
+import { CONTEXT_MENU_SEPARATOR, getLangCode, subscribeLangCode, t } from "@ex/core";
 import type {
   Action,
   ActionName,
@@ -8,19 +8,19 @@ import type {
   ExcalidrawImperativeAPI,
   PrimitiveAtom,
   ToolType,
-} from "#ex/core";
-import { editorJotaiStore } from "#ex/core/editor-jotai";
-import { getShortcutFromShortcutName, type ShortcutName } from "#ex/core/actions/shortcuts";
+} from "@ex/core";
+import { editorJotaiStore } from "@ex/core/editor-jotai";
+import { getShortcutFromShortcutName, type ShortcutName } from "@ex/core/actions/shortcuts";
 import {
   PROPERTIES,
   type PropertyDescriptor,
   type PropertyName,
   type PropertyValue,
-} from "#ex/core/actions/propertyValues";
-import { cursorHintAtom } from "#ex/core/components/CursorHint";
-import type { ShapeActionPredicates } from "#ex/core/components/shapeActionPredicates";
-import { cleanAppStateForExport } from "#ex/core/appState";
-import { exportScene } from "#ex/core/scene/export";
+} from "@ex/core/actions/propertyValues";
+import { cursorHintAtom } from "@ex/core/components/CursorHint";
+import type { ShapeActionPredicates } from "@ex/core/components/shapeActionPredicates";
+import { cleanAppStateForExport } from "@ex/core/appState";
+import { exportScene } from "@ex/core/scene/export";
 import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
 import { useExcalidraw } from "./context";
 

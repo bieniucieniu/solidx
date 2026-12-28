@@ -5,7 +5,7 @@ import {
   RadioIndicator as RadioIndicatorPrimitive,
 } from "@ui-sdk/solid/radio";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass } from "#kit/lib/utils";
+import { cn, partClass } from "@/lib/utils";
 
 export function RadioGroup(props: ComponentProps<typeof RadioGroupPrimitive>) {
   return (

@@ -4,6 +4,9 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   plugins: [tailwindcss(), solid()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   // One copy of @ui-sdk/core for the app and @ui-sdk/solid.
   optimizeDeps: {
     exclude: ["@ui-sdk/core"],

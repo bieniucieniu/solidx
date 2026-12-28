@@ -10,9 +10,6 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "imports": {
-    "#kit/*": "./src/*"
-  },
   "exports": {
     "./ui": {
       "types": "./src/components/ui/index.ts",

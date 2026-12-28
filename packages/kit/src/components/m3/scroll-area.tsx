@@ -1,6 +1,6 @@
 import { type JSX } from "@solidjs/web";
 
-import { cn } from "#kit/lib/utils";
+import { cn } from "@/lib/utils";
 
 /**
  * A native scroll container with a thin outline-colored scrollbar. Scrolling stops at its

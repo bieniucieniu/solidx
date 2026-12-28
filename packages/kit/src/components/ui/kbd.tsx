@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 
-import { cn } from "#kit/lib/utils";
+import { cn } from "@/lib/utils";
 
 export function Kbd(props: JSX.HTMLAttributes<HTMLElement>) {
   return (

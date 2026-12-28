@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "packages/kit/src/components/ui/scroll-area.tsx",
-      "content": "import type { JSX } from \"@solidjs/web\";\n\nimport { cn } from \"#kit/lib/utils\";\n\nexport function ScrollArea(props: JSX.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"scroll-area\"\n      {...props}\n      class={cn(\n        \"relative overflow-auto rounded-[inherit] [scrollbar-color:var(--border)_transparent] scrollbar-thin transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1\",\n        props.class,\n      )}\n    />\n  );\n}\n",
+      "content": "import type { JSX } from \"@solidjs/web\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function ScrollArea(props: JSX.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      data-slot=\"scroll-area\"\n      {...props}\n      class={cn(\n        \"relative overflow-auto rounded-[inherit] [scrollbar-color:var(--border)_transparent] scrollbar-thin transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1\",\n        props.class,\n      )}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/scroll-area.tsx"
     }

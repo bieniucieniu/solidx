@@ -1,9 +1,9 @@
 import { type ComponentProps, type JSX } from "@solidjs/web";
 import { Show, createEffect, createSignal, omit } from "solid-js";
-import { loadLanguage } from "#ex/core";
-import type { ExcalidrawProps } from "#ex/core";
-import { createExcalidraw } from "#ex/solid/createExcalidraw";
-import { ExcalidrawContext } from "#ex/solid/context";
+import { loadLanguage } from "@ex/core";
+import type { ExcalidrawProps } from "@ex/core";
+import { createExcalidraw } from "@ex/solid/createExcalidraw";
+import { ExcalidrawContext } from "@ex/solid/context";
 
 export interface ExcalidrawRootProps
   extends ExcalidrawProps, Pick<ComponentProps<"div">, "class" | "style"> {

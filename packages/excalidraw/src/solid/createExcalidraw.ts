@@ -1,13 +1,13 @@
 import { type Accessor, createEffect, createMemo, createSignal, flush, untrack } from "solid-js";
 import { isShallowEqual } from "@excalidraw/common";
 import { getTargetElements, showSelectedShapeActions } from "@excalidraw/element";
-import { createEditor, setFlushHandler } from "#ex/core";
-import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from "#ex/core";
-import type { AppRenderResult } from "#ex/core";
+import { createEditor, setFlushHandler } from "@ex/core";
+import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from "@ex/core";
+import type { AppRenderResult } from "@ex/core";
 import {
   getShapeActionPredicates,
   type ShapeActionPredicates,
-} from "#ex/core/components/shapeActionPredicates";
+} from "@ex/core/components/shapeActionPredicates";
 import type { NonDeletedExcalidrawElement } from "@excalidraw/element/types";
 
 // `flushSync` in core commits the editor and then calls this, so Solid

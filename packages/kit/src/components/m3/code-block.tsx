@@ -1,9 +1,9 @@
 import type { JSX } from "@solidjs/web";
 import { children, createSignal, For, omit, onCleanup, Show } from "solid-js";
 import { IconButton, type IconButtonProps } from "./icon-button";
-import { cn } from "#kit/lib/utils";
+import { cn } from "@/lib/utils";
 
-export { createHighlightedCode } from "../../lib/highlighted-code";
+export { createHighlightedCode } from "@/lib/highlighted-code";
 
 const codeBlockVariantClasses = {
   standard: "bg-surface-container-low text-on-surface",

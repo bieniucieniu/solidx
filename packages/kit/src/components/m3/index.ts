@@ -33,5 +33,5 @@ export * from "./tabs";
 export * from "./text-field";
 export * from "./toolbar";
 export * from "./tooltip";
-export * from "#kit/lib/m3/scheme";
-export { cn } from "#kit/lib/utils";
+export * from "@/lib/m3/scheme";
+export { cn } from "@/lib/utils";

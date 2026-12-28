@@ -8,11 +8,11 @@ import {
   useHistory,
   useProperty,
   type ExcalidrawInstance,
-} from "#ex/index";
-import { useExcalidraw } from "#ex/solid/context";
-import { convertToExcalidrawElements, FONT_FAMILY, Fonts, loadLanguage, t } from "#ex/core";
-import type { ExcalidrawImperativeAPI, ExcalidrawProps } from "#ex/core";
-import "#ex/style.css";
+} from "@ex/index";
+import { useExcalidraw } from "@ex/solid/context";
+import { convertToExcalidrawElements, FONT_FAMILY, Fonts, loadLanguage, t } from "@ex/core";
+import type { ExcalidrawImperativeAPI, ExcalidrawProps } from "@ex/core";
+import "@ex/style.css";
 
 type Probe = {
   excalidraw: ExcalidrawInstance;

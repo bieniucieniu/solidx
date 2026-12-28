@@ -4,6 +4,9 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 export default defineConfig({
   plugins: [solid()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     environment: "node",
     browser: {

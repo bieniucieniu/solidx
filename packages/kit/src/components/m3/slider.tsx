@@ -8,7 +8,7 @@ import {
   SliderValue as SliderValuePrimitive,
 } from "@ui-sdk/solid/slider";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass } from "#kit/lib/utils";
+import { cn, partClass } from "@/lib/utils";
 
 /**
  * Compose it as `Slider > SliderControl > SliderTrack > (SliderFill, SliderThumb)`. Name a single

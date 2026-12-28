@@ -53,7 +53,7 @@ pnpm workspace. Root `solidx` is private and exports nothing. Do not re-export a
 
 `packages/excalidraw` (`@solidx/excalidraw`) is the Excalidraw editor ported to Solid 2.0, headless. `src/core` is vendored upstream code in upstream's style, excluded from `vp fmt` and `vp lint`; change it only as [packages/excalidraw/UPSTREAM.md](packages/excalidraw/UPSTREAM.md) describes. Its Solid layer (`src/solid`, `src/components`) follows the rules below.
 
-Apps (`.claude/launch.json` starts each by its package name):
+Apps:
 
 - `apps/web` (`web`) is the docs site, on Solid 2.0 and `@solidx/kit`.
 - `apps/kit-playground` (`kit-playground`) is a client-only Solid 2.0 app that renders the kit.

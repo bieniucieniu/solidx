@@ -16,14 +16,14 @@ Run tooling through devenv: `devenv shell -- vp check packages/kit`, `devenv she
 
 - `solid-js` and `@solidjs/web` `^2.0.3`. `jsxImportSource` is `@solidjs/web`. The Vite plugin is `@solidjs/vite-plugin`.
 - `ui` and `m3` are built on [`@ui-sdk/solid`](https://github.com/vercel-labs/ui) and `@ui-sdk/core`, pinned to one beta. Never import Kobalte or corvu. The docs ship in `node_modules/@ui-sdk/solid/docs/` (`components/<name>.md`, `styling-and-animation.md`, `popups.md`). Read the component's doc before wrapping it.
-- Internal imports use `#kit/…` (`package.json` `imports`). Shared `cn` and `partClass` live in `src/lib/utils.ts`.
+- Internal imports use `@/…` (`src`, from tsconfig `paths`). An app that uses the kit maps `@/*` to `packages/kit/src/*` in its tsconfig and sets `resolve.tsconfigPaths`; its own alias is `~/`. Shared `cn` and `partClass` live in `src/lib/utils.ts`.
 
 ## Wrapping a ui-sdk part
 
 ```tsx
 import { DialogContent as DialogContentPrimitive } from "@ui-sdk/solid/dialog";
 import { type ComponentProps } from "solid-js";
-import { partClass } from "#kit/lib/utils";
+import { partClass } from "@/lib/utils";
 
 export function DialogContent(props: ComponentProps<typeof DialogContentPrimitive>) {
   return <DialogContentPrimitive {...props} class={partClass("…tailwind…", props.class)} />;
@@ -46,10 +46,7 @@ export function DialogContent(props: ComponentProps<typeof DialogContentPrimitiv
 
 The root [`registry.json`](../../registry.json) lists the ui and m3 items; [`registry.json`](registry.json) here lists motion, xyflow, and tiptap. Run `pnpm registry:build` after changing a listed file; it writes `public/r`.
 
-The CLI rewrites `#kit/…` in `import` statements only. In files the registry ships:
-
-- Re-export from `lib` with a relative path (`export { x } from "../../lib/x"`).
-- Import `lib/motion/types` and `lib/xyflow/types` with a relative path. The CLI matches by file name and mixes them up when both are installed at once.
+In files the registry ships, import across folders with `@/…` (`@/lib/utils`), never `../../`. The CLI rewrites `@/` to the aliases in the user's `components.json`; a relative path breaks when the user renames `lib` or `components`. `./` between files in the same folder is fine.
 
 ## Solid 2.0 rules
 

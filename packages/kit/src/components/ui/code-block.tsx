@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { children, createSignal, For, omit, onCleanup, Show } from "solid-js";
 import { Button, type ButtonProps } from "./button";
-import { cn } from "#kit/lib/utils";
+import { cn } from "@/lib/utils";
 
 const codeBlockVariantClasses = {
   default: "border-border bg-muted/30 text-foreground",
@@ -253,4 +253,4 @@ export function CodeBlockFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-export { createHighlightedCode } from "../../lib/highlighted-code";
+export { createHighlightedCode } from "@/lib/highlighted-code";

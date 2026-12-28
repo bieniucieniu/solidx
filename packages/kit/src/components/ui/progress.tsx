@@ -6,7 +6,7 @@ import {
   ProgressValue as ProgressValuePrimitive,
 } from "@ui-sdk/solid/progress";
 import { type ComponentProps } from "solid-js";
-import { partClass } from "#kit/lib/utils";
+import { partClass } from "@/lib/utils";
 
 export function Progress(props: ComponentProps<typeof ProgressPrimitive>) {
   return (

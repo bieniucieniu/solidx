@@ -50,4 +50,4 @@ export * from "./toast";
 export * from "./toggle";
 export * from "./toggle-group";
 export * from "./tooltip";
-export { cn } from "#kit/lib/utils";
+export { cn } from "@/lib/utils";

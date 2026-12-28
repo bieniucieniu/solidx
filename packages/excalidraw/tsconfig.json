@@ -15,7 +15,7 @@
     "declaration": true,
     "isolatedModules": true,
     "paths": {
-      "#ex/*": ["./src/*"],
+      "@ex/*": ["./src/*"],
       "@excalidraw/excalidraw": ["./src/core/index.ts"],
       "@excalidraw/excalidraw/*": ["./src/core/*"]
     }

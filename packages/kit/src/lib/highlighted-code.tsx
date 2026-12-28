@@ -9,7 +9,7 @@ import {
   mapArray,
   runWithOwner,
 } from "solid-js";
-import { type HighlightedLine, highlightCode } from "#kit/lib/highlighter";
+import { type HighlightedLine, highlightCode } from "@/lib/highlighter";
 
 function HighlightedTokens(props: { line: HighlightedLine }) {
   return (

@@ -1,6 +1,6 @@
 import { Separator as SeparatorPrimitive } from "@ui-sdk/solid/separator";
 import { type ComponentProps } from "solid-js";
-import { partClass } from "#kit/lib/utils";
+import { partClass } from "@/lib/utils";
 
 export function Separator(props: ComponentProps<typeof SeparatorPrimitive>) {
   return (
