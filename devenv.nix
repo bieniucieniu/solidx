@@ -28,13 +28,5 @@
       };
 
     };
-    storybook.module = {
-      processes = {
-        storybook = {
-          exec = "pnpm --filter storybook dev";
-          after = [ "pnpm:install" ];
-        };
-      };
-    };
   };
 }

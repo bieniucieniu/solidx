@@ -6,8 +6,8 @@
   "registryDependencies": ["bieniucieniu/solidx/utils"],
   "files": [
     {
-      "path": "packages/1.9/src/components/ui/aspect-ratio.tsx",
-      "content": "import type { JSX } from \"solid-js\";\nimport { splitProps } from \"solid-js\";\nimport { cn } from \"@/lib/utils\";\n\ntype AspectRatioProps = JSX.HTMLAttributes<HTMLDivElement> & {\n  ratio?: string;\n};\n\nexport function AspectRatio(props: AspectRatioProps) {\n  const [, rest] = splitProps(props, [\"class\", \"ref\", \"ratio\", \"style\"]);\n  return (\n    <div\n      ref={props.ref}\n      class={cn(\"relative w-full\", props.class)}\n      {...rest}\n      style={{\n        ...(props.style && typeof props.style === \"object\" ? props.style : {}),\n        \"aspect-ratio\": props.ratio ?? \"1 / 1\",\n      }}\n    />\n  );\n}\n",
+      "path": "packages/kit/src/components/ui/aspect-ratio.tsx",
+      "content": "import type { JSX } from \"@solidjs/web\";\nimport { omit } from \"solid-js\";\nimport { cn } from \"#kit/lib/utils\";\n\ntype AspectRatioProps = JSX.HTMLAttributes<HTMLDivElement> & {\n  ratio?: string;\n};\n\nexport function AspectRatio(props: AspectRatioProps) {\n  const rest = omit(props, \"ratio\");\n  return (\n    <div\n      {...rest}\n      class={cn(\"relative w-full\", props.class)}\n      style={{\n        ...(props.style && typeof props.style === \"object\" ? props.style : {}),\n        \"aspect-ratio\": props.ratio ?? \"1 / 1\",\n      }}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/aspect-ratio.tsx"
     }

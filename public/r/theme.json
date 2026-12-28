@@ -86,5 +86,6 @@
       }
     }
   },
+  "docs": "Put `@layer ui-sdk;` on the first line of your Tailwind CSS file, above `@import \"tailwindcss\"`. The CLI cannot insert it there, and without it ui-sdk's base CSS can override the utilities.",
   "type": "registry:theme"
 }

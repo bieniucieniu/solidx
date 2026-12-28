@@ -1,16 +1,14 @@
 # @solidx/kit — Solid 2.0
 
-The main package. It rewrites the Solid 1.9 code in `packages/1.9` (`@solidx/kit-1.9`, same layout) for Solid 2.0, one subpath each:
+The main package, one subpath each:
 
-| Subpath                                              | Source                                     | 1.9 original                         |
-| ---------------------------------------------------- | ------------------------------------------ | ------------------------------------ |
-| `@solidx/kit/ui`, `/ui/theme.css`                    | `src/components/ui/`                       | `packages/1.9/src/components/ui`     |
-| `@solidx/kit/m3`, `/m3/theme.css`, `/m3/tokens.css`  | `src/components/m3/`, `src/lib/m3/`        | `packages/1.9/src/components/m3`     |
-| `@solidx/kit/motion`                                 | `src/components/motion/`, `src/lib/motion` | `packages/1.9/src/components/motion` |
-| `@solidx/kit/xyflow`, `/xyflow/panels`, `/style.css` | `src/components/xyflow/`, `src/lib/xyflow` | `packages/1.9/src/components/xyflow` |
-| `@solidx/kit/tiptap`, `/tiptap/menus`, `/node-view`  | `src/components/tiptap/`, `src/lib/tiptap` | `packages/1.9/src/components/tiptap` |
-
-Keep each subpath's public names and props the same as its 1.9 barrel unless ui-sdk forces a change.
+| Subpath                                              | Source                                     |
+| ---------------------------------------------------- | ------------------------------------------ |
+| `@solidx/kit/ui`, `/ui/theme.css`                    | `src/components/ui/`                       |
+| `@solidx/kit/m3`, `/m3/theme.css`, `/m3/tokens.css`  | `src/components/m3/`, `src/lib/m3/`        |
+| `@solidx/kit/motion`                                 | `src/components/motion/`, `src/lib/motion` |
+| `@solidx/kit/xyflow`, `/xyflow/panels`, `/style.css` | `src/components/xyflow/`, `src/lib/xyflow` |
+| `@solidx/kit/tiptap`, `/tiptap/menus`, `/node-view`  | `src/components/tiptap/`, `src/lib/tiptap` |
 
 Run tooling through devenv: `devenv shell -- vp check packages/kit`, `devenv shell -- vp test` (browser tests, Playwright chromium), and `devenv shell -- pnpm --filter @solidx/kit typecheck`.
 
@@ -43,6 +41,15 @@ export function DialogContent(props: ComponentProps<typeof DialogContentPrimitiv
 - Animate popups with transitions on `data-starting-style` and `data-ending-style` (`transition-[opacity,scale] data-starting-style:opacity-0 data-ending-style:opacity-0`). ui-sdk waits for them before it unmounts. Size and origin with `--anchor-width`, `--available-height`, `--transform-origin`; panels with `--accordion-panel-height` and `--collapsible-panel-height`.
 - Roots take `open`/`defaultOpen`/`onOpenChange(open, details)` or `value`/`defaultValue`/`onValueChange(value, details)`.
 - The page must declare `@layer ui-sdk;` before `@import "tailwindcss"`, or ui-sdk's base CSS lands above the utilities.
+
+## shadcn registry
+
+The root [`registry.json`](../../registry.json) lists the ui and m3 items; [`registry.json`](registry.json) here lists motion, xyflow, and tiptap. Run `pnpm registry:build` after changing a listed file; it writes `public/r`.
+
+The CLI rewrites `#kit/…` in `import` statements only. In files the registry ships:
+
+- Re-export from `lib` with a relative path (`export { x } from "../../lib/x"`).
+- Import `lib/motion/types` and `lib/xyflow/types` with a relative path. The CLI matches by file name and mixes them up when both are installed at once.
 
 ## Solid 2.0 rules
 

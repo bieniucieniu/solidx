@@ -1,5 +1,5 @@
 import type { EdgeChange, NodeChange, SelectionChange } from "@xyflow/system";
-import type { FlowEdge, FlowNode } from "#kit/lib/xyflow/types";
+import type { FlowEdge, FlowNode } from "../../xyflow/types";
 
 type ElementChange<T> = { id?: string; type: string; index?: number; item?: T | Partial<T> };
 

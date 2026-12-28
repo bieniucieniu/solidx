@@ -49,10 +49,7 @@ ai/drawer-bottom-sheet
 
 pnpm workspace. Root `solidx` is private and exports nothing. Do not re-export a package from the root. Apps live in `apps/` and are never published; libraries live in `packages/`.
 
-Packages, both with the same layout (`src/components/<area>`, `src/lib/<area>`, one subpath per area: `./ui`, `./m3`, `./motion`, `./xyflow`, `./tiptap`):
-
-- `packages/kit` (`@solidx/kit`) is the main package: the Solid 2.0 rewrite. Its ui-sdk and subpath rules are in [packages/kit/AGENTS.md](packages/kit/AGENTS.md).
-- `packages/1.9` (`@solidx/kit-1.9`) is the Solid 1.9 code, frozen. It feeds `apps/storybook` and the shadcn registry ([packages/1.9/README.md](packages/1.9/README.md)).
+`packages/kit` (`@solidx/kit`) is the main package (`src/components/<area>`, `src/lib/<area>`, one subpath per area: `./ui`, `./m3`, `./motion`, `./xyflow`, `./tiptap`). It feeds the shadcn registry. Its ui-sdk, subpath, and registry rules are in [packages/kit/AGENTS.md](packages/kit/AGENTS.md).
 
 `packages/excalidraw` (`@solidx/excalidraw`) is the Excalidraw editor ported to Solid 2.0, headless. `src/core` is vendored upstream code in upstream's style, excluded from `vp fmt` and `vp lint`; change it only as [packages/excalidraw/UPSTREAM.md](packages/excalidraw/UPSTREAM.md) describes. Its Solid layer (`src/solid`, `src/components`) follows the rules below.
 
@@ -60,11 +57,10 @@ Apps (`.claude/launch.json` starts each by its package name):
 
 - `apps/web` (`web`) is the docs site, on Solid 2.0 and `@solidx/kit`.
 - `apps/kit-playground` (`kit-playground`) is a client-only Solid 2.0 app that renders the kit.
-- `apps/storybook` (`storybook`) is Storybook 10 for `@solidx/kit-1.9`.
 
-# Package Development: Solid 2.0 (default)
+# Package Development: Solid 2.0
 
-Solid 2.0 is the default everywhere except `packages/1.9/**` and `apps/storybook`, which follow the 1.9 section below. `solid-js` and `@solidjs/web` are `^2.0.3`. `jsxImportSource` is `@solidjs/web`. Guides: [v2.solidjs.com](https://v2.solidjs.com), [migration](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/MIGRATION.md).
+All code is Solid 2.0. Do not add Solid 1.9 code or 1.9-only libraries (Kobalte, corvu). `solid-js` and `@solidjs/web` are `^2.0.3`. `jsxImportSource` is `@solidjs/web`. Guides: [v2.solidjs.com](https://v2.solidjs.com), [migration](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/MIGRATION.md).
 
 A component function runs once. Updates come from signals read in JSX, `createMemo`, or an effect's compute function. There is no re-render and no dependency array. Never import `react`, `react-dom`, or `react/jsx-runtime`, and never write React hooks, `className`, `htmlFor`, `key=`, camelCase `style` keys, or unitless style numbers.
 
@@ -91,7 +87,7 @@ A component function runs once. Updates come from signals read in JSX, `createMe
 - Do not write signals inside a memo or a component body. Writes go in event handlers, actions, or an effect's apply function. Writes apply on the next microtask; do not call `flush()` inside `onSettled`.
 - A ref callback cannot create effects or call `onCleanup`. Do that work in the component body and keep the element in a variable.
 - `JSX`, `ComponentProps`, `Portal`, `dynamic`, `isServer`, `render`, `clientOnly`, `HydrationScript`, `httpStatus` come from `@solidjs/web`. `Show`, `For`, `Switch`, `Match`, `Loading`, `createSignal`, `createMemo`, `createEffect`, `createStore`, `omit`, `merge` come from `solid-js`.
-- Components come from `@solidx/kit/<subpath>`. Never import `@solidx/kit-1.9` into 2.0 code.
+- Components come from `@solidx/kit/<subpath>`.
 
 ## `apps/web`
 
@@ -102,96 +98,9 @@ A component function runs once. Updates come from signals read in JSX, `createMe
 - Browser-only code (tiptap, xyflow, motion demos) goes through `clientOnly(() => import(...))`.
 - The chrome is m3 (`AppBar`, `NavigationDrawer`, `Tabs`). The `/m3` section wraps its pages in `data-m3` so `--primary` and friends switch to the M3 scheme.
 
-# Package Development: Solid 1.9 (`packages/1.9/**`, `apps/storybook`)
+## Tiptap
 
-Peer dependency is `solid-js` `^1.9.0`. `jsxImportSource` is `solid-js`. Write Solid 1.9 only in these folders; everything else is 2.0 (above). Storybook 10 and its Solid adapter are 1.9-only, so Storybook stays on this package. Import it by subpath, `@solidx/kit-1.9/<area>`. Inside the package, ui and m3 import `@/lib/…` (the alias the shadcn registry ships); motion, xyflow, and tiptap import `#/…`. Do not rewrite either.
-
-Match the public behavior of [Tiptap React](https://github.com/ueberdosis/tiptap/tree/main/packages/react). Implement it with the patterns already in `packages/1.9/src/components/tiptap` and `src/lib/tiptap`. Copying React component bodies, hooks, or JSX is a bug.
-
-A component function runs once. Updates come from signals read in JSX, `createMemo`, or `createEffect`. There is no re-render and no dependency array.
-
-## Banned
-
-Never import `react`, `react-dom`, or `react/jsx-runtime`.
-
-Never write these. They compile, then do nothing, or they are the wrong framework:
-
-- `useState`, `useEffect`, `useLayoutEffect`, `useMemo`, `useCallback`, `useRef`, `useReducer`, `useContext` from React, `forwardRef`, `memo(`, `React.FC`, `.current`
-- a dependency array on `createEffect` (the second argument is the previous value, not deps)
-- a cleanup function returned from `createEffect` (1.9 cleanup is `onCleanup`)
-- `className`, `htmlFor`, camelCase `style` keys, unitless style numbers (`fontSize: 12`)
-- `key=` on list children, `{items.map(...)}` for a list that changes, `{cond && <Node />}` when `cond` can be `0`
-- destructuring `props`
-- `createSignal(props.value)` to mirror a prop
-- `createMutable` (gone in 2.0; this repo uses `createSignal` / `createStore`)
-- Solid 2.0-only APIs listed below
-
-| React habit                     | Solid 1.9 in this repo                                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `useState`                      | `createSignal`; read it with `count()`                                                                 |
-| `useEffect(fn, deps)`           | `createEffect(fn)`; it tracks reads. Cleanup: `onCleanup`                                              |
-| `useMemo` / `useCallback`       | read it inline. `createMemo` only for a new object/array, or a call to a function that came from props |
-| `useRef` / `.current`           | `let ref: HTMLElement \| undefined` and `ref={(el) => { ref = el }}`                                   |
-| `useContext`                    | `useContext` from `solid-js`                                                                           |
-| destructure `props`             | `props.x`, or `splitProps`                                                                             |
-| `className`                     | `class`                                                                                                |
-| `className={on ? "a" : "b"}`    | `classList={{ a: on() }}`                                                                              |
-| `style={{ fontSize: 12 }}`      | `style={{ "font-size": "12px" }}`                                                                      |
-| `onChange` on a text field      | `onInput` (`onChange` is the DOM change event)                                                         |
-| `<div onClick={props.onClick}>` | `<div onClick={(e) => props.onClick?.(e)}>` — native `on*` is not a tracked scope                      |
-| `{list.map}`                    | `<For each={list()}>`                                                                                  |
-| index-stable list               | `<Index each={list()}>`                                                                                |
-| `{cond && <A />}`               | `<Show when={cond()}>`                                                                                 |
-| `React.memo`                    | nothing                                                                                                |
-
-## Solid 1.9
-
-- Props are a reactive proxy. Never destructure them. `splitProps` when you need the rest. If you only read the pulled keys off `props`, drop the local: `const [, rest] = splitProps(...)`.
-- The only allowed tuple destructure is `const [value, setValue] = createSignal(...)`. Do not destructure hook return objects.
-- Read props and signals inside JSX, `createMemo`, or `createEffect`. `const x = props.foo` at the top of the function freezes the first value.
-- JSX `editor={editor()}` compiles to a getter and stays reactive. `editor={editor}` passes the function.
-- Hook arguments that must stay reactive: pass an accessor, `useEditor(() => options)`.
-- `createSignal` for primitives. `createStore` from `solid-js/store` for nested objects.
-- `createMemo` only for a new object/array, or when calling a function that came from props. Skip it for `a + b`, `a.b`, and raw functions.
-- `onMount` is one-shot after mount. Re-running work goes in `createEffect`. Use `on(deps, fn)` from `solid-js` when tracking must be narrowed (`useEditor.ts`).
-- Refs: `let ref: HTMLElement | undefined`, assign with `ref={(el) => { ref = el }}` or `ref={ref}`. The callback receives the element, not `null`.
-- Control flow: `<Show when={state()}>{(v) => ...}</Show>`. `<For>` and `<Index>` from `solid-js`. `<Dynamic>` from `solid-js/web`. `<Switch>` / `<Match>` for several branches.
-- To inspect children in JS, use the `children()` helper. In JSX, `props.children` is enough.
-
-### Preferred `splitProps` pattern
-
-```tsx
-export function NodeViewWrapper(props: NodeViewWrapperProps) {
-  const [, rest] = splitProps(props, ["as", "style", "ref"]);
-  const nv = useSolidNodeView();
-  return (
-    <Dynamic
-      component={props.as || "div"}
-      {...rest}
-      ref={props.ref}
-      onDragStart={nv.onDragStart}
-      style={{ "white-space": "normal", ...(typeof props.style === "object" ? props.style : {}) }}
-    />
-  );
-}
-```
-
-## Solid 2.0 APIs stay out of the 1.9 folders
-
-These folders typecheck as 1.9. In `packages/1.9/**` and `apps/storybook`:
-
-| If you reach for this (2.0)                                           | Stay on this (1.9)                                                          |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `omit` / `merge`                                                      | `splitProps` / `mergeProps`                                                 |
-| `onSettled`                                                           | `onMount` + `onCleanup`                                                     |
-| `createEffect(compute, apply)` and return-as-cleanup                  | one-function `createEffect` + `onCleanup`                                   |
-| `Loading` / `Errored` / `Reveal` / `isPending` / `flush`              | `Suspense` / `ErrorBoundary`; no `flush`                                    |
-| async `createMemo`, no `createResource`                               | `createResource` when a fetch helper is actually needed                     |
-| object or array `class`                                               | `class` string + `classList`                                                |
-| `@solidjs/web`, `@solidjs/signals`, `jsxImportSource: "@solidjs/web"` | `solid-js`, `solid-js/web`, `solid-js/store`, `jsxImportSource: "solid-js"` |
-| context used as the provider element                                  | `Context.Provider`                                                          |
-
-`createMutable`, `produce`, and `batch` still exist in 1.9 and are removed in 2.0. Do not add them. Use `createSignal` and `createStore`.
+Match the public behavior of [Tiptap React](https://github.com/ueberdosis/tiptap/tree/main/packages/react). Implement it with the patterns already in `packages/kit/src/components/tiptap` and `src/lib/tiptap`. Copying React component bodies, hooks, or JSX is a bug.
 
 <!--VITE PLUS START-->
 

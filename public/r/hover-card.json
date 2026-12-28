@@ -2,13 +2,13 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hover-card",
   "title": "Hover Card",
-  "description": "Hover Card. Styled wrapper around @kobalte/core/hover-card.",
-  "dependencies": ["@kobalte/core"],
+  "description": "Hover Card. Styled wrapper around @ui-sdk/solid/hover-card.",
+  "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
   "registryDependencies": ["bieniucieniu/solidx/utils"],
   "files": [
     {
-      "path": "packages/1.9/src/components/ui/hover-card.tsx",
-      "content": "import { HoverCard as HoverCardPrimitive, useHoverCardContext } from \"@kobalte/core/hover-card\";\nimport { type ComponentProps, splitProps } from \"solid-js\";\nimport { cn } from \"@/lib/utils\";\n\ntype HoverCardProps = ComponentProps<typeof HoverCardPrimitive>;\ntype HoverCardContentProps = ComponentProps<typeof HoverCardPrimitive.Content>;\n\nexport function HoverCard(props: HoverCardProps) {\n  return <HoverCardPrimitive gutter={4} {...props} />;\n}\n\nexport function HoverCardContent(props: HoverCardContentProps) {\n  const [, rest] = splitProps(props, [\"class\", \"ref\"]);\n  return (\n    <HoverCardPrimitive.Content\n      ref={props.ref}\n      class={cn(\n        \"z-50 w-72 origin-(--kb-hovercard-content-transform-origin) rounded-lg bg-popover p-2.5 text-xs/relaxed text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-hidden data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95\",\n        props.class,\n      )}\n      {...rest}\n    />\n  );\n}\n\nexport const HoverCardTrigger = HoverCardPrimitive.Trigger;\nexport const HoverCardPortal = HoverCardPrimitive.Portal;\n\nexport { useHoverCardContext };\n",
+      "path": "packages/kit/src/components/ui/hover-card.tsx",
+      "content": "import {\n  HoverCard as HoverCardPrimitive,\n  HoverCardArrow as HoverCardArrowPrimitive,\n  HoverCardContent as HoverCardContentPrimitive,\n  HoverCardTrigger as HoverCardTriggerPrimitive,\n} from \"@ui-sdk/solid/hover-card\";\nimport { type ComponentProps } from \"solid-js\";\nimport { partClass, popupMotion } from \"#kit/lib/utils\";\n\nexport function HoverCard(props: ComponentProps<typeof HoverCardPrimitive>) {\n  return <HoverCardPrimitive {...props} />;\n}\n\n/** A link (`<a>`): give it an `href`. Pressing it follows the link. */\nexport function HoverCardTrigger(props: ComponentProps<typeof HoverCardTriggerPrimitive>) {\n  return <HoverCardTriggerPrimitive {...props} />;\n}\n\nexport function HoverCardContent(props: ComponentProps<typeof HoverCardContentPrimitive>) {\n  return (\n    <HoverCardContentPrimitive\n      sideOffset={4}\n      {...props}\n      class={partClass(\n        [\n          \"z-50 w-72 rounded-lg bg-popover p-2.5 text-xs/relaxed text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden\",\n          popupMotion,\n        ],\n        props.class,\n      )}\n    />\n  );\n}\n\nexport function HoverCardArrow(props: ComponentProps<typeof HoverCardArrowPrimitive>) {\n  return (\n    <HoverCardArrowPrimitive\n      {...props}\n      class={partClass(\n        \"size-2.5 rotate-45 bg-popover data-[side=bottom]:-top-1.25 data-[side=left]:-right-1.25 data-[side=right]:-left-1.25 data-[side=top]:-bottom-1.25\",\n        props.class,\n      )}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/hover-card.tsx"
     }

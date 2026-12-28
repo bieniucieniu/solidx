@@ -6,8 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "registry:build": "shadcn build",
-    "storybook": "storybook"
+    "registry:build": "shadcn build"
   },
   "devDependencies": {
     "shadcn": "latest",

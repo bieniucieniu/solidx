@@ -2,13 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton",
   "title": "Skeleton",
-  "description": "Skeleton. Styled wrapper around @kobalte/core/skeleton.",
-  "dependencies": ["@kobalte/core"],
+  "description": "Skeleton. Styled HTML.",
   "registryDependencies": ["bieniucieniu/solidx/utils"],
   "files": [
     {
-      "path": "packages/1.9/src/components/ui/skeleton.tsx",
-      "content": "import { Skeleton as SkeletonPrimitive } from \"@kobalte/core/skeleton\";\nimport { type ComponentProps, splitProps } from \"solid-js\";\nimport { cn } from \"@/lib/utils\";\n\ntype SkeletonProps = ComponentProps<typeof SkeletonPrimitive>;\n\nexport function Skeleton(props: SkeletonProps) {\n  const [, rest] = splitProps(props, [\"class\", \"ref\"]);\n  return (\n    <SkeletonPrimitive\n      ref={props.ref}\n      class={cn(\n        \"block rounded-md bg-muted data-visible:text-transparent data-visible:data-animate:animate-pulse\",\n        props.class,\n      )}\n      {...rest}\n    />\n  );\n}\n",
+      "path": "packages/kit/src/components/ui/skeleton.tsx",
+      "content": "import type { JSX } from \"@solidjs/web\";\nimport { omit } from \"solid-js\";\nimport { cn } from \"#kit/lib/utils\";\n\ntype SkeletonProps = JSX.HTMLAttributes<HTMLDivElement> & {\n  /** Show the placeholder. When false, the children render as they are. Defaults to true. */\n  visible?: boolean;\n  /** Pulse while visible. Defaults to true. */\n  animate?: boolean;\n};\n\n/** A placeholder block. ui-sdk has no skeleton part, so this is a plain element. */\nexport function Skeleton(props: SkeletonProps) {\n  const rest = omit(props, \"visible\", \"animate\");\n  return (\n    <div\n      data-slot=\"skeleton\"\n      data-visible={(props.visible ?? true) ? \"\" : undefined}\n      data-animate={(props.animate ?? true) ? \"\" : undefined}\n      aria-busy={(props.visible ?? true) ? \"true\" : undefined}\n      {...rest}\n      class={cn(\n        \"block rounded-md data-visible:bg-muted data-visible:text-transparent data-visible:data-animate:animate-pulse data-visible:[&>*]:invisible\",\n        props.class,\n      )}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/skeleton.tsx"
     }

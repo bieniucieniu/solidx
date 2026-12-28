@@ -253,4 +253,4 @@ export function CodeBlockFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-export { createHighlightedCode } from "#kit/lib/highlighted-code";
+export { createHighlightedCode } from "../../lib/highlighted-code";

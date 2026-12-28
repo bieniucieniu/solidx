@@ -14,7 +14,7 @@ import { Show, createMemo } from "solid-js";
 import { dynamic } from "@solidjs/web";
 import { useFlow } from "../context";
 import { cx } from "#kit/lib/utils/xyflow/cx";
-import type { EdgeComponentProps, FlowEdge } from "#kit/lib/xyflow/types";
+import type { EdgeComponentProps, FlowEdge } from "../../../lib/xyflow/types";
 
 export function BaseEdge(props: {
   path: string;

@@ -1,12 +1,12 @@
 ---
-description: Solid 2.0 conventions, the repo default (packages/kit, apps/web, apps/kit-playground)
+description: Solid 2.0 conventions (packages/kit, apps/web, apps/kit-playground)
 globs: packages/kit/**/*.tsx, packages/kit/**/*.ts, apps/web/**/*.tsx, apps/web/**/*.ts, apps/kit-playground/**/*.tsx, apps/kit-playground/**/*.ts
 alwaysApply: false
 ---
 
-# Solid 2.0 (default)
+# Solid 2.0
 
-Everything outside `packages/1.9/**` and `apps/storybook` is Solid 2.0. `solid-js` and `@solidjs/web` `^2.0.3`, `jsxImportSource: "@solidjs/web"`. Full rules: root `AGENTS.md` ("Package Development: Solid 2.0") and `packages/kit/AGENTS.md` (ui-sdk wrapping). Never import `react` or `@solidx/kit-1.9`.
+All code is Solid 2.0. `solid-js` and `@solidjs/web` `^2.0.3`, `jsxImportSource: "@solidjs/web"`. Full rules: root `AGENTS.md` ("Package Development: Solid 2.0") and `packages/kit/AGENTS.md` (ui-sdk wrapping). Never import `react`.
 
 ## Write
 

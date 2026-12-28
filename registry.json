@@ -90,7 +90,8 @@
           "input": "oklch(1 0 0 / 15%)",
           "ring": "oklch(0.556 0 0)"
         }
-      }
+      },
+      "docs": "Put `@layer ui-sdk;` on the first line of your Tailwind CSS file, above `@import \"tailwindcss\"`. The CLI cannot insert it there, and without it ui-sdk's base CSS can override the utilities."
     },
     {
       "name": "utils",
@@ -100,7 +101,7 @@
       "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
-          "path": "packages/1.9/src/lib/utils.ts",
+          "path": "packages/kit/src/lib/utils.ts",
           "type": "registry:lib",
           "target": "@lib/utils.ts"
         }
@@ -111,10 +112,11 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Button with shadcn variants (default, outline, secondary, ghost, destructive, link) and sizes.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/button.tsx",
+          "path": "packages/kit/src/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
         }
@@ -124,12 +126,12 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Modal dialog. Styled wrapper around @corvu/dialog.",
-      "dependencies": ["@corvu/dialog"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Modal dialog. Styled wrapper around @ui-sdk/solid/dialog.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/dialog.tsx",
+          "path": "packages/kit/src/components/ui/dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/dialog.tsx"
         }
@@ -139,14 +141,28 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Tooltip. Styled wrapper around @corvu/tooltip.",
-      "dependencies": ["@corvu/tooltip"],
+      "description": "Tooltip. Styled wrapper around @ui-sdk/solid/tooltip.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/tooltip.tsx",
+          "path": "packages/kit/src/components/ui/tooltip.tsx",
           "type": "registry:ui",
           "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "highlighted-code",
+      "type": "registry:lib",
+      "title": "Highlighted code",
+      "description": "Signals around the Shiki highlighter, used by the code blocks.",
+      "registryDependencies": ["bieniucieniu/solidx/highlighter"],
+      "files": [
+        {
+          "path": "packages/kit/src/lib/highlighted-code.tsx",
+          "type": "registry:lib",
+          "target": "@lib/highlighted-code.tsx"
         }
       ]
     },
@@ -163,7 +179,7 @@
       ],
       "files": [
         {
-          "path": "packages/1.9/src/lib/highlighter.ts",
+          "path": "packages/kit/src/lib/highlighter.ts",
           "type": "registry:lib",
           "target": "@lib/highlighter.ts"
         }
@@ -175,13 +191,13 @@
       "title": "Code Block",
       "description": "Code block with header, copy button, line numbers, diff and highlighted lines, and Shiki syntax highlighting.",
       "registryDependencies": [
-        "bieniucieniu/solidx/utils",
         "bieniucieniu/solidx/button",
-        "bieniucieniu/solidx/highlighter"
+        "bieniucieniu/solidx/utils",
+        "bieniucieniu/solidx/highlighted-code"
       ],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/code-block.tsx",
+          "path": "packages/kit/src/components/ui/code-block.tsx",
           "type": "registry:ui",
           "target": "@ui/code-block.tsx"
         }
@@ -191,12 +207,12 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Checkbox. Styled wrapper around @kobalte/core/checkbox. Corvu has no checkbox.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Checkbox. Styled wrapper around @ui-sdk/solid/checkbox.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/checkbox.tsx",
+          "path": "packages/kit/src/components/ui/checkbox.tsx",
           "type": "registry:ui",
           "target": "@ui/checkbox.tsx"
         }
@@ -206,12 +222,12 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Accordion. Styled wrapper around @corvu/accordion.",
-      "dependencies": ["@corvu/accordion"],
+      "description": "Accordion. Styled wrapper around @ui-sdk/solid/accordion.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/accordion.tsx",
+          "path": "packages/kit/src/components/ui/accordion.tsx",
           "type": "registry:ui",
           "target": "@ui/accordion.tsx"
         }
@@ -221,12 +237,11 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Alert. Styled wrapper around @kobalte/core/alert.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Alert. Styled HTML.",
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/alert.tsx",
+          "path": "packages/kit/src/components/ui/alert.tsx",
           "type": "registry:ui",
           "target": "@ui/alert.tsx"
         }
@@ -236,12 +251,12 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Alert Dialog. Styled wrapper around @corvu/dialog with role=\"alertdialog\".",
-      "dependencies": ["@corvu/dialog"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Alert Dialog. Styled wrapper around @ui-sdk/solid/alert-dialog.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/alert-dialog.tsx",
+          "path": "packages/kit/src/components/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
         }
@@ -255,7 +270,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/aspect-ratio.tsx",
+          "path": "packages/kit/src/components/ui/aspect-ratio.tsx",
           "type": "registry:ui",
           "target": "@ui/aspect-ratio.tsx"
         }
@@ -265,12 +280,12 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Avatar. Styled wrapper around @kobalte/core/image.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Avatar. Styled wrapper around @ui-sdk/solid/avatar.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/avatar.tsx",
+          "path": "packages/kit/src/components/ui/avatar.tsx",
           "type": "registry:ui",
           "target": "@ui/avatar.tsx"
         }
@@ -284,7 +299,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/badge.tsx",
+          "path": "packages/kit/src/components/ui/badge.tsx",
           "type": "registry:ui",
           "target": "@ui/badge.tsx"
         }
@@ -294,12 +309,11 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Breadcrumb. Styled wrapper around @kobalte/core/breadcrumbs.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Breadcrumb. Styled HTML.",
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/breadcrumb.tsx",
+          "path": "packages/kit/src/components/ui/breadcrumb.tsx",
           "type": "registry:ui",
           "target": "@ui/breadcrumb.tsx"
         }
@@ -313,7 +327,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/button-group.tsx",
+          "path": "packages/kit/src/components/ui/button-group.tsx",
           "type": "registry:ui",
           "target": "@ui/button-group.tsx"
         }
@@ -323,12 +337,12 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Date grid with single, multiple, and range selection. Styled wrapper around @corvu/calendar.",
-      "dependencies": ["@corvu/calendar"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Date grid with single, multiple, and range selection. Styled wrapper around @ui-sdk/solid/calendar.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/calendar.tsx",
+          "path": "packages/kit/src/components/ui/calendar.tsx",
           "type": "registry:ui",
           "target": "@ui/calendar.tsx"
         }
@@ -342,7 +356,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/card.tsx",
+          "path": "packages/kit/src/components/ui/card.tsx",
           "type": "registry:ui",
           "target": "@ui/card.tsx"
         }
@@ -352,12 +366,12 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Collapsible. Styled wrapper around @corvu/disclosure.",
-      "dependencies": ["@corvu/disclosure"],
+      "description": "Collapsible. Styled wrapper around @ui-sdk/solid/collapsible.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/collapsible.tsx",
+          "path": "packages/kit/src/components/ui/collapsible.tsx",
           "type": "registry:ui",
           "target": "@ui/collapsible.tsx"
         }
@@ -367,12 +381,12 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Combobox. Styled wrapper around @kobalte/core/combobox.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Combobox. Styled wrapper around @ui-sdk/solid/combobox.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/combobox.tsx",
+          "path": "packages/kit/src/components/ui/combobox.tsx",
           "type": "registry:ui",
           "target": "@ui/combobox.tsx"
         }
@@ -382,12 +396,12 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "Context Menu. Styled wrapper around @kobalte/core/context-menu.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils"],
+      "description": "Context Menu. Styled wrapper around @ui-sdk/solid/menu.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/menu-parts", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/context-menu.tsx",
+          "path": "packages/kit/src/components/ui/context-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/context-menu.tsx"
         }
@@ -397,14 +411,29 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Drag-to-dismiss drawer with snap points. Styled wrapper around @corvu/drawer.",
-      "dependencies": ["@corvu/drawer"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Drag-to-dismiss drawer with snap points. Styled wrapper around @ui-sdk/solid/drawer.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/drawer.tsx",
+          "path": "packages/kit/src/components/ui/drawer.tsx",
           "type": "registry:ui",
           "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-parts",
+      "type": "registry:ui",
+      "title": "Menu parts",
+      "description": "Shared menu parts for dropdown-menu, context-menu, and menubar.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/utils"],
+      "files": [
+        {
+          "path": "packages/kit/src/components/ui/menu-parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu-parts.tsx"
         }
       ]
     },
@@ -412,12 +441,12 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Dropdown Menu. Styled wrapper around @kobalte/core/dropdown-menu.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils"],
+      "description": "Dropdown Menu. Styled wrapper around @ui-sdk/solid/menu.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/menu-parts"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/dropdown-menu.tsx",
+          "path": "packages/kit/src/components/ui/dropdown-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/dropdown-menu.tsx"
         }
@@ -431,7 +460,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/empty.tsx",
+          "path": "packages/kit/src/components/ui/empty.tsx",
           "type": "registry:ui",
           "target": "@ui/empty.tsx"
         }
@@ -445,7 +474,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/field.tsx",
+          "path": "packages/kit/src/components/ui/field.tsx",
           "type": "registry:ui",
           "target": "@ui/field.tsx"
         }
@@ -455,12 +484,12 @@
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Hover Card. Styled wrapper around @kobalte/core/hover-card.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Hover Card. Styled wrapper around @ui-sdk/solid/hover-card.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/hover-card.tsx",
+          "path": "packages/kit/src/components/ui/hover-card.tsx",
           "type": "registry:ui",
           "target": "@ui/hover-card.tsx"
         }
@@ -470,12 +499,12 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Input. Styled wrapper around @kobalte/core/text-field.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Input. Styled wrapper around @ui-sdk/solid/field.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/input.tsx",
+          "path": "packages/kit/src/components/ui/input.tsx",
           "type": "registry:ui",
           "target": "@ui/input.tsx"
         }
@@ -486,10 +515,10 @@
       "type": "registry:ui",
       "title": "Input Group",
       "description": "Input group. Styled HTML flex wrapper.",
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/input-group.tsx",
+          "path": "packages/kit/src/components/ui/input-group.tsx",
           "type": "registry:ui",
           "target": "@ui/input-group.tsx"
         }
@@ -499,12 +528,12 @@
       "name": "input-otp",
       "type": "registry:ui",
       "title": "Input OTP",
-      "description": "One-time code input with per-character slots. Styled wrapper around @corvu/otp-field.",
-      "dependencies": ["@corvu/otp-field"],
+      "description": "One-time code input with per-character slots. Styled wrapper around @ui-sdk/solid/otp-input.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/input-otp.tsx",
+          "path": "packages/kit/src/components/ui/input-otp.tsx",
           "type": "registry:ui",
           "target": "@ui/input-otp.tsx"
         }
@@ -518,7 +547,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/item.tsx",
+          "path": "packages/kit/src/components/ui/item.tsx",
           "type": "registry:ui",
           "target": "@ui/item.tsx"
         }
@@ -532,7 +561,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/kbd.tsx",
+          "path": "packages/kit/src/components/ui/kbd.tsx",
           "type": "registry:ui",
           "target": "@ui/kbd.tsx"
         }
@@ -546,7 +575,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/label.tsx",
+          "path": "packages/kit/src/components/ui/label.tsx",
           "type": "registry:ui",
           "target": "@ui/label.tsx"
         }
@@ -556,12 +585,12 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "Menubar. Styled wrapper around @kobalte/core/menubar.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils"],
+      "description": "Menubar. Styled wrapper around @ui-sdk/solid/menubar.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/menu-parts", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/menubar.tsx",
+          "path": "packages/kit/src/components/ui/menubar.tsx",
           "type": "registry:ui",
           "target": "@ui/menubar.tsx"
         }
@@ -575,7 +604,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/native-select.tsx",
+          "path": "packages/kit/src/components/ui/native-select.tsx",
           "type": "registry:ui",
           "target": "@ui/native-select.tsx"
         }
@@ -585,12 +614,12 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "Navigation menu. Several dropdowns that open on hover and share one viewport, from @kobalte/core/navigation-menu.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Navigation menu. Several dropdowns that open on hover and share one viewport, from @ui-sdk/solid/navigation-menu.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/navigation-menu.tsx",
+          "path": "packages/kit/src/components/ui/navigation-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/navigation-menu.tsx"
         }
@@ -600,12 +629,12 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Pagination. Styled wrapper around @kobalte/core/pagination.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Pagination. Styled wrapper around @ui-sdk/solid/pagination.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/pagination.tsx",
+          "path": "packages/kit/src/components/ui/pagination.tsx",
           "type": "registry:ui",
           "target": "@ui/pagination.tsx"
         }
@@ -615,12 +644,12 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Popover. Styled wrapper around @corvu/popover.",
-      "dependencies": ["@corvu/popover"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Popover. Styled wrapper around @ui-sdk/solid/popover.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/popover.tsx",
+          "path": "packages/kit/src/components/ui/popover.tsx",
           "type": "registry:ui",
           "target": "@ui/popover.tsx"
         }
@@ -630,12 +659,12 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Progress. Styled wrapper around @kobalte/core/progress.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Progress. Styled wrapper around @ui-sdk/solid/progress.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/progress.tsx",
+          "path": "packages/kit/src/components/ui/progress.tsx",
           "type": "registry:ui",
           "target": "@ui/progress.tsx"
         }
@@ -645,12 +674,12 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Radio Group. Styled wrapper around @kobalte/core/radio-group.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Radio Group. Styled wrapper around @ui-sdk/solid/radio.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/radio-group.tsx",
+          "path": "packages/kit/src/components/ui/radio-group.tsx",
           "type": "registry:ui",
           "target": "@ui/radio-group.tsx"
         }
@@ -660,12 +689,12 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Resizable panel groups with drag and keyboard handles. Styled wrapper around @corvu/resizable.",
-      "dependencies": ["@corvu/resizable"],
+      "description": "Resizable panel groups with drag and keyboard handles. Styled wrapper around @ui-sdk/solid/resizable.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/resizable.tsx",
+          "path": "packages/kit/src/components/ui/resizable.tsx",
           "type": "registry:ui",
           "target": "@ui/resizable.tsx"
         }
@@ -679,7 +708,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/scroll-area.tsx",
+          "path": "packages/kit/src/components/ui/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@ui/scroll-area.tsx"
         }
@@ -689,12 +718,12 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "Select. Styled wrapper around @kobalte/core/select.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Select. Styled wrapper around @ui-sdk/solid/select.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/select.tsx",
+          "path": "packages/kit/src/components/ui/select.tsx",
           "type": "registry:ui",
           "target": "@ui/select.tsx"
         }
@@ -704,12 +733,12 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Separator. Styled wrapper around @kobalte/core/separator.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Separator. Styled wrapper around @ui-sdk/solid/separator.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/separator.tsx",
+          "path": "packages/kit/src/components/ui/separator.tsx",
           "type": "registry:ui",
           "target": "@ui/separator.tsx"
         }
@@ -719,12 +748,12 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Sheet. Styled wrapper around @corvu/dialog.",
-      "dependencies": ["@corvu/dialog"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Sheet. Styled wrapper around @ui-sdk/solid/drawer.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/sheet.tsx",
+          "path": "packages/kit/src/components/ui/sheet.tsx",
           "type": "registry:ui",
           "target": "@ui/sheet.tsx"
         }
@@ -734,12 +763,11 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Skeleton. Styled wrapper around @kobalte/core/skeleton.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Skeleton. Styled HTML.",
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/skeleton.tsx",
+          "path": "packages/kit/src/components/ui/skeleton.tsx",
           "type": "registry:ui",
           "target": "@ui/skeleton.tsx"
         }
@@ -749,12 +777,12 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Slider. Styled wrapper around @kobalte/core/slider.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Slider. Styled wrapper around @ui-sdk/solid/slider.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/slider.tsx",
+          "path": "packages/kit/src/components/ui/slider.tsx",
           "type": "registry:ui",
           "target": "@ui/slider.tsx"
         }
@@ -768,7 +796,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/spinner.tsx",
+          "path": "packages/kit/src/components/ui/spinner.tsx",
           "type": "registry:ui",
           "target": "@ui/spinner.tsx"
         }
@@ -778,12 +806,12 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Switch. Styled wrapper around @kobalte/core/switch.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Switch. Styled wrapper around @ui-sdk/solid/switch.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/switch.tsx",
+          "path": "packages/kit/src/components/ui/switch.tsx",
           "type": "registry:ui",
           "target": "@ui/switch.tsx"
         }
@@ -797,7 +825,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/table.tsx",
+          "path": "packages/kit/src/components/ui/table.tsx",
           "type": "registry:ui",
           "target": "@ui/table.tsx"
         }
@@ -807,12 +835,12 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Tabs. Styled wrapper around @kobalte/core/tabs.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Tabs. Styled wrapper around @ui-sdk/solid/tabs.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/tabs.tsx",
+          "path": "packages/kit/src/components/ui/tabs.tsx",
           "type": "registry:ui",
           "target": "@ui/tabs.tsx"
         }
@@ -822,12 +850,12 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Textarea. Styled wrapper around @kobalte/core/text-field.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Textarea. Styled wrapper around @ui-sdk/solid/field.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/textarea.tsx",
+          "path": "packages/kit/src/components/ui/textarea.tsx",
           "type": "registry:ui",
           "target": "@ui/textarea.tsx"
         }
@@ -837,12 +865,12 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Toast. Styled wrapper around @kobalte/core/toast.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/button"],
+      "description": "Toast. Styled wrapper around @ui-sdk/solid/toast.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/toast.tsx",
+          "path": "packages/kit/src/components/ui/toast.tsx",
           "type": "registry:ui",
           "target": "@ui/toast.tsx"
         }
@@ -852,12 +880,12 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Toggle. Styled wrapper around @kobalte/core/toggle-button.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Toggle. Styled wrapper around @ui-sdk/solid/toggle.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/toggle.tsx",
+          "path": "packages/kit/src/components/ui/toggle.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle.tsx"
         }
@@ -867,12 +895,12 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Toggle Group. Styled wrapper around @kobalte/core/toggle-group.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/toggle"],
+      "description": "Toggle Group. Styled wrapper around @ui-sdk/solid/toggle.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/toggle", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/ui/toggle-group.tsx",
+          "path": "packages/kit/src/components/ui/toggle-group.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle-group.tsx"
         }
@@ -886,7 +914,7 @@
       "devDependencies": ["tw-animate-css"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/tokens.css",
+          "path": "packages/kit/src/components/m3/tokens.css",
           "type": "registry:file",
           "target": "~/src/m3-tokens.css"
         }
@@ -903,7 +931,8 @@
             "@apply bg-surface text-on-surface typescale-body-medium": {}
           }
         }
-      }
+      },
+      "docs": "Put `@layer ui-sdk;` on the first line of your Tailwind CSS file, above `@import \"tailwindcss\"`. The CLI cannot insert it there, and without it ui-sdk's base CSS can override the utilities."
     },
     {
       "name": "m3",
@@ -940,7 +969,7 @@
       "dependencies": ["@material/material-color-utilities"],
       "files": [
         {
-          "path": "packages/1.9/src/lib/m3/scheme.ts",
+          "path": "packages/kit/src/lib/m3/scheme.ts",
           "type": "registry:lib",
           "target": "@lib/m3-scheme.ts"
         }
@@ -951,11 +980,11 @@
       "type": "registry:ui",
       "title": "M3 Button",
       "description": "Expressive button: elevated, filled, tonal, outlined, text; sizes xs to xl; round or square; toggle variant.",
-      "dependencies": ["@kobalte/core"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/button.tsx",
+          "path": "packages/kit/src/components/m3/button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/button.tsx"
         }
@@ -966,11 +995,11 @@
       "type": "registry:ui",
       "title": "M3 Icon button",
       "description": "Icon button: standard, filled, tonal, outlined; five sizes, three widths; toggle variant.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/m3-button"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/icon-button.tsx",
+          "path": "packages/kit/src/components/m3/icon-button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/icon-button.tsx"
         }
@@ -984,7 +1013,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/fab.tsx",
+          "path": "packages/kit/src/components/m3/fab.tsx",
           "type": "registry:ui",
           "target": "@components/m3/fab.tsx"
         }
@@ -994,12 +1023,12 @@
       "name": "m3-fab-menu",
       "type": "registry:ui",
       "title": "M3 FAB menu",
-      "description": "FAB that opens a menu of related actions. Styled wrapper around @kobalte/core/dropdown-menu.",
-      "dependencies": ["@kobalte/core"],
+      "description": "FAB that opens a menu of related actions. Styled wrapper around @ui-sdk/solid/menu.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/fab-menu.tsx",
+          "path": "packages/kit/src/components/m3/fab-menu.tsx",
           "type": "registry:ui",
           "target": "@components/m3/fab-menu.tsx"
         }
@@ -1010,10 +1039,10 @@
       "type": "registry:ui",
       "title": "M3 Button group",
       "description": "Standard and connected button groups. Children take the group's size.",
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/m3-button"],
+      "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/button-group.tsx",
+          "path": "packages/kit/src/components/m3/button-group.tsx",
           "type": "registry:ui",
           "target": "@components/m3/button-group.tsx"
         }
@@ -1023,12 +1052,12 @@
       "name": "m3-segmented-button",
       "type": "registry:ui",
       "title": "M3 Segmented button",
-      "description": "Segmented button. Styled wrapper around @kobalte/core/toggle-group.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Segmented button. Styled wrapper around @ui-sdk/solid/toggle.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/segmented-button.tsx",
+          "path": "packages/kit/src/components/m3/segmented-button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/segmented-button.tsx"
         }
@@ -1039,11 +1068,11 @@
       "type": "registry:ui",
       "title": "M3 Split button",
       "description": "Main action joined to a menu trigger. Use with m3-menu.",
-      "dependencies": ["@kobalte/core"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/m3-button"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/split-button.tsx",
+          "path": "packages/kit/src/components/m3/split-button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/split-button.tsx"
         }
@@ -1053,12 +1082,12 @@
       "name": "m3-checkbox",
       "type": "registry:ui",
       "title": "M3 Checkbox",
-      "description": "Checkbox. Styled wrapper around @kobalte/core/checkbox.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Checkbox. Styled wrapper around @ui-sdk/solid/checkbox.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/checkbox.tsx",
+          "path": "packages/kit/src/components/m3/checkbox.tsx",
           "type": "registry:ui",
           "target": "@components/m3/checkbox.tsx"
         }
@@ -1068,12 +1097,12 @@
       "name": "m3-radio-group",
       "type": "registry:ui",
       "title": "M3 Radio group",
-      "description": "Radio group. Styled wrapper around @kobalte/core/radio-group.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Radio group. Styled wrapper around @ui-sdk/solid/radio.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/radio-group.tsx",
+          "path": "packages/kit/src/components/m3/radio-group.tsx",
           "type": "registry:ui",
           "target": "@components/m3/radio-group.tsx"
         }
@@ -1083,12 +1112,12 @@
       "name": "m3-switch",
       "type": "registry:ui",
       "title": "M3 Switch",
-      "description": "Switch with an optional icon handle. Styled wrapper around @kobalte/core/switch.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Switch with an optional icon handle. Styled wrapper around @ui-sdk/solid/switch.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/switch.tsx",
+          "path": "packages/kit/src/components/m3/switch.tsx",
           "type": "registry:ui",
           "target": "@components/m3/switch.tsx"
         }
@@ -1098,12 +1127,12 @@
       "name": "m3-slider",
       "type": "registry:ui",
       "title": "M3 Slider",
-      "description": "Expressive slider with a bar handle. Styled wrapper around @kobalte/core/slider.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Expressive slider with a bar handle. Styled wrapper around @ui-sdk/solid/slider.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/slider.tsx",
+          "path": "packages/kit/src/components/m3/slider.tsx",
           "type": "registry:ui",
           "target": "@components/m3/slider.tsx"
         }
@@ -1114,11 +1143,11 @@
       "type": "registry:ui",
       "title": "M3 Chips",
       "description": "Assist, filter, input, and suggestion chips.",
-      "dependencies": ["@kobalte/core"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/chip.tsx",
+          "path": "packages/kit/src/components/m3/chip.tsx",
           "type": "registry:ui",
           "target": "@components/m3/chip.tsx"
         }
@@ -1128,12 +1157,12 @@
       "name": "m3-text-field",
       "type": "registry:ui",
       "title": "M3 Text field",
-      "description": "Filled and outlined text field with a floating label. Styled wrapper around @kobalte/core/text-field.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Filled and outlined text field with a floating label. Styled wrapper around @ui-sdk/solid/field.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/text-field.tsx",
+          "path": "packages/kit/src/components/m3/text-field.tsx",
           "type": "registry:ui",
           "target": "@components/m3/text-field.tsx"
         }
@@ -1143,14 +1172,32 @@
       "name": "m3-search",
       "type": "registry:ui",
       "title": "M3 Search",
-      "description": "Search bar with docked results. Styled wrapper around @kobalte/core/search.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Search bar with docked results. Styled wrapper around @ui-sdk/solid/combobox.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/search.tsx",
+          "path": "packages/kit/src/components/m3/search.tsx",
           "type": "registry:ui",
           "target": "@components/m3/search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "m3-code-block",
+      "type": "registry:ui",
+      "title": "M3 Code block",
+      "description": "Code block with M3 surfaces, copy button, line numbers, and Shiki syntax highlighting.",
+      "registryDependencies": [
+        "bieniucieniu/solidx/m3-icon-button",
+        "bieniucieniu/solidx/utils",
+        "bieniucieniu/solidx/highlighted-code"
+      ],
+      "files": [
+        {
+          "path": "packages/kit/src/components/m3/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@components/m3/code-block.tsx"
         }
       ]
     },
@@ -1162,7 +1209,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/card.tsx",
+          "path": "packages/kit/src/components/m3/card.tsx",
           "type": "registry:ui",
           "target": "@components/m3/card.tsx"
         }
@@ -1176,7 +1223,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/list.tsx",
+          "path": "packages/kit/src/components/m3/list.tsx",
           "type": "registry:ui",
           "target": "@components/m3/list.tsx"
         }
@@ -1186,12 +1233,12 @@
       "name": "m3-divider",
       "type": "registry:ui",
       "title": "M3 Divider",
-      "description": "Divider. Styled wrapper around @kobalte/core/separator.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Divider. Styled wrapper around @ui-sdk/solid/separator.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/divider.tsx",
+          "path": "packages/kit/src/components/m3/divider.tsx",
           "type": "registry:ui",
           "target": "@components/m3/divider.tsx"
         }
@@ -1205,7 +1252,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/scroll-area.tsx",
+          "path": "packages/kit/src/components/m3/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@components/m3/scroll-area.tsx"
         }
@@ -1215,12 +1262,12 @@
       "name": "m3-dialog",
       "type": "registry:ui",
       "title": "M3 Dialog",
-      "description": "Basic and full-screen dialog. Styled wrapper around @corvu/dialog.",
-      "dependencies": ["@corvu/dialog"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/m3-button"],
+      "description": "Basic and full-screen dialog. Styled wrapper around @ui-sdk/solid/dialog.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/dialog.tsx",
+          "path": "packages/kit/src/components/m3/dialog.tsx",
           "type": "registry:ui",
           "target": "@components/m3/dialog.tsx"
         }
@@ -1230,12 +1277,12 @@
       "name": "m3-bottom-sheet",
       "type": "registry:ui",
       "title": "M3 Bottom sheet",
-      "description": "Modal bottom sheet with drag-to-dismiss. Styled wrapper around @corvu/drawer.",
-      "dependencies": ["@corvu/drawer"],
-      "registryDependencies": ["bieniucieniu/solidx/utils", "bieniucieniu/solidx/m3-scroll-area"],
+      "description": "Modal bottom sheet with drag-to-dismiss. Styled wrapper around @ui-sdk/solid/drawer.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "registryDependencies": ["bieniucieniu/solidx/m3-scroll-area", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/bottom-sheet.tsx",
+          "path": "packages/kit/src/components/m3/bottom-sheet.tsx",
           "type": "registry:ui",
           "target": "@components/m3/bottom-sheet.tsx"
         }
@@ -1245,12 +1292,12 @@
       "name": "m3-side-sheet",
       "type": "registry:ui",
       "title": "M3 Side sheet",
-      "description": "Modal side sheet. Styled wrapper around @corvu/dialog.",
-      "dependencies": ["@corvu/dialog"],
+      "description": "Modal side sheet. Styled wrapper around @ui-sdk/solid/dialog.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/side-sheet.tsx",
+          "path": "packages/kit/src/components/m3/side-sheet.tsx",
           "type": "registry:ui",
           "target": "@components/m3/side-sheet.tsx"
         }
@@ -1260,12 +1307,12 @@
       "name": "m3-menu",
       "type": "registry:ui",
       "title": "M3 Menu",
-      "description": "Menu with submenus and selectable items. Styled wrapper around @kobalte/core/dropdown-menu.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Menu with submenus and selectable items. Styled wrapper around @ui-sdk/solid/menu.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/menu.tsx",
+          "path": "packages/kit/src/components/m3/menu.tsx",
           "type": "registry:ui",
           "target": "@components/m3/menu.tsx"
         }
@@ -1275,12 +1322,12 @@
       "name": "m3-tooltip",
       "type": "registry:ui",
       "title": "M3 Tooltip",
-      "description": "Plain tooltip (@corvu/tooltip) and rich tooltip (@kobalte/core/hover-card).",
-      "dependencies": ["@corvu/tooltip", "@kobalte/core"],
+      "description": "Plain and rich tooltips on @ui-sdk/solid.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/tooltip.tsx",
+          "path": "packages/kit/src/components/m3/tooltip.tsx",
           "type": "registry:ui",
           "target": "@components/m3/tooltip.tsx"
         }
@@ -1290,12 +1337,12 @@
       "name": "m3-snackbar",
       "type": "registry:ui",
       "title": "M3 Snackbar",
-      "description": "Snackbar in its own toast region. Styled wrapper around @kobalte/core/toast.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Snackbar in its own toast region. Styled wrapper around @ui-sdk/solid/toast.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/snackbar.tsx",
+          "path": "packages/kit/src/components/m3/snackbar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/snackbar.tsx"
         }
@@ -1309,7 +1356,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/badge.tsx",
+          "path": "packages/kit/src/components/m3/badge.tsx",
           "type": "registry:ui",
           "target": "@components/m3/badge.tsx"
         }
@@ -1319,12 +1366,12 @@
       "name": "m3-progress",
       "type": "registry:ui",
       "title": "M3 Progress",
-      "description": "Linear (flat or wavy) and circular progress. Styled wrapper around @kobalte/core/progress.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Linear (flat or wavy) and circular progress. Styled wrapper around @ui-sdk/solid/progress.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/progress.tsx",
+          "path": "packages/kit/src/components/m3/progress.tsx",
           "type": "registry:ui",
           "target": "@components/m3/progress.tsx"
         }
@@ -1338,7 +1385,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/loading-indicator.tsx",
+          "path": "packages/kit/src/components/m3/loading-indicator.tsx",
           "type": "registry:ui",
           "target": "@components/m3/loading-indicator.tsx"
         }
@@ -1352,7 +1399,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/app-bar.tsx",
+          "path": "packages/kit/src/components/m3/app-bar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/app-bar.tsx"
         }
@@ -1366,7 +1413,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/toolbar.tsx",
+          "path": "packages/kit/src/components/m3/toolbar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/toolbar.tsx"
         }
@@ -1376,12 +1423,12 @@
       "name": "m3-tabs",
       "type": "registry:ui",
       "title": "M3 Tabs",
-      "description": "Primary and secondary tabs. Styled wrapper around @kobalte/core/tabs.",
-      "dependencies": ["@kobalte/core"],
+      "description": "Primary and secondary tabs. Styled wrapper around @ui-sdk/solid/tabs.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/tabs.tsx",
+          "path": "packages/kit/src/components/m3/tabs.tsx",
           "type": "registry:ui",
           "target": "@components/m3/tabs.tsx"
         }
@@ -1395,7 +1442,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/navigation-bar.tsx",
+          "path": "packages/kit/src/components/m3/navigation-bar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/navigation-bar.tsx"
         }
@@ -1409,7 +1456,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/navigation-rail.tsx",
+          "path": "packages/kit/src/components/m3/navigation-rail.tsx",
           "type": "registry:ui",
           "target": "@components/m3/navigation-rail.tsx"
         }
@@ -1420,16 +1467,16 @@
       "type": "registry:ui",
       "title": "M3 Navigation drawer",
       "description": "Standard and modal navigation drawers.",
-      "dependencies": ["@corvu/drawer"],
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/1.9/src/components/m3/navigation-drawer.tsx",
+          "path": "packages/kit/src/components/m3/navigation-drawer.tsx",
           "type": "registry:ui",
           "target": "@components/m3/navigation-drawer.tsx"
         }
       ]
     }
   ],
-  "include": ["packages/1.9/registry.json"]
+  "include": ["packages/kit/registry.json"]
 }

@@ -12,7 +12,7 @@ import { Show } from "solid-js";
 import { getSelectionChanges } from "#kit/lib/utils/xyflow/changes";
 import { useFlow } from "../context";
 import { cx } from "#kit/lib/utils/xyflow/cx";
-import type { FlowEdge, FlowNode } from "#kit/lib/xyflow/types";
+import type { FlowEdge, FlowNode } from "../../../lib/xyflow/types";
 
 const layerStyle: JSX.CSSProperties = {
   position: "absolute",

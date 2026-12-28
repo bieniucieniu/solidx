@@ -19,7 +19,7 @@ import {
   type AnimationControls,
   type MotionComponentProps,
   type MotionStyle,
-} from "#kit/lib/motion/types";
+} from "../../lib/motion/types";
 
 const components = new Map<string, Component<MotionComponentProps>>();
 

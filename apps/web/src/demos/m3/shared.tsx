@@ -1,7 +1,7 @@
 import { cn } from "@solidx/kit/m3";
 import { type JSX } from "@solidjs/web";
 
-/** Demo helpers. No app aliases, so Storybook can render the same demos. */
+/** Demo helpers. */
 export function DemoRow(props: { label: string; children: JSX.Element; class?: string }) {
   return (
     <div class="flex flex-col gap-2">
