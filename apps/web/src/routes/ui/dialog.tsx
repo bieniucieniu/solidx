@@ -8,7 +8,7 @@ const snippet = `import {
   DialogClose,
   DialogContent,
   DialogDescription,
-  DialogLabel,
+  DialogTitle,
   DialogOverlay,
   DialogTrigger,
 } from "@solidx/kit/ui";
@@ -17,7 +17,7 @@ const snippet = `import {
   <DialogTrigger class={buttonVariants()}>Open</DialogTrigger>
   <DialogOverlay />
   <DialogContent>
-    <DialogLabel>Edit profile</DialogLabel>
+    <DialogTitle>Edit profile</DialogTitle>
     <DialogDescription>Details</DialogDescription>
     <DialogClose>Close</DialogClose>
   </DialogContent>

@@ -14,8 +14,6 @@ import { cn, partClass } from "@/lib/utils";
 
 // A sheet is ui-sdk's Drawer from a side edge: it slides in, and can be swiped away.
 
-type SheetSide = "top" | "right" | "bottom" | "left";
-
 /** A panel from an edge of the screen. `side` defaults to `right`. */
 export function Sheet(props: ComponentProps<typeof DrawerPrimitive>) {
   return <DrawerPrimitive {...props} side={props.side ?? "right"} />;
@@ -39,12 +37,10 @@ export function SheetOverlay(props: ComponentProps<typeof DrawerBackdropPrimitiv
 
 export function SheetContent(
   props: ComponentProps<typeof DrawerContentPrimitive> & {
-    /** Set the side on `Sheet`. Kept here for 1.9 call sites; it is ignored. */
-    side?: SheetSide;
     showCloseButton?: boolean;
   },
 ) {
-  const rest = omit(props, "side", "showCloseButton");
+  const rest = omit(props, "showCloseButton");
   return (
     <DrawerContentPrimitive
       data-close-button={(props.showCloseButton ?? true) ? "" : undefined}
@@ -110,9 +106,6 @@ export function SheetTitle(props: ComponentProps<typeof DrawerTitlePrimitive>) {
     />
   );
 }
-
-/** The 1.9 name for the title. */
-export const SheetLabel = SheetTitle;
 
 export function SheetDescription(props: ComponentProps<typeof DrawerDescriptionPrimitive>) {
   return (

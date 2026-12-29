@@ -19,7 +19,6 @@ export default function ChipPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/chip.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ChipDemo />
     </DocsPage>

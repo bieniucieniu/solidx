@@ -17,7 +17,6 @@ export default function SnackbarPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/snackbar.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SnackbarDemo />
     </DocsPage>

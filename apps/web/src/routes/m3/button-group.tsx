@@ -21,7 +21,6 @@ export default function ButtonGroupPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/button-group.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ButtonGroupDemo />
     </DocsPage>

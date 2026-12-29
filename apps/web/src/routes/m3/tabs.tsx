@@ -23,7 +23,6 @@ export default function TabsPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/tabs.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <TabsDemo />
     </DocsPage>

@@ -54,9 +54,6 @@ export function PopoverTitle(props: ComponentProps<typeof PopoverTitlePrimitive>
   return <PopoverTitlePrimitive {...props} class={partClass("text-sm font-medium", props.class)} />;
 }
 
-/** The 1.9 name for the title. */
-export const PopoverLabel = PopoverTitle;
-
 export function PopoverDescription(props: ComponentProps<typeof PopoverDescriptionPrimitive>) {
   return (
     <PopoverDescriptionPrimitive

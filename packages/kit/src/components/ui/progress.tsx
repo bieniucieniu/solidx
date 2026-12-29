@@ -32,9 +32,6 @@ export function ProgressValue(props: ComponentProps<typeof ProgressValuePrimitiv
   );
 }
 
-/** The 1.9 name for the value. */
-export const ProgressValueLabel = ProgressValue;
-
 export function ProgressTrack(props: ComponentProps<typeof ProgressTrackPrimitive>) {
   return (
     <ProgressTrackPrimitive
@@ -59,6 +56,3 @@ export function ProgressIndicator(props: ComponentProps<typeof ProgressIndicator
     />
   );
 }
-
-/** The 1.9 name for the indicator. */
-export const ProgressFill = ProgressIndicator;

@@ -14,14 +14,6 @@ export type FlowProps = {
   style?: JSX.CSSProperties;
 };
 
-const layerStyle: JSX.CSSProperties = {
-  position: "absolute",
-  width: "100%",
-  height: "100%",
-  top: 0,
-  left: 0,
-};
-
 export function Flow(props: FlowProps) {
   return (
     <FlowProvider flow={props.flow}>
@@ -92,8 +84,7 @@ function FlowSurface(props: { class?: string; style?: JSX.CSSProperties; childre
         ref={(el) => {
           renderer = el;
         }}
-        class="xy-flow__renderer"
-        style={layerStyle}
+        class="xy-flow__renderer xy-flow__container"
       >
         <Pane>
           <div
@@ -103,7 +94,7 @@ function FlowSurface(props: { class?: string; style?: JSX.CSSProperties; childre
               transform: `translate(${flow.transform[0]}px, ${flow.transform[1]}px) scale(${flow.transform[2]})`,
             }}
           >
-            <div class="xy-flow__edges" style={layerStyle}>
+            <div class="xy-flow__edges xy-flow__container">
               <For each={flow.edges}>
                 {(edge) => (
                   <Show when={!edge.hidden}>
@@ -112,7 +103,7 @@ function FlowSurface(props: { class?: string; style?: JSX.CSSProperties; childre
                 )}
               </For>
             </div>
-            <div class="xy-flow__nodes" style={layerStyle}>
+            <div class="xy-flow__nodes xy-flow__container">
               <For each={flow.nodes}>
                 {(node) => <NodeView node={node} resizeObserver={resizeObserver} />}
               </For>

@@ -1,5 +1,4 @@
 import {
-  ConnectionLineType,
   ConnectionMode,
   Position,
   getBezierPath,
@@ -35,58 +34,35 @@ export function BaseEdge(props: {
   );
 }
 
-function pathFor(props: EdgeComponentProps) {
-  const sourcePosition = props.sourcePosition ?? Position.Bottom;
-  const targetPosition = props.targetPosition ?? Position.Top;
-  if (props.edge.type === "straight") {
-    return getStraightPath({
-      sourceX: props.sourceX,
-      sourceY: props.sourceY,
-      targetX: props.targetX,
-      targetY: props.targetY,
-    })[0];
+type EdgePathParams = Parameters<typeof getBezierPath>[0];
+
+/** The path of a built-in edge type. `ConnectionLineType` values are the same strings. */
+function edgePath(type: string | undefined, params: EdgePathParams): string {
+  switch (type) {
+    case "straight":
+      return getStraightPath(params)[0];
+    case "step":
+      return getSmoothStepPath({ ...params, borderRadius: 0 })[0];
+    case "smoothstep":
+      return getSmoothStepPath(params)[0];
+    default:
+      return getBezierPath(params)[0];
   }
-  if (props.edge.type === "step") {
-    return getSmoothStepPath({
-      sourceX: props.sourceX,
-      sourceY: props.sourceY,
-      targetX: props.targetX,
-      targetY: props.targetY,
-      sourcePosition,
-      targetPosition,
-      borderRadius: 0,
-    })[0];
-  }
-  if (props.edge.type === "smoothstep") {
-    return getSmoothStepPath({
-      sourceX: props.sourceX,
-      sourceY: props.sourceY,
-      targetX: props.targetX,
-      targetY: props.targetY,
-      sourcePosition,
-      targetPosition,
-    })[0];
-  }
-  return getBezierPath({
-    sourceX: props.sourceX,
-    sourceY: props.sourceY,
-    targetX: props.targetX,
-    targetY: props.targetY,
-    sourcePosition,
-    targetPosition,
-  })[0];
 }
 
+/** Draws every built-in edge type; `edge.type` picks the path. */
 export function BuiltinEdge(props: EdgeComponentProps) {
-  return <BaseEdge path={pathFor(props)} style={props.edge.style} />;
+  const path = () =>
+    edgePath(props.edge.type, {
+      sourceX: props.sourceX,
+      sourceY: props.sourceY,
+      sourcePosition: props.sourcePosition ?? Position.Bottom,
+      targetX: props.targetX,
+      targetY: props.targetY,
+      targetPosition: props.targetPosition ?? Position.Top,
+    });
+  return <BaseEdge path={path()} style={props.edge.style} />;
 }
-
-export const builtinEdgeTypes = {
-  default: BuiltinEdge,
-  straight: BuiltinEdge,
-  step: BuiltinEdge,
-  smoothstep: BuiltinEdge,
-};
 
 function trackHandleBounds(node: {
   internals?: { handleBounds?: { source: unknown[] | null; target: unknown[] | null } };
@@ -108,14 +84,6 @@ function trackHandleBounds(node: {
     }
   }
 }
-
-const containerStyle = {
-  position: "absolute",
-  width: "100%",
-  height: "100%",
-  top: "0",
-  left: "0",
-} as const;
 
 export function EdgeView(props: { edge: FlowEdge }) {
   const flow = useFlow();
@@ -164,12 +132,7 @@ export function EdgeView(props: { edge: FlowEdge }) {
     };
   });
 
-  const EdgeComponent = dynamic(
-    () =>
-      flow.edgeTypes[props.edge.type || "default"] ??
-      builtinEdgeTypes[(props.edge.type || "default") as keyof typeof builtinEdgeTypes] ??
-      builtinEdgeTypes.default,
-  );
+  const EdgeComponent = dynamic(() => flow.edgeTypes[props.edge.type || "default"] ?? BuiltinEdge);
 
   const onClick = (event: MouseEvent) => {
     event.stopPropagation();
@@ -219,20 +182,14 @@ export function ConnectionLine() {
     const connection = flow.connection;
     if (!connection.inProgress) return "";
     const to = pointToRendererPoint(connection.to, flow.transform);
-    const params = {
+    return edgePath(flow.connectionLineType, {
       sourceX: connection.from.x,
       sourceY: connection.from.y,
       sourcePosition: connection.fromPosition,
       targetX: to.x,
       targetY: to.y,
       targetPosition: connection.toPosition,
-    };
-    const type = flow.connectionLineType;
-    if (type === ConnectionLineType.Straight) return getStraightPath(params)[0];
-    if (type === ConnectionLineType.Step)
-      return getSmoothStepPath({ ...params, borderRadius: 0 })[0];
-    if (type === ConnectionLineType.SmoothStep) return getSmoothStepPath(params)[0];
-    return getBezierPath(params)[0];
+    });
   });
 
   return (
@@ -245,7 +202,6 @@ export function ConnectionLine() {
           "xy-flow__container",
           getConnectionStatus(flow.connection.isValid) ?? false,
         )}
-        style={containerStyle}
       >
         <path d={path()} class="xy-flow__connection-path" fill="none" />
       </svg>

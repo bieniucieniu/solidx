@@ -14,14 +14,6 @@ import { useFlow } from "../context";
 import { cx } from "@/lib/utils/xyflow/cx";
 import type { FlowEdge, FlowNode } from "@/lib/xyflow/types";
 
-const layerStyle: JSX.CSSProperties = {
-  position: "absolute",
-  width: "100%",
-  height: "100%",
-  top: 0,
-  left: 0,
-};
-
 export function Pane(props: { children: JSX.Element }) {
   const flow = useFlow();
   let container: HTMLDivElement | undefined;
@@ -120,12 +112,11 @@ export function Pane(props: { children: JSX.Element }) {
       ref={(el) => {
         container = el;
       }}
-      class={cx("xy-flow__pane", {
+      class={cx("xy-flow__pane xy-flow__container", {
         draggable: !selecting(),
         dragging: flow.paneDragging,
         selection: selecting(),
       })}
-      style={layerStyle}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

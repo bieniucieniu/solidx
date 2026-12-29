@@ -35,7 +35,7 @@ import {
   Separator,
   Slider,
   SliderControl,
-  SliderFill,
+  SliderIndicator,
   SliderThumb,
   SliderTrack,
   Toggle,
@@ -211,7 +211,7 @@ function PropertiesPanel() {
             >
               <SliderControl>
                 <SliderTrack>
-                  <SliderFill />
+                  <SliderIndicator />
                   <SliderThumb aria-label="Opacity" />
                 </SliderTrack>
               </SliderControl>

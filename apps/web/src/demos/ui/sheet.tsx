@@ -6,7 +6,7 @@ import {
   SheetDescription,
   SheetFooter,
   SheetHeader,
-  SheetLabel,
+  SheetTitle,
   SheetOverlay,
   SheetTrigger,
 } from "@solidx/kit/ui";
@@ -19,12 +19,12 @@ export function SheetDemo() {
     <div class="flex flex-wrap gap-2">
       <For each={sides}>
         {(side) => (
-          <Sheet>
+          <Sheet side={side}>
             <SheetTrigger class={buttonVariants({ variant: "outline" })}>Open {side}</SheetTrigger>
             <SheetOverlay />
-            <SheetContent side={side}>
+            <SheetContent>
               <SheetHeader>
-                <SheetLabel>Settings</SheetLabel>
+                <SheetTitle>Settings</SheetTitle>
                 <SheetDescription>Changes apply to this project.</SheetDescription>
               </SheetHeader>
               <p class="text-muted-foreground">Content placed directly in the sheet is padded.</p>

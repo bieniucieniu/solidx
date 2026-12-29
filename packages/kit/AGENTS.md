@@ -50,4 +50,4 @@ In files the registry ships, import across folders with `@/…` (`@/lib/utils`),
 
 ## Solid 2.0 rules
 
-The Solid 2.0 rules are the repo default and live in the root [AGENTS.md](../../AGENTS.md#package-development-solid-20-default).
+The Solid 2.0 rules are the repo default and live in the root [AGENTS.md](../../AGENTS.md#package-development-solid-20).

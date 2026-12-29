@@ -205,9 +205,6 @@ export function ComboboxGroupLabel(props: ComponentProps<typeof ComboboxGroupLab
   );
 }
 
-/** The 1.9 name for a group label. */
-export const ComboboxSection = ComboboxGroupLabel;
-
 export function ComboboxSeparator(props: ComponentProps<typeof ComboboxSeparatorPrimitive>) {
   return (
     <ComboboxSeparatorPrimitive

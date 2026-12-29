@@ -146,6 +146,3 @@ export function ToastClose(
     </ToastClosePrimitive>
   );
 }
-
-/** The 1.9 name for the close button. */
-export const ToastCloseButton = ToastClose;

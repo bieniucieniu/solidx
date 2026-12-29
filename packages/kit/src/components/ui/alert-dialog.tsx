@@ -105,9 +105,6 @@ export function AlertDialogTitle(props: ComponentProps<typeof AlertDialogTitlePr
   );
 }
 
-/** The 1.9 name for the title. */
-export const AlertDialogLabel = AlertDialogTitle;
-
 export function AlertDialogDescription(
   props: ComponentProps<typeof AlertDialogDescriptionPrimitive>,
 ) {

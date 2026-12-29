@@ -63,9 +63,6 @@ export function SliderIndicator(props: ComponentProps<typeof SliderIndicatorPrim
   );
 }
 
-/** The 1.9 name for the indicator. */
-export const SliderFill = SliderIndicator;
-
 export function SliderThumb(props: ComponentProps<typeof SliderThumbPrimitive>) {
   return (
     <SliderThumbPrimitive
@@ -86,6 +83,3 @@ export function SliderValue(props: ComponentProps<typeof SliderValuePrimitive>) 
     />
   );
 }
-
-/** The 1.9 name for the value. */
-export const SliderValueLabel = SliderValue;

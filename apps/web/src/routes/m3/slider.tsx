@@ -21,7 +21,6 @@ export default function SliderPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/slider.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SliderDemo />
     </DocsPage>

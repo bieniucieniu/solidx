@@ -34,7 +34,6 @@ export default function SearchPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/search.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SearchDemo />
     </DocsPage>

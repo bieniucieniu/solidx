@@ -37,7 +37,9 @@ export class SolidRenderer<P extends AnyProps = AnyProps> {
     this.component = component;
     this.editor = editor;
 
-    const [store, setStore] = createStore<AnyProps>({ ...props });
+    // Shallow: each prop is reactive, but the editor, nodes and decorations are served as they
+    // are. A deep store would wrap these class instances in proxies.
+    const [store, setStore] = createStore<AnyProps>({ ...props }, { shallow: true });
     this.props = store as P;
     // Merge like Tiptap React: a partial update (e.g. `{ selected: true }`) keeps the other props.
     this.setProps = (newProps: Partial<P>) =>

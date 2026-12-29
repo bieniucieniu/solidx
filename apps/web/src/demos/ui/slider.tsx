@@ -1,10 +1,10 @@
 import {
   Slider,
   SliderControl,
-  SliderFill,
+  SliderIndicator,
   SliderThumb,
   SliderTrack,
-  SliderValueLabel,
+  SliderValue,
 } from "@solidx/kit/ui";
 import { createSignal } from "solid-js";
 
@@ -21,11 +21,11 @@ export function SliderDemo() {
     >
       <div class="flex items-center justify-between">
         <span class="text-xs/relaxed font-medium text-foreground">Volume</span>
-        <SliderValueLabel />
+        <SliderValue />
       </div>
       <SliderControl>
         <SliderTrack>
-          <SliderFill />
+          <SliderIndicator />
           <SliderThumb aria-label="Volume" />
         </SliderTrack>
       </SliderControl>

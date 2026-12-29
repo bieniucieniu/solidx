@@ -20,7 +20,6 @@ export default function FabMenuPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/fab-menu.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <FabMenuDemo />
     </DocsPage>

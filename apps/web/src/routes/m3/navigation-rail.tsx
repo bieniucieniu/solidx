@@ -23,7 +23,6 @@ export default function NavigationRailPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/navigation-rail.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <NavigationRailDemo />
     </DocsPage>

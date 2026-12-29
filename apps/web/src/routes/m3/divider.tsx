@@ -16,7 +16,6 @@ export default function DividerPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/divider.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <DividerDemo />
     </DocsPage>

@@ -1,4 +1,4 @@
-import type { HighlighterCore, LanguageInput, ThemedToken } from "@shikijs/core";
+import type { HighlighterCore, LanguageRegistration, ThemedToken } from "@shikijs/core";
 
 export type HighlightedToken = Pick<ThemedToken, "content" | "htmlStyle">;
 export type HighlightedLine = HighlightedToken[];
@@ -7,7 +7,7 @@ export type HighlightedLine = HighlightedToken[];
  * Languages that load on first use. `ansi` (terminal output) is built into Shiki.
  * Anything else renders as plain text.
  */
-const languages: Record<string, LanguageInput> = {
+const languages: Record<string, () => Promise<{ default: LanguageRegistration[] }>> = {
   bash: () => import("@shikijs/langs/bash"),
   css: () => import("@shikijs/langs/css"),
   diff: () => import("@shikijs/langs/diff"),
@@ -44,10 +44,16 @@ let highlighter: Promise<HighlighterCore> | undefined;
 const loaded = new Map<string, Promise<void>>();
 
 function getHighlighter() {
-  highlighter ??= Promise.all([import("@shikijs/core"), import("@shikijs/engine-javascript")])
-    .then(([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) =>
+  // The chunks don't depend on each other, so load them all at once.
+  highlighter ??= Promise.all([
+    import("@shikijs/core"),
+    import("@shikijs/engine-javascript"),
+    import("@shikijs/themes/github-light"),
+    import("@shikijs/themes/github-dark"),
+  ])
+    .then(([{ createHighlighterCore }, { createJavaScriptRegexEngine }, light, dark]) =>
       createHighlighterCore({
-        themes: [import("@shikijs/themes/github-light"), import("@shikijs/themes/github-dark")],
+        themes: [light, dark],
         langs: [],
         engine: createJavaScriptRegexEngine(),
       }),
@@ -58,6 +64,21 @@ function getHighlighter() {
       throw error;
     });
   return highlighter;
+}
+
+function loadLanguage(lang: string): Promise<void> | undefined {
+  if (lang === "ansi") return undefined;
+  let ready = loaded.get(lang);
+  if (!ready) {
+    ready = Promise.all([getHighlighter(), languages[lang]()])
+      .then(([core, grammar]) => core.loadLanguage(grammar))
+      .catch((error: unknown) => {
+        loaded.delete(lang);
+        throw error;
+      });
+    loaded.set(lang, ready);
+  }
+  return ready;
 }
 
 /**
@@ -71,18 +92,7 @@ export async function highlightCode(
 ): Promise<HighlightedLine[] | undefined> {
   const lang = resolveLanguage(language);
   if (!lang) return undefined;
-  const core = await getHighlighter();
-  if (lang !== "ansi") {
-    let ready = loaded.get(lang);
-    if (!ready) {
-      ready = core.loadLanguage(languages[lang]).catch((error: unknown) => {
-        loaded.delete(lang);
-        throw error;
-      });
-      loaded.set(lang, ready);
-    }
-    await ready;
-  }
+  const [core] = await Promise.all([getHighlighter(), loadLanguage(lang)]);
   const { tokens } = core.codeToTokens(code.replace(/\n$/, ""), {
     lang,
     themes: highlightThemes,

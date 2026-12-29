@@ -2,6 +2,7 @@ import { animate, drag, hover, inView, press, styleEffect } from "motion";
 import type { MotionValue } from "motion";
 import {
   instantTarget,
+  isControls,
   isLabel,
   omitKeys,
   prefersReducedMotion,
@@ -13,7 +14,10 @@ import {
 import type {
   AnimationControls,
   AnimationRunner,
+  DragAxis,
+  DragConstraints,
   DragControls,
+  GestureInfo,
   ReducedMotion,
   Target,
   TargetResolver,
@@ -46,11 +50,11 @@ export interface MotionSnapshot {
   whileFocus: TargetResolver | undefined;
   whileInView: TargetResolver | undefined;
   whileDrag: TargetResolver | undefined;
-  drag: boolean | "x" | "y" | undefined;
-  dragConstraints: MotionSnapshotConstraints;
+  drag: DragAxis | undefined;
+  dragConstraints: DragConstraints | Element | undefined;
   dragElastic: number | boolean | undefined;
   dragMomentum: boolean | undefined;
-  dragSnapToOrigin: boolean | "x" | "y" | undefined;
+  dragSnapToOrigin: DragAxis | undefined;
   dragDirectionLock: boolean | undefined;
   dragPropagation: boolean | undefined;
   dragControls: DragControls | undefined;
@@ -60,21 +64,14 @@ export interface MotionSnapshot {
   onTap: ((event: PointerEvent) => void) | undefined;
   onTapStart: ((event: PointerEvent) => void) | undefined;
   onTapCancel: ((event: PointerEvent) => void) | undefined;
-  onDragStart:
-    | ((event: PointerEvent, info: { point: { x: number; y: number } }) => void)
-    | undefined;
-  onDrag: ((event: PointerEvent, info: { point: { x: number; y: number } }) => void) | undefined;
-  onDragEnd: ((event: PointerEvent, info: { point: { x: number; y: number } }) => void) | undefined;
+  onDragStart: ((event: PointerEvent, info: GestureInfo) => void) | undefined;
+  onDrag: ((event: PointerEvent, info: GestureInfo) => void) | undefined;
+  onDragEnd: ((event: PointerEvent, info: GestureInfo) => void) | undefined;
   onViewportEnter: (() => void) | undefined;
   onViewportLeave: (() => void) | undefined;
   onUpdate: ((latest: unknown) => void) | undefined;
   styleValues: Record<string, MotionValue>;
 }
-
-type MotionSnapshotConstraints =
-  | { top?: number; left?: number; right?: number; bottom?: number }
-  | Element
-  | undefined;
 
 type GestureName = "whileDrag" | "whileTap" | "whileHover" | "whileFocus" | "whileInView";
 
@@ -97,11 +94,6 @@ export function bindDragControls(controls: DragControls, start: (event: PointerE
 
 export function startDragControls(controls: DragControls, event: PointerEvent) {
   dragStarts.get(controls)?.(event);
-}
-
-function isControls(value: unknown): value is AnimationControls {
-  if (!value || typeof value !== "object") return false;
-  return "subscribe" in value && "start" in value && "stop" in value;
 }
 
 function finished(playback: Playback): Promise<void> {
@@ -127,7 +119,7 @@ export class MotionState {
   private entered = false;
   private lastPlay = "";
   private gestureKey = "";
-  private constraints: MotionSnapshotConstraints;
+  private constraints: DragConstraints | Element | undefined;
   private styleValues: Record<string, MotionValue> | undefined;
   private styleStop: (() => void) | undefined;
   private gestureStop: Array<() => void> = [];
@@ -268,13 +260,11 @@ export class MotionState {
         hover(element, (_node, event) => {
           this.flags.whileHover = true;
           this.snap?.onHoverStart?.(event);
-          this.lastPlay = "";
-          this.playBase();
+          this.replay();
           return (end) => {
             this.flags.whileHover = false;
             this.snap?.onHoverEnd?.(end);
-            this.lastPlay = "";
-            this.playBase();
+            this.replay();
           };
         }),
       );
@@ -285,14 +275,12 @@ export class MotionState {
         press(element, (_node, event) => {
           this.flags.whileTap = true;
           this.snap?.onTapStart?.(event);
-          this.lastPlay = "";
-          this.playBase();
+          this.replay();
           return (end, info) => {
             this.flags.whileTap = false;
             if (info.success) this.snap?.onTap?.(end);
             else this.snap?.onTapCancel?.(end);
-            this.lastPlay = "";
-            this.playBase();
+            this.replay();
           };
         }),
       );
@@ -301,13 +289,11 @@ export class MotionState {
     if (snap.whileFocus) {
       const onFocus = () => {
         this.flags.whileFocus = true;
-        this.lastPlay = "";
-        this.playBase();
+        this.replay();
       };
       const onBlur = () => {
         this.flags.whileFocus = false;
-        this.lastPlay = "";
-        this.playBase();
+        this.replay();
       };
       element.addEventListener("focus", onFocus);
       element.addEventListener("blur", onBlur);
@@ -324,14 +310,12 @@ export class MotionState {
           () => {
             this.flags.whileInView = true;
             this.snap?.onViewportEnter?.();
-            this.lastPlay = "";
-            this.playBase();
+            this.replay();
             if (snap.viewport?.once) return;
             return () => {
               this.flags.whileInView = false;
               this.snap?.onViewportLeave?.();
-              this.lastPlay = "";
-              this.playBase();
+              this.replay();
             };
           },
           {
@@ -357,8 +341,7 @@ export class MotionState {
             this.flags.whileDrag = true;
             if (event instanceof PointerEvent)
               this.snap?.onDragStart?.(event, { point: info.point });
-            this.lastPlay = "";
-            this.playBase();
+            this.replay();
           },
           onMove: (event, info) => {
             if (event instanceof PointerEvent) this.snap?.onDrag?.(event, { point: info.point });
@@ -366,8 +349,7 @@ export class MotionState {
           onEnd: (event, info) => {
             this.flags.whileDrag = false;
             if (event instanceof PointerEvent) this.snap?.onDragEnd?.(event, { point: info.point });
-            this.lastPlay = "";
-            this.playBase();
+            this.replay();
           },
         }),
       );
@@ -389,6 +371,12 @@ export class MotionState {
   }
 
   private boundDrag: DragControls | undefined;
+
+  /** Plays the current state again, even when the target is the one played last. */
+  private replay() {
+    this.lastPlay = "";
+    this.playBase();
+  }
 
   private playBase() {
     const snap = this.snap;

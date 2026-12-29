@@ -16,7 +16,6 @@ export default function ScrollAreaPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/scroll-area.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ScrollAreaDemo />
     </DocsPage>

@@ -20,7 +20,6 @@ export default function SwitchPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/switch.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SwitchDemo />
     </DocsPage>

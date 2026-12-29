@@ -25,7 +25,7 @@ export function BottomSheetOverlay(props: ComponentProps<typeof DrawerBackdropPr
   return (
     <DrawerBackdropPrimitive
       {...props}
-      class={partClass(() => cn("fixed inset-0 z-50 bg-scrim/32"), props.class)}
+      class={partClass("fixed inset-0 z-50 bg-scrim/32", props.class)}
     />
   );
 }
@@ -40,10 +40,7 @@ export function BottomSheetContent(props: ComponentProps<typeof DrawerContentPri
     <DrawerContentPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "z-50 mx-auto flex max-h-[calc(100%-4.5rem)] w-full max-w-160 flex-col rounded-t-extra-large bg-surface-container-low px-4 pb-6 text-on-surface shadow-level-1 outline-none after:absolute after:inset-x-0 after:top-full after:h-1/2 after:bg-inherit medium:mt-18",
-          ),
+        "z-50 mx-auto flex max-h-[calc(100%-4.5rem)] w-full max-w-160 flex-col rounded-t-extra-large bg-surface-container-low px-4 pb-6 text-on-surface shadow-level-1 outline-none after:absolute after:inset-x-0 after:top-full after:h-1/2 after:bg-inherit medium:mt-18",
         props.class,
       )}
     />
@@ -69,7 +66,7 @@ export function BottomSheetTitle(props: ComponentProps<typeof DrawerTitlePrimiti
   return (
     <DrawerTitlePrimitive
       {...props}
-      class={partClass(() => cn("px-2 pb-2 typescale-title-large text-on-surface"), props.class)}
+      class={partClass("px-2 pb-2 typescale-title-large text-on-surface", props.class)}
     />
   );
 }
@@ -78,7 +75,7 @@ export function BottomSheetDescription(props: ComponentProps<typeof DrawerDescri
   return (
     <DrawerDescriptionPrimitive
       {...props}
-      class={partClass(() => cn("px-2 typescale-body-medium text-on-surface-variant"), props.class)}
+      class={partClass("px-2 typescale-body-medium text-on-surface-variant", props.class)}
     />
   );
 }

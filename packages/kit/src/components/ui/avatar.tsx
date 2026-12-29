@@ -37,9 +37,6 @@ export function AvatarImage(props: ComponentProps<typeof AvatarImagePrimitive>) 
   );
 }
 
-/** The 1.9 name for the image. */
-export const AvatarImg = AvatarImage;
-
 export function AvatarFallback(props: ComponentProps<typeof AvatarFallbackPrimitive>) {
   return (
     <AvatarFallbackPrimitive

@@ -23,7 +23,6 @@ export default function ListPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/list.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ListDemo />
     </DocsPage>

@@ -33,7 +33,6 @@ export default function TooltipPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/tooltip.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <TooltipDemo />
     </DocsPage>

@@ -22,7 +22,6 @@ export default function AppBarPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/app-bar.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <AppBarDemo />
     </DocsPage>

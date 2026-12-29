@@ -22,7 +22,6 @@ export default function CardPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/card.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <CardDemo />
     </DocsPage>

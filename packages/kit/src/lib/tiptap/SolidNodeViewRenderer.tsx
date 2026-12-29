@@ -281,19 +281,15 @@ export class SolidNodeView<
 
     const nodeChanged = node !== this.node;
 
-    if (!nodeChanged) {
-      this.node = node;
-      this.decorations = decorations;
-      this.innerDecorations = innerDecorations;
-      return true;
-    }
-
-    const newPos = this.getPos();
-
     this.node = node;
     this.decorations = decorations;
     this.innerDecorations = innerDecorations;
-    this.currentPos = newPos;
+
+    if (!nodeChanged) {
+      return true;
+    }
+
+    this.currentPos = this.getPos();
 
     const extraProps: Partial<SolidNodeViewProps<T>> = {
       node,

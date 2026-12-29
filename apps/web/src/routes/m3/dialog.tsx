@@ -25,7 +25,6 @@ export default function DialogPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/dialog.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <DialogDemo />
     </DocsPage>

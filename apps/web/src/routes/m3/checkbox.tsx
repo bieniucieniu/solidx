@@ -19,7 +19,6 @@ export default function CheckboxPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/checkbox.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <CheckboxDemo />
     </DocsPage>

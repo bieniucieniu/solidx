@@ -71,12 +71,11 @@ export function FilterChip(props: FilterChipProps) {
     <ToggleButtonPrimitive
       {...rest}
       class={partClass(
-        () =>
-          cn(
-            chipBase,
-            surface(props.elevated),
-            "text-on-surface-variant data-pressed:border-transparent data-pressed:bg-secondary-container data-pressed:text-on-secondary-container",
-          ),
+        [
+          chipBase,
+          surface(props.elevated),
+          "text-on-surface-variant data-pressed:border-transparent data-pressed:bg-secondary-container data-pressed:text-on-secondary-container",
+        ],
         props.class,
       )}
     >

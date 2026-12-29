@@ -60,7 +60,7 @@ Apps:
 
 # Package Development: Solid 2.0
 
-All code is Solid 2.0. Do not add Solid 1.9 code or 1.9-only libraries (Kobalte, corvu). `solid-js` and `@solidjs/web` are `^2.0.3`. `jsxImportSource` is `@solidjs/web`. Guides: [v2.solidjs.com](https://v2.solidjs.com), [migration](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/MIGRATION.md).
+All code is Solid 2.0. Do not add Solid 1.9 code or 1.9-only libraries (Kobalte, corvu). `solid-js` and `@solidjs/web` are `^2.0.3`. `jsxImportSource` is `@solidjs/web`. Guides: [docs.solidjs.com](https://docs.solidjs.com), [migration](https://github.com/solidjs/solid/blob/next/documentation/solid-2.0/MIGRATION.md).
 
 A component function runs once. Updates come from signals read in JSX, `createMemo`, or an effect's compute function. There is no re-render and no dependency array. Never import `react`, `react-dom`, or `react/jsx-runtime`, and never write React hooks, `className`, `htmlFor`, `key=`, camelCase `style` keys, or unitless style numbers.
 

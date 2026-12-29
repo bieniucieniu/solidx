@@ -30,7 +30,7 @@ export function NavigationBar(props: NavigationBarProps) {
 export type NavigationBarItemProps = JSX.HTMLAttributes<HTMLElement> &
   Pick<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> &
   Pick<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "disabled" | "type"> & {
-    /** Render as a router link (`as={A}`) or `a`. Defaults to `button`. */
+    /** The element to render, e.g. `a` with an `href`. Defaults to `button`. */
     as?: ValidComponent;
     /** The current destination. Sets `aria-current="page"`. */
     active?: boolean;

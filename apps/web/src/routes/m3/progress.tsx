@@ -20,7 +20,6 @@ export default function ProgressPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/progress.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ProgressDemo />
     </DocsPage>

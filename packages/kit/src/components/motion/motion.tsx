@@ -5,6 +5,7 @@ import { MotionConfigContext, VariantContext, type VariantContextValue } from ".
 import { PresenceContext } from "./presence";
 import {
   instantTarget,
+  isControls,
   isLabel,
   omitKeys,
   resolveVariant,
@@ -14,19 +15,9 @@ import {
 import { scheduleMotion } from "@/lib/motion/schedule";
 import { MotionState, type MotionSnapshot } from "@/lib/motion/state";
 import { isTransformKey, pinPopLayout, targetToStyle } from "@/lib/utils/motion/target-style";
-import {
-  motionPropKeys,
-  type AnimationControls,
-  type MotionComponentProps,
-  type MotionStyle,
-} from "@/lib/motion/types";
+import { motionPropKeys, type MotionComponentProps, type MotionStyle } from "@/lib/motion/types";
 
 const components = new Map<string, Component<MotionComponentProps>>();
-
-function isControls(value: unknown): value is AnimationControls {
-  if (!value || typeof value !== "object") return false;
-  return "subscribe" in value && "start" in value && "stop" in value;
-}
 
 function staticStyle(style: MotionStyle | undefined): Record<string, string | number> {
   const css: Record<string, string | number> = {};

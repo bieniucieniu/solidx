@@ -78,11 +78,6 @@ export function useTool(): ToolState {
     isActive: (type) => active().type === type,
     locked: () => active().locked,
     set: (type) => {
-      if (type === "image") {
-        // upstream opens the file picker for the image tool
-        excalidraw.app.setActiveTool({ type: "image" });
-        return;
-      }
       excalidraw.api.setActiveTool({ type } as Parameters<
         ExcalidrawImperativeAPI["setActiveTool"]
       >[0]);
@@ -121,11 +116,15 @@ const labelOf = (
   return t(key as Parameters<typeof t>[0]);
 };
 
+// lazy: most callers read only some of the state, and the editor commits on every pointer move
 const enabledMemo = (excalidraw: ReturnType<typeof useExcalidraw>, action: Action | undefined) =>
-  createMemo(() => {
-    excalidraw.appState();
-    return !!action && excalidraw.app.actionManager.isActionEnabled(action);
-  });
+  createMemo(
+    () => {
+      excalidraw.appState();
+      return !!action && excalidraw.app.actionManager.isActionEnabled(action);
+    },
+    { lazy: true },
+  );
 
 /** a registered action (`actionManager.actions[name]`) as reactive UI state */
 export function useAction(name: ActionName): ActionState {
@@ -142,7 +141,7 @@ export function useAction(name: ActionName): ActionState {
     label,
     shortcut: getShortcutFromShortcutName(name as ShortcutName),
     enabled: enabledMemo(excalidraw, action),
-    checked: createMemo(() => !!action?.checked?.(excalidraw.appState())),
+    checked: () => !!action?.checked?.(excalidraw.appState()),
     perform: (value) => app.actionManager.performFromUI(name, value),
   };
 }
@@ -171,10 +170,13 @@ export function useProperty<N extends PropertyName>(name: N): PropertyState<Prop
   const descriptor = PROPERTIES[name] as unknown as PropertyDescriptor<PropertyValue<N>>;
   const action = app.actionManager.actions[descriptor.action] as Action | undefined;
   return {
-    value: createMemo(() => {
-      excalidraw.appState();
-      return descriptor.get(app);
-    }),
+    value: createMemo(
+      () => {
+        excalidraw.appState();
+        return descriptor.get(app);
+      },
+      { lazy: true },
+    ),
     set: (value) =>
       app.actionManager.performFromUI(
         descriptor.action,

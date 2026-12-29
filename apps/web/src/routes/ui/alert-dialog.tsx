@@ -9,7 +9,7 @@ const snippet = `import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogLabel,
+  AlertDialogTitle,
   AlertDialogOverlay,
   AlertDialogTrigger,
   buttonVariants,
@@ -21,7 +21,7 @@ const snippet = `import {
   <AlertDialogOverlay />
   <AlertDialogContent size="sm">
     <AlertDialogHeader>
-      <AlertDialogLabel>Delete this file?</AlertDialogLabel>
+      <AlertDialogTitle>Delete this file?</AlertDialogTitle>
       <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>

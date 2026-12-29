@@ -15,7 +15,6 @@ export default function LoadingIndicatorPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/loading-indicator.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <LoadingIndicatorDemo />
     </DocsPage>

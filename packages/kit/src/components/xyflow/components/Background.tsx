@@ -6,11 +6,7 @@ export function Background() {
   const patternId = "xy-flow-background";
 
   return (
-    <svg
-      class="xy-flow__background"
-      data-testid="rf__background"
-      style={{ position: "absolute", width: "100%", height: "100%", top: "0", left: "0" }}
-    >
+    <svg class="xy-flow__background xy-flow__container" data-testid="rf__background">
       <pattern
         id={patternId}
         x={flow.transform[0] % gap()}

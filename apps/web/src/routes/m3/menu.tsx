@@ -23,7 +23,6 @@ export default function MenuPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/menu.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <MenuDemo />
     </DocsPage>

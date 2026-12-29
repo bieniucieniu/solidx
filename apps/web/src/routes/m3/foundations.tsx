@@ -26,7 +26,6 @@ export default function FoundationsPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/foundations.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <FoundationsDemo />
     </DocsPage>

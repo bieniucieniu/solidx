@@ -4,7 +4,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
-  AvatarImg,
+  AvatarImage,
 } from "@solidx/kit/ui";
 import { For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
@@ -18,7 +18,7 @@ export function AvatarDemo() {
         <For each={sizes}>
           {(size) => (
             <Avatar size={size}>
-              <AvatarImg src="https://github.com/solidjs.png" alt="Solid" />
+              <AvatarImage src="https://github.com/solidjs.png" alt="Solid" />
               <AvatarFallback>SJ</AvatarFallback>
             </Avatar>
           )}

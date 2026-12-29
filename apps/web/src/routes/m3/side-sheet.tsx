@@ -25,7 +25,6 @@ export default function SideSheetPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/side-sheet.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SideSheetDemo />
     </DocsPage>

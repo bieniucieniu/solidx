@@ -20,7 +20,6 @@ export default function NavigationBarPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/navigation-bar.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <NavigationBarDemo />
     </DocsPage>

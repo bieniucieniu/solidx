@@ -21,7 +21,6 @@ export default function NavigationDrawerPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/navigation-drawer.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <NavigationDrawerDemo />
     </DocsPage>

@@ -5,17 +5,17 @@ import source from "~/demos/ui/slider.tsx?raw";
 const snippet = `import {
   Slider,
   SliderControl,
-  SliderFill,
+  SliderIndicator,
   SliderThumb,
   SliderTrack,
-  SliderValueLabel,
+  SliderValue,
 } from "@solidx/kit/ui";
 
 <Slider value={value()} onValueChange={(next) => setValue(next)} min={0} max={100}>
-  <SliderValueLabel />
+  <SliderValue />
   <SliderControl>
     <SliderTrack>
-      <SliderFill />
+      <SliderIndicator />
       <SliderThumb aria-label="Volume" />
     </SliderTrack>
   </SliderControl>

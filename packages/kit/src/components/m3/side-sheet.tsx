@@ -21,10 +21,7 @@ export function SideSheetOverlay(props: ComponentProps<typeof DialogBackdropPrim
     <DialogBackdropPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "fixed inset-0 z-50 bg-scrim/32 transition-opacity duration-300 data-starting-style:opacity-0 data-ending-style:opacity-0",
-          ),
+        "fixed inset-0 z-50 bg-scrim/32 transition-opacity duration-300 data-starting-style:opacity-0 data-ending-style:opacity-0",
         props.class,
       )}
     />
@@ -46,11 +43,10 @@ export function SideSheetContent(
     <DialogContentPrimitive
       {...rest}
       class={partClass(
-        () =>
-          cn(
-            "fixed inset-y-0 z-50 m-0 flex h-full max-h-none w-[calc(100%-3.5rem)] max-w-100 flex-col bg-surface-container-low text-on-surface shadow-level-1 outline-none transition-transform duration-500 ease-default-spatial data-ending-style:duration-200",
-            sideClasses[props.side ?? "end"],
-          ),
+        [
+          "fixed inset-y-0 z-50 m-0 flex h-full max-h-none w-[calc(100%-3.5rem)] max-w-100 flex-col bg-surface-container-low text-on-surface shadow-level-1 outline-none transition-transform duration-500 ease-default-spatial data-ending-style:duration-200",
+          sideClasses[props.side ?? "end"],
+        ],
         props.class,
       )}
     />
@@ -71,10 +67,7 @@ export function SideSheetTitle(props: ComponentProps<typeof DialogTitlePrimitive
   return (
     <DialogTitlePrimitive
       {...props}
-      class={partClass(
-        () => cn("flex-1 typescale-title-large text-on-surface-variant"),
-        props.class,
-      )}
+      class={partClass("flex-1 typescale-title-large text-on-surface-variant", props.class)}
     />
   );
 }
@@ -83,7 +76,7 @@ export function SideSheetDescription(props: ComponentProps<typeof DialogDescript
   return (
     <DialogDescriptionPrimitive
       {...props}
-      class={partClass(() => cn("px-6 typescale-body-medium text-on-surface-variant"), props.class)}
+      class={partClass("px-6 typescale-body-medium text-on-surface-variant", props.class)}
     />
   );
 }
@@ -119,10 +112,7 @@ export function SideSheetClose(props: ComponentProps<typeof DialogClosePrimitive
       aria-label="Close"
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "relative flex size-10 cursor-pointer items-center justify-center rounded-full text-on-surface-variant state-layer focus-ring [&_svg]:size-6",
-          ),
+        "relative flex size-10 cursor-pointer items-center justify-center rounded-full text-on-surface-variant state-layer focus-ring [&_svg]:size-6",
         props.class,
       )}
     >

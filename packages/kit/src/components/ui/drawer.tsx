@@ -96,9 +96,6 @@ export function DrawerTitle(props: ComponentProps<typeof DrawerTitlePrimitive>) 
   );
 }
 
-/** The 1.9 name for the title. */
-export const DrawerLabel = DrawerTitle;
-
 export function DrawerDescription(props: ComponentProps<typeof DrawerDescriptionPrimitive>) {
   return (
     <DrawerDescriptionPrimitive

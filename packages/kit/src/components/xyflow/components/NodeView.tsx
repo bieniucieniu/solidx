@@ -1,5 +1,4 @@
 import { XYDrag, nodeHasDimensions, type XYDragInstance } from "@xyflow/system";
-import { type JSX } from "@solidjs/web";
 import { Show, createEffect, createMemo, createSignal, onSettled, untrack } from "solid-js";
 import { dynamic } from "@solidjs/web";
 import { NodeIdContext, useFlow } from "../context";
@@ -114,8 +113,4 @@ export function NodeView(props: { node: FlowNode; resizeObserver: ResizeObserver
       </div>
     </Show>
   );
-}
-
-export function nodeLayerStyle(): JSX.CSSProperties {
-  return { position: "absolute", width: "100%", height: "100%", top: 0, left: 0 };
 }

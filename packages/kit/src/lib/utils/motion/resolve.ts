@@ -3,6 +3,7 @@ import type { MotionValue } from "motion";
 import type { MotionStyle } from "@/lib/motion/types";
 import type {
   Animatable,
+  AnimationControls,
   Target,
   TargetAndTransition,
   TargetResolver,
@@ -10,6 +11,11 @@ import type {
   VariantLabels,
   Variants,
 } from "@/lib/motion/types";
+
+export function isControls(value: unknown): value is AnimationControls {
+  if (!value || typeof value !== "object") return false;
+  return "subscribe" in value && "start" in value && "stop" in value;
+}
 
 export function isLabel(value: unknown): value is VariantLabels {
   if (typeof value === "string") return true;

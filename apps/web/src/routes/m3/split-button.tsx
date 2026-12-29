@@ -22,7 +22,6 @@ export default function SplitButtonPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/split-button.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SplitButtonDemo />
     </DocsPage>

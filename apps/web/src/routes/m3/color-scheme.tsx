@@ -26,7 +26,6 @@ export default function ColorSchemePage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/color-scheme.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ColorSchemeDemo />
     </DocsPage>

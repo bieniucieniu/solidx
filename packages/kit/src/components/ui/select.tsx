@@ -174,9 +174,6 @@ export function SelectGroupLabel(props: ComponentProps<typeof SelectGroupLabelPr
   );
 }
 
-/** The 1.9 name for a group label. */
-export const SelectSection = SelectGroupLabel;
-
 export function SelectSeparator(props: ComponentProps<typeof SelectSeparatorPrimitive>) {
   return (
     <SelectSeparatorPrimitive

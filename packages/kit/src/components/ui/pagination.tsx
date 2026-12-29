@@ -10,7 +10,7 @@ import {
 } from "@ui-sdk/solid/pagination";
 import { type ComponentProps, For } from "solid-js";
 import { buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { partClass } from "@/lib/utils";
 
 export { createPaginationController, paginationRange } from "@ui-sdk/solid/pagination";
 
@@ -58,7 +58,7 @@ export function PaginationPrevious(props: ComponentProps<typeof PaginationPrevio
       aria-label="Go to previous page"
       {...props}
       class={partClass(
-        cn(stepClass, "pl-2! data-disabled:pointer-events-none data-disabled:opacity-50"),
+        [stepClass, "pl-2! data-disabled:pointer-events-none data-disabled:opacity-50"],
         props.class,
       )}
     >
@@ -87,7 +87,7 @@ export function PaginationNext(props: ComponentProps<typeof PaginationNextPrimit
       aria-label="Go to next page"
       {...props}
       class={partClass(
-        cn(stepClass, "pr-2! data-disabled:pointer-events-none data-disabled:opacity-50"),
+        [stepClass, "pr-2! data-disabled:pointer-events-none data-disabled:opacity-50"],
         props.class,
       )}
     >

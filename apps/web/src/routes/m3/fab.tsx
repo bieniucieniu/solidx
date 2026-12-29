@@ -17,7 +17,6 @@ export default function FabPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/fab.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <FabDemo />
     </DocsPage>

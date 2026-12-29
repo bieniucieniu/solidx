@@ -20,7 +20,6 @@ export default function RadioGroupPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/radio-group.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <RadioGroupDemo />
     </DocsPage>

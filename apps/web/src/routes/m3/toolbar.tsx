@@ -18,7 +18,6 @@ export default function ToolbarPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/toolbar.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <ToolbarDemo />
     </DocsPage>

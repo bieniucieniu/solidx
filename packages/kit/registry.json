@@ -135,6 +135,11 @@
           "target": "@components/tiptap/menus/index.ts"
         },
         {
+          "path": "src/components/tiptap/menus/createMenuPlugin.ts",
+          "type": "registry:component",
+          "target": "@components/tiptap/menus/createMenuPlugin.ts"
+        },
+        {
           "path": "src/components/tiptap/menus/BubbleMenu.tsx",
           "type": "registry:component",
           "target": "@components/tiptap/menus/BubbleMenu.tsx"

@@ -17,7 +17,6 @@ export default function IconButtonPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/icon-button.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <IconButtonDemo />
     </DocsPage>

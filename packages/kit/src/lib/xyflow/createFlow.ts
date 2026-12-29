@@ -39,6 +39,7 @@ import { type Accessor, createEffect, createStore, onSettled, reconcile, untrack
 import {
   applyEdgeChanges,
   applyNodeChanges,
+  createSelectionChange,
   getSelectionChanges,
 } from "@/lib/utils/xyflow/changes";
 import type { FlowEdge, FlowNode, FlowOptions } from "./types";
@@ -64,6 +65,25 @@ function cloneEdges(edges: FlowEdge[]): FlowEdge[] {
   return edges.map((edge) => ({ ...edge, data: edge.data ? { ...edge.data } : undefined }));
 }
 
+/** The options that stay in sync after creation, with their defaults. */
+function resolveOptions(opts: FlowOptions) {
+  return {
+    minZoom: opts.minZoom ?? 0.5,
+    maxZoom: opts.maxZoom ?? 2,
+    nodeOrigin: opts.nodeOrigin ?? nodeOriginDefault,
+    nodeExtent: opts.nodeExtent ?? infiniteExtent,
+    nodesDraggable: opts.nodesDraggable ?? true,
+    nodesConnectable: opts.nodesConnectable ?? true,
+    elementsSelectable: opts.elementsSelectable ?? true,
+    snapToGrid: opts.snapToGrid ?? false,
+    snapGrid: opts.snapGrid ?? ([15, 15] as [number, number]),
+    selectionOnDrag: opts.selectionOnDrag ?? false,
+    connectionLineType: opts.connectionLineType ?? ConnectionLineType.Bezier,
+    nodeTypes: opts.nodeTypes ?? {},
+    edgeTypes: opts.edgeTypes ?? {},
+  };
+}
+
 export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
   const initial = untrack(options);
   const nodeLookup: NodeLookup<InternalNodeBase<FlowNode>> = new Map();
@@ -71,20 +91,18 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
   const connectionLookup = new Map();
   const edgeLookup: EdgeLookup<FlowEdge> = new Map();
   const nodeIndex = new Map<string, number>();
-  const edgeIndex = new Map<string, number>();
 
   let panZoom: PanZoomInstance | null = null;
   let domNode: HTMLDivElement | undefined;
   let currentOptions = initial;
 
-  const origin = initial.nodeOrigin ?? nodeOriginDefault;
-  const extent = initial.nodeExtent ?? infiniteExtent;
+  const resolved = resolveOptions(initial);
   const seededNodes = cloneNodes(initial.nodes ?? []);
   const seededEdges = cloneEdges(initial.edges ?? []);
 
   const adopted = adoptUserNodes(seededNodes, nodeLookup, parentLookup, {
-    nodeOrigin: origin,
-    nodeExtent: extent,
+    nodeOrigin: resolved.nodeOrigin,
+    nodeExtent: resolved.nodeExtent,
     elevateNodesOnSelect: true,
     zIndexMode,
   });
@@ -93,28 +111,16 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
   const viewport = initial.defaultViewport ?? { x: 0, y: 0, zoom: 1 };
 
   const current = {
+    ...resolved,
     nodes: seededNodes.map(publishNode),
     edges: seededEdges,
     transform: [viewport.x, viewport.y, viewport.zoom] as Transform,
     viewport,
     width: 0,
     height: 0,
-    minZoom: initial.minZoom ?? 0.5,
-    maxZoom: initial.maxZoom ?? 2,
-    nodeOrigin: origin,
-    nodeExtent: extent,
     nodesInitialized: adopted.nodesInitialized,
     fitViewQueued: initial.fitView ?? false,
     fitViewOptions: initial.fitViewOptions,
-    nodesDraggable: initial.nodesDraggable ?? true,
-    nodesConnectable: initial.nodesConnectable ?? true,
-    elementsSelectable: initial.elementsSelectable ?? true,
-    snapToGrid: initial.snapToGrid ?? false,
-    snapGrid: initial.snapGrid ?? ([15, 15] as [number, number]),
-    selectionOnDrag: initial.selectionOnDrag ?? false,
-    connectionLineType: initial.connectionLineType ?? ConnectionLineType.Bezier,
-    nodeTypes: initial.nodeTypes ?? {},
-    edgeTypes: initial.edgeTypes ?? {},
     connection: { ...initialConnection } as ConnectionState<InternalNodeBase<FlowNode>>,
     connectionClickStartHandle: null as {
       nodeId: string;
@@ -145,7 +151,7 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
     });
   }
 
-  rebuildIndexes();
+  rebuildNodeIndex();
 
   function copyHandleBounds(bounds: NodeHandleBounds | undefined): NodeHandleBounds | undefined {
     if (!bounds) return undefined;
@@ -177,11 +183,9 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
     };
   }
 
-  function rebuildIndexes() {
+  function rebuildNodeIndex() {
     nodeIndex.clear();
-    edgeIndex.clear();
     current.nodes.forEach((node, index) => nodeIndex.set(node.id, index));
-    current.edges.forEach((edge, index) => edgeIndex.set(edge.id, index));
   }
 
   function setNodes(nodes: FlowNode[]) {
@@ -192,9 +196,8 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
       checkEquality: true,
       zIndexMode,
     });
-    set({ nodes: nodes.map(publishNode) });
-    set({ nodesInitialized: nodesInitialized });
-    rebuildIndexes();
+    set({ nodes: nodes.map(publishNode), nodesInitialized });
+    rebuildNodeIndex();
     if (current.fitViewQueued && nodesInitialized) {
       void resolveFitView();
     }
@@ -202,8 +205,7 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
 
   function setEdges(edges: FlowEdge[]) {
     updateConnectionLookup(connectionLookup, edgeLookup, edges);
-    set({ edges: edges });
-    rebuildIndexes();
+    set({ edges });
   }
 
   function triggerNodeChanges(changes: NodeChange<FlowNode>[]) {
@@ -281,15 +283,15 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
   }
 
   function resetSelectedElements() {
-    const nodeChanges = getSelectionChanges(nodeLookup, new Set());
-    const edgeChanges = getSelectionChanges(edgeLookup, new Set());
+    const nodeChanges = getSelectionChanges(nodeLookup);
+    const edgeChanges = getSelectionChanges(edgeLookup);
     triggerNodeChanges(nodeChanges as NodeChange<FlowNode>[]);
     triggerEdgeChanges(edgeChanges as EdgeChange<FlowEdge>[]);
   }
 
   function addSelectedNodes(ids: string[]) {
     if (current.multiSelectionActive) {
-      triggerNodeChanges(ids.map((id) => ({ id, type: "select" as const, selected: true })));
+      triggerNodeChanges(ids.map((id) => createSelectionChange(id, true)));
       return;
     }
     triggerNodeChanges(getSelectionChanges(nodeLookup, new Set(ids)) as NodeChange<FlowNode>[]);
@@ -298,11 +300,11 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
 
   function addSelectedEdges(ids: string[]) {
     if (current.multiSelectionActive) {
-      triggerEdgeChanges(ids.map((id) => ({ id, type: "select" as const, selected: true })));
+      triggerEdgeChanges(ids.map((id) => createSelectionChange(id, true)));
       return;
     }
     triggerEdgeChanges(getSelectionChanges(edgeLookup, new Set(ids)) as EdgeChange<FlowEdge>[]);
-    triggerNodeChanges(getSelectionChanges(nodeLookup, new Set()) as NodeChange<FlowNode>[]);
+    triggerNodeChanges(getSelectionChanges(nodeLookup) as NodeChange<FlowNode>[]);
   }
 
   function unselectNodesAndEdges(params?: {
@@ -312,14 +314,10 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
     const nodes = params?.nodes ?? current.nodes;
     const edges = params?.edges ?? current.edges;
     triggerNodeChanges(
-      nodes
-        .filter((node) => node.selected)
-        .map((node) => ({ id: node.id, type: "select" as const, selected: false })),
+      nodes.filter((node) => node.selected).map((node) => createSelectionChange(node.id, false)),
     );
     triggerEdgeChanges(
-      edges
-        .filter((edge) => edge.selected)
-        .map((edge) => ({ id: edge.id, type: "select" as const, selected: false })),
+      edges.filter((edge) => edge.selected).map((edge) => createSelectionChange(edge.id, false)),
     );
   }
 
@@ -355,8 +353,8 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
       userSelectionActive: current.userSelectionActive,
       lib: "xy",
       onTransformChange: (transform) => {
-        set({ transform: [transform[0], transform[1], transform[2]] });
-        set({ viewport: { x: transform[0], y: transform[1], zoom: transform[2] } });
+        const [x, y, zoom] = transform;
+        set({ transform: [x, y, zoom], viewport: { x, y, zoom } });
       },
       connectionInProgress: current.connection.inProgress,
       // Pan starts on any pointer move; drag-to-select is handled by Pane, not by XYPanZoom.
@@ -397,8 +395,7 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
     });
 
     const next = panZoom.getViewport();
-    set({ transform: [next.x, next.y, next.zoom] });
-    set({ viewport: next });
+    set({ transform: [next.x, next.y, next.zoom], viewport: next });
     panZoom.setScaleExtent([current.minZoom, current.maxZoom]);
     updateInteraction();
     measureNodes();
@@ -424,22 +421,8 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
     options,
     (opts) => {
       currentOptions = opts;
-      set({
-        minZoom: opts.minZoom ?? 0.5,
-        maxZoom: opts.maxZoom ?? 2,
-        nodesDraggable: opts.nodesDraggable ?? true,
-        nodesConnectable: opts.nodesConnectable ?? true,
-        elementsSelectable: opts.elementsSelectable ?? true,
-        snapToGrid: opts.snapToGrid ?? false,
-        snapGrid: opts.snapGrid ?? [15, 15],
-        selectionOnDrag: opts.selectionOnDrag ?? false,
-        connectionLineType: opts.connectionLineType ?? ConnectionLineType.Bezier,
-        nodeTypes: opts.nodeTypes ?? {},
-        edgeTypes: opts.edgeTypes ?? {},
-        nodeOrigin: opts.nodeOrigin ?? nodeOriginDefault,
-        nodeExtent: opts.nodeExtent ?? infiniteExtent,
-      });
-      panZoom?.setScaleExtent([opts.minZoom ?? 0.5, opts.maxZoom ?? 2]);
+      set(resolveOptions(opts));
+      panZoom?.setScaleExtent([current.minZoom, current.maxZoom]);
       if (opts.nodes && opts.nodes !== seenNodes) {
         seenNodes = opts.nodes;
         setNodes(cloneNodes(opts.nodes));
@@ -465,11 +448,10 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
       }
     };
     const up = (event: KeyboardEvent) => {
-      if (event.key === "Shift") set({ selectionKeyPressed: false });
       if (event.key === "Shift" || event.key === "Meta" || event.key === "Control") {
         const still = event.shiftKey || event.metaKey || event.ctrlKey;
         set({ multiSelectionActive: still });
-        if (!event.shiftKey) set({ selectionKeyPressed: false });
+        if (event.key === "Shift" || !event.shiftKey) set({ selectionKeyPressed: false });
       }
     };
     window.addEventListener("keydown", down);
@@ -627,8 +609,7 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
       return panZoom?.scaleTo(zoom) ?? Promise.resolve(false);
     },
     async setViewport(next: Viewport) {
-      set({ viewport: next });
-      set({ transform: [next.x, next.y, next.zoom] });
+      set({ viewport: next, transform: [next.x, next.y, next.zoom] });
       await panZoom?.setViewport(next);
     },
     screenToFlowPosition,
@@ -658,8 +639,7 @@ export function createFlow(options: Accessor<FlowOptions> = () => ({})) {
       set({ connectionClickStartHandle: handle });
     },
     setSelection(rect: Selection | null, active: boolean) {
-      set({ userSelectionRect: rect });
-      set({ userSelectionActive: active });
+      set({ userSelectionRect: rect, userSelectionActive: active });
     },
     getStoreItems() {
       return {

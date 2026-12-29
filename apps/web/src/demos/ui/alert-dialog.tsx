@@ -5,7 +5,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogLabel,
+  AlertDialogTitle,
   AlertDialogOverlay,
   AlertDialogTrigger,
   buttonVariants,
@@ -26,7 +26,7 @@ export function AlertDialogDemo() {
             <AlertDialogOverlay />
             <AlertDialogContent size={size}>
               <AlertDialogHeader>
-                <AlertDialogLabel>Delete this file?</AlertDialogLabel>
+                <AlertDialogTitle>Delete this file?</AlertDialogTitle>
                 <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>

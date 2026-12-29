@@ -10,10 +10,7 @@ import {
   TooltipTrigger as TooltipTriggerPrimitive,
 } from "@ui-sdk/solid/tooltip";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
-
-const motion =
-  "origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0";
+import { cn, partClass, popupMotion } from "@/lib/utils";
 
 /**
  * Plain tooltip: a short label on hover or focus (ui-sdk tooltip). It opens after 500ms; moving
@@ -35,7 +32,8 @@ export function TooltipContent(props: ComponentProps<typeof TooltipContentPrimit
       class={partClass(
         [
           "z-50 flex min-h-6 max-w-50 items-center rounded-extra-small bg-inverse-surface px-2 py-1 typescale-body-small text-inverse-on-surface",
-          motion,
+          popupMotion,
+          "duration-150",
         ],
         props.class,
       )}
@@ -70,7 +68,8 @@ export function RichTooltipContent(props: ComponentProps<typeof PopoverContentPr
       class={partClass(
         [
           "z-50 flex max-w-80 flex-col gap-1 rounded-medium bg-surface-container px-4 pt-3 pb-2 text-on-surface-variant shadow-level-2 outline-none",
-          motion,
+          popupMotion,
+          "duration-150",
         ],
         props.class,
       )}

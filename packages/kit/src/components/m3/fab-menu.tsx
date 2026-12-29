@@ -6,7 +6,7 @@ import {
 } from "@ui-sdk/solid/menu";
 import type { JSX } from "@solidjs/web";
 import { type ComponentProps, createContext, omit, useContext } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { partClass } from "@/lib/utils";
 
 export type FabMenuColor = "primary" | "secondary" | "tertiary";
 
@@ -64,11 +64,10 @@ export function FabMenuTrigger(props: FabMenuTriggerProps) {
     <MenuTriggerPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "group/fab-menu-trigger relative inline-flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-large shadow-level-3 select-none state-layer focus-ring motion-fast hover:shadow-level-4 data-open:rounded-[1.75rem] [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0",
-            triggerColorClasses[context.color],
-          ),
+        [
+          "group/fab-menu-trigger relative inline-flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-large shadow-level-3 select-none state-layer focus-ring motion-fast hover:shadow-level-4 data-open:rounded-[1.75rem] [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0",
+          triggerColorClasses[context.color],
+        ],
         props.class,
       )}
     >
@@ -90,10 +89,7 @@ export function FabMenuContent(props: FabMenuContentProps) {
       sideOffset={8}
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "z-50 flex origin-(--transform-origin) flex-col items-end gap-1 outline-none transition-[opacity,translate] duration-200 data-starting-style:translate-y-4 data-starting-style:opacity-0 data-ending-style:translate-y-4 data-ending-style:opacity-0",
-          ),
+        "z-50 flex origin-(--transform-origin) flex-col items-end gap-1 outline-none transition-[opacity,translate] duration-200 data-starting-style:translate-y-4 data-starting-style:opacity-0 data-ending-style:translate-y-4 data-ending-style:opacity-0",
         props.class,
       )}
     />
@@ -107,11 +103,10 @@ export function FabMenuItem(props: FabMenuItemProps) {
     <MenuItemPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "relative flex h-14 cursor-pointer items-center gap-2 rounded-full px-6 typescale-title-medium shadow-level-3 outline-none select-none state-layer motion-fast data-disabled:pointer-events-none data-disabled:opacity-38 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0",
-            itemColorClasses[context.color],
-          ),
+        [
+          "relative flex h-14 cursor-pointer items-center gap-2 rounded-full px-6 typescale-title-medium shadow-level-3 outline-none select-none state-layer motion-fast data-disabled:pointer-events-none data-disabled:opacity-38 [&_svg]:pointer-events-none [&_svg]:size-6 [&_svg]:shrink-0",
+          itemColorClasses[context.color],
+        ],
         props.class,
       )}
     />

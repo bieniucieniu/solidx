@@ -22,7 +22,6 @@ export default function BottomSheetPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/bottom-sheet.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <BottomSheetDemo />
     </DocsPage>

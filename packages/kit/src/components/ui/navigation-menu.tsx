@@ -10,7 +10,7 @@ import {
   NavigationMenuViewport as NavigationMenuViewportPrimitive,
 } from "@ui-sdk/solid/navigation-menu";
 import { type ComponentProps, Show, omit } from "solid-js";
-import { cn, partClass, popupMotion } from "@/lib/utils";
+import { partClass, popupMotion } from "@/lib/utils";
 
 export { NavigationMenuLinkIcon } from "@ui-sdk/solid/navigation-menu";
 
@@ -141,9 +141,7 @@ export function NavigationMenuIndicator(
     <NavigationMenuIndicatorPrimitive
       {...props}
       class={partClass(
-        cn(
-          "absolute top-(--active-item-bottom) left-(--active-item-left) z-10 h-0.5 w-(--active-item-width) bg-foreground opacity-0 transition-all duration-200 data-visible:opacity-100",
-        ),
+        "absolute top-(--active-item-bottom) left-(--active-item-left) z-10 h-0.5 w-(--active-item-width) bg-foreground opacity-0 transition-all duration-200 data-visible:opacity-100",
         props.class,
       )}
     />

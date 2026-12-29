@@ -11,7 +11,7 @@ import {
 } from "@ui-sdk/solid/combobox";
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { cn, partClass, popupMotion } from "@/lib/utils";
 
 type SearchLabelProps = ComponentProps<typeof ComboboxLabelPrimitive>;
 type SearchControlProps = JSX.HTMLAttributes<HTMLDivElement>;
@@ -37,7 +37,7 @@ export function SearchLabel(props: SearchLabelProps) {
   return (
     <ComboboxLabelPrimitive
       {...props}
-      class={partClass(() => cn("px-4 typescale-title-small text-on-surface"), props.class)}
+      class={partClass("px-4 typescale-title-small text-on-surface", props.class)}
     />
   );
 }
@@ -89,17 +89,14 @@ export function SearchInput(props: SearchInputProps) {
     <ComboboxInputPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "h-full min-w-0 flex-1 bg-transparent px-3 typescale-body-large text-on-surface caret-primary outline-none placeholder:text-on-surface-variant [&::-webkit-search-cancel-button]:hidden",
-          ),
+        "h-full min-w-0 flex-1 bg-transparent px-3 typescale-body-large text-on-surface caret-primary outline-none placeholder:text-on-surface-variant [&::-webkit-search-cancel-button]:hidden",
         props.class,
       )}
     />
   );
 }
 
-/** Shows `loadingComponent` while results are loading, otherwise its children. */
+/** A slot in the bar for an icon, such as a spinner while results load. */
 export function SearchIndicator(props: SearchIndicatorProps) {
   return (
     <span
@@ -119,10 +116,11 @@ export function SearchContent(props: SearchContentProps) {
     <ComboboxContentPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "relative z-50 max-h-(--available-height) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden rounded-extra-large bg-surface-container-high py-2 text-on-surface shadow-level-3 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
-          ),
+        [
+          "relative z-50 max-h-(--available-height) min-w-(--anchor-width) overflow-hidden rounded-extra-large bg-surface-container-high py-2 text-on-surface shadow-level-3 outline-none",
+          popupMotion,
+          "duration-150",
+        ],
         props.class,
       )}
     />
@@ -133,7 +131,7 @@ export function SearchListbox(props: SearchListboxProps) {
   return (
     <ComboboxListPrimitive
       {...props}
-      class={partClass(() => cn("max-h-96 overflow-y-auto outline-none"), props.class)}
+      class={partClass("max-h-96 overflow-y-auto outline-none", props.class)}
     />
   );
 }
@@ -143,10 +141,7 @@ export function SearchItem(props: SearchItemProps) {
     <ComboboxItemPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "relative flex min-h-14 cursor-pointer items-center gap-4 px-4 py-2 text-on-surface outline-none select-none state-layer data-disabled:pointer-events-none data-disabled:text-on-surface/38 [&_svg]:shrink-0 [&_svg]:text-on-surface-variant [&_svg:not([class*='size-'])]:size-6",
-          ),
+        "relative flex min-h-14 cursor-pointer items-center gap-4 px-4 py-2 text-on-surface outline-none select-none state-layer data-disabled:pointer-events-none data-disabled:text-on-surface/38 [&_svg]:shrink-0 [&_svg]:text-on-surface-variant [&_svg:not([class*='size-'])]:size-6",
         props.class,
       )}
     />
@@ -157,7 +152,7 @@ export function SearchItemLabel(props: SearchItemLabelProps) {
   return (
     <ComboboxItemTextPrimitive
       {...props}
-      class={partClass(() => cn("block typescale-body-large"), props.class)}
+      class={partClass("block typescale-body-large", props.class)}
     />
   );
 }
@@ -176,10 +171,7 @@ export function SearchSection(props: SearchSectionProps) {
   return (
     <ComboboxGroupLabelPrimitive
       {...props}
-      class={partClass(
-        () => cn("px-4 pt-3 pb-1 typescale-title-small text-on-surface-variant"),
-        props.class,
-      )}
+      class={partClass("px-4 pt-3 pb-1 typescale-title-small text-on-surface-variant", props.class)}
     />
   );
 }
@@ -189,7 +181,7 @@ export function SearchNoResult(props: SearchNoResultProps) {
     <ComboboxEmptyPrimitive
       {...props}
       class={partClass(
-        () => cn("block px-4 py-3 typescale-body-medium text-on-surface-variant"),
+        "block px-4 py-3 typescale-body-medium text-on-surface-variant",
         props.class,
       )}
     />

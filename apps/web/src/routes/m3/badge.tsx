@@ -18,7 +18,6 @@ export default function BadgePage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/badge.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <BadgeDemo />
     </DocsPage>

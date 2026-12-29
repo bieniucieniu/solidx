@@ -4,17 +4,17 @@ import source from "~/demos/ui/progress.tsx?raw";
 
 const snippet = `import {
   Progress,
-  ProgressFill,
+  ProgressIndicator,
   ProgressLabel,
   ProgressTrack,
-  ProgressValueLabel,
+  ProgressValue,
 } from "@solidx/kit/ui";
 
 <Progress value={64}>
   <ProgressLabel>Upload</ProgressLabel>
-  <ProgressValueLabel />
+  <ProgressValue />
   <ProgressTrack>
-    <ProgressFill />
+    <ProgressIndicator />
   </ProgressTrack>
 </Progress>`;
 

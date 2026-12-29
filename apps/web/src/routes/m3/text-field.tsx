@@ -22,7 +22,6 @@ export default function TextFieldPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/text-field.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <TextFieldDemo />
     </DocsPage>

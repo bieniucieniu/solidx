@@ -1,18 +1,18 @@
 import {
   Progress,
-  ProgressFill,
+  ProgressIndicator,
   ProgressLabel,
   ProgressTrack,
-  ProgressValueLabel,
+  ProgressValue,
 } from "@solidx/kit/ui";
 
 export function ProgressDemo() {
   return (
     <Progress value={64} class="max-w-xs">
       <ProgressLabel>Upload</ProgressLabel>
-      <ProgressValueLabel />
+      <ProgressValue />
       <ProgressTrack>
-        <ProgressFill />
+        <ProgressIndicator />
       </ProgressTrack>
     </Progress>
   );

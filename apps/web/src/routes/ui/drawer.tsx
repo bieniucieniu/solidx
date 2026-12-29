@@ -10,7 +10,7 @@ const snippet = `import {
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
-  DrawerLabel,
+  DrawerTitle,
   DrawerOverlay,
   DrawerTrigger,
 } from "@solidx/kit/ui";
@@ -20,7 +20,7 @@ const snippet = `import {
   <DrawerOverlay />
   <DrawerContent>
     <DrawerHeader>
-      <DrawerLabel>Filters</DrawerLabel>
+      <DrawerTitle>Filters</DrawerTitle>
       <DrawerDescription>Narrow the list.</DrawerDescription>
     </DrawerHeader>
     <DrawerFooter>

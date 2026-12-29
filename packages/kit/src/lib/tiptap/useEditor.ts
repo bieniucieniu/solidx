@@ -46,14 +46,9 @@ function compareOptions(a: UseEditorOptions, b: UseEditorOptions) {
       return true;
     }
 
-    // We often encourage putting extensions inlined in the options object, so we will do a slightly deeper comparison here
-    if (key === "extensions" && a.extensions && b.extensions) {
-      if (a.extensions.length !== b.extensions.length) {
-        return false;
-      }
-      return a.extensions.every((extension, index) => {
-        return extension === b.extensions?.[index];
-      });
+    // `shouldRecreate` has already compared the extensions item by item
+    if (key === "extensions") {
+      return true;
     }
 
     if (a[key] !== b[key]) {
@@ -65,18 +60,10 @@ function compareOptions(a: UseEditorOptions, b: UseEditorOptions) {
 }
 
 function shouldRecreate(a: UseEditorOptions, b: UseEditorOptions) {
-  if (a.extensions !== b.extensions) {
-    if (!a.extensions || !b.extensions) {
-      return true;
-    }
-    if (a.extensions.length !== b.extensions.length) {
-      return true;
-    }
-    if (a.extensions.some((extension, index) => extension !== b.extensions?.[index])) {
-      return true;
-    }
-  }
-  return false;
+  // Extensions are often written inline in the options, so compare the items, not the array.
+  if (a.extensions === b.extensions) return false;
+  if (!a.extensions || !b.extensions || a.extensions.length !== b.extensions.length) return true;
+  return a.extensions.some((extension, index) => extension !== b.extensions?.[index]);
 }
 
 export function useEditor(

@@ -38,7 +38,7 @@ export function TextField(props: TextFieldProps) {
       <TextFieldPrimitive
         data-variant={props.variant ?? "filled"}
         {...rest}
-        class={partClass(() => cn("group/text-field flex w-full flex-col"), props.class)}
+        class={partClass("group/text-field flex w-full flex-col", props.class)}
       />
     </TextFieldContext>
   );
@@ -84,11 +84,10 @@ export function TextFieldLabel(props: TextFieldLabelProps) {
     <TextFieldLabelPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "pointer-events-none absolute top-1/2 left-4 z-10 max-w-[calc(100%-2rem)] origin-left -translate-y-1/2 truncate typescale-body-large text-on-surface-variant motion-fast group-focus-within/field:text-primary group-has-[textarea]/field:top-7 group-has-data-[slot=text-field-leading]/field:left-13 group-data-invalid/text-field:text-error group-data-disabled/text-field:text-on-surface/38",
-            labelVariantClasses[context.variant],
-          ),
+        [
+          "pointer-events-none absolute top-1/2 left-4 z-10 max-w-[calc(100%-2rem)] origin-left -translate-y-1/2 truncate typescale-body-large text-on-surface-variant motion-fast group-focus-within/field:text-primary group-has-[textarea]/field:top-7 group-has-data-[slot=text-field-leading]/field:left-13 group-data-invalid/text-field:text-error group-data-disabled/text-field:text-on-surface/38",
+          labelVariantClasses[context.variant],
+        ],
         props.class,
       )}
     />
@@ -109,7 +108,7 @@ export function TextFieldInput(props: TextFieldInputProps) {
     <TextFieldInputPrimitive
       placeholder=" "
       {...props}
-      class={partClass(() => cn(inputBase, inputVariantClasses[context.variant]), props.class)}
+      class={partClass([inputBase, inputVariantClasses[context.variant]], props.class)}
     />
   );
 }
@@ -121,7 +120,7 @@ export function TextFieldTextArea(props: TextFieldTextAreaProps) {
       placeholder=" "
       {...props}
       class={partClass(
-        () => cn(inputBase, inputVariantClasses[context.variant], "min-h-28 resize-y"),
+        [inputBase, inputVariantClasses[context.variant], "min-h-28 resize-y"],
         props.class,
       )}
     />
@@ -161,10 +160,7 @@ export function TextFieldDescription(props: TextFieldDescriptionProps) {
     <TextFieldDescriptionPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "px-4 pt-1 typescale-body-small text-on-surface-variant group-data-disabled/text-field:text-on-surface/38",
-          ),
+        "px-4 pt-1 typescale-body-small text-on-surface-variant group-data-disabled/text-field:text-on-surface/38",
         props.class,
       )}
     />
@@ -175,7 +171,7 @@ export function TextFieldErrorMessage(props: TextFieldErrorMessageProps) {
   return (
     <TextFieldErrorMessagePrimitive
       {...props}
-      class={partClass(() => cn("px-4 pt-1 typescale-body-small text-error"), props.class)}
+      class={partClass("px-4 pt-1 typescale-body-small text-error", props.class)}
     />
   );
 }

@@ -8,12 +8,12 @@ const snippet = `import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
-  AvatarImg,
+  AvatarImage,
 } from "@solidx/kit/ui";
 
 // size: "sm" | "default" | "lg"
 <Avatar size="lg">
-  <AvatarImg src="https://github.com/solidjs.png" alt="Solid" />
+  <AvatarImage src="https://github.com/solidjs.png" alt="Solid" />
   <AvatarFallback>SJ</AvatarFallback>
   <AvatarBadge />
 </Avatar>

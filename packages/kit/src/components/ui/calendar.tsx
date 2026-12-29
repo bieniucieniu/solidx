@@ -63,9 +63,6 @@ export function CalendarHeading(props: ComponentProps<typeof CalendarHeadingPrim
   );
 }
 
-/** The 1.9 name for the heading. */
-export const CalendarLabel = CalendarHeading;
-
 const navClass = buttonVariants({
   variant: "ghost",
   size: "icon",

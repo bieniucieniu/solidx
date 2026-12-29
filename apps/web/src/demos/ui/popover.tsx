@@ -4,7 +4,7 @@ import {
   PopoverClose,
   PopoverContent,
   PopoverDescription,
-  PopoverLabel,
+  PopoverTitle,
   PopoverTrigger,
 } from "@solidx/kit/ui";
 
@@ -13,7 +13,7 @@ export function PopoverDemo() {
     <Popover>
       <PopoverTrigger class={buttonVariants()}>Open</PopoverTrigger>
       <PopoverContent>
-        <PopoverLabel>Dimensions</PopoverLabel>
+        <PopoverTitle>Dimensions</PopoverTitle>
         <PopoverDescription>Set the size of the frame.</PopoverDescription>
         <PopoverClose>Close</PopoverClose>
       </PopoverContent>

@@ -6,7 +6,7 @@ import {
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
-  DrawerLabel,
+  DrawerTitle,
   DrawerOverlay,
   DrawerTrigger,
 } from "@solidx/kit/ui";
@@ -18,7 +18,7 @@ export function DrawerDemo() {
       <DrawerOverlay />
       <DrawerContent>
         <DrawerHeader>
-          <DrawerLabel>Filters</DrawerLabel>
+          <DrawerTitle>Filters</DrawerTitle>
           <DrawerDescription>Narrow the list.</DrawerDescription>
         </DrawerHeader>
         <p class="text-muted-foreground">Content placed directly in the drawer is padded.</p>

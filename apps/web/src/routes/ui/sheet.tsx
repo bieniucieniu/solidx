@@ -10,18 +10,18 @@ const snippet = `import {
   SheetDescription,
   SheetFooter,
   SheetHeader,
-  SheetLabel,
+  SheetTitle,
   SheetOverlay,
   SheetTrigger,
 } from "@solidx/kit/ui";
 
-// SheetContent side: "top" | "right" | "bottom" | "left"
-<Sheet>
+// Sheet side: "top" | "right" | "bottom" | "left"
+<Sheet side="left">
   <SheetTrigger class={buttonVariants()}>Open</SheetTrigger>
   <SheetOverlay />
-  <SheetContent side="left">
+  <SheetContent>
     <SheetHeader>
-      <SheetLabel>Settings</SheetLabel>
+      <SheetTitle>Settings</SheetTitle>
       <SheetDescription>Changes apply to this project.</SheetDescription>
     </SheetHeader>
     <SheetFooter>

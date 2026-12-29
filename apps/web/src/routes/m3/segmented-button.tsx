@@ -21,7 +21,6 @@ export default function SegmentedButtonPage() {
       snippet={snippet}
       source={source}
       sourceTitle="demos/m3/segmented-button.tsx"
-      previewClass="bg-surface text-on-surface"
     >
       <SegmentedButtonDemo />
     </DocsPage>

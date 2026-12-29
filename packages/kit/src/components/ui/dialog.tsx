@@ -97,9 +97,6 @@ export function DialogTitle(props: ComponentProps<typeof DialogTitlePrimitive>) 
   return <DialogTitlePrimitive {...props} class={partClass("text-sm font-medium", props.class)} />;
 }
 
-/** The 1.9 name for the title. */
-export const DialogLabel = DialogTitle;
-
 export function DialogDescription(props: ComponentProps<typeof DialogDescriptionPrimitive>) {
   return (
     <DialogDescriptionPrimitive

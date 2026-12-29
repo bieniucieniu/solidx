@@ -113,7 +113,7 @@ export function ModalNavigationDrawerOverlay(
   return (
     <DrawerBackdropPrimitive
       {...props}
-      class={partClass(() => cn("fixed inset-0 z-50 bg-scrim/32"), props.class)}
+      class={partClass("fixed inset-0 z-50 bg-scrim/32", props.class)}
     />
   );
 }
@@ -123,10 +123,7 @@ export function ModalNavigationDrawerContent(props: ComponentProps<typeof Drawer
     <DrawerContentPrimitive
       {...props}
       class={partClass(
-        () =>
-          cn(
-            "z-50 h-full flex w-90 max-w-[calc(100%-3.5rem)] flex-col gap-0.5 overflow-y-auto rounded-e-large bg-surface-container-low p-3 text-on-surface-variant shadow-level-1 outline-none",
-          ),
+        "z-50 h-full flex w-90 max-w-[calc(100%-3.5rem)] flex-col gap-0.5 overflow-y-auto rounded-e-large bg-surface-container-low p-3 text-on-surface-variant shadow-level-1 outline-none",
         props.class,
       )}
     />
