@@ -10,6 +10,7 @@
     "typecheck": "tsc -p . --noEmit"
   },
   "dependencies": {
+    "@solidjs/router": "2.0.1",
     "@solidjs/web": "^2.0.3",
     "@solidx/kit": "workspace:*",
     "@tiptap/core": "^3.35.0",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@solidjs/vite-plugin": "3.0.1",
     "@tailwindcss/vite": "^4.3.5",
+    "filesystem-routing": "0.5.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "catalog:",

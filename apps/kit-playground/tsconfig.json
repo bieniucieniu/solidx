@@ -17,5 +17,5 @@
       "@/*": ["../../packages/kit/src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "file-routes.d.ts"]
 }

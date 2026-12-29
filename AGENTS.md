@@ -54,7 +54,7 @@ pnpm workspace. Root `solidx` is private and exports nothing. Do not re-export a
 Apps:
 
 - `apps/web` (`web`) is the docs site, on Solid 2.0 and `@solidx/kit`.
-- `apps/kit-playground` (`kit-playground`) is a client-only Solid 2.0 app that renders the kit.
+- `apps/kit-playground` (`kit-playground`) is a client-only Solid 2.0 app that renders the kit, one file route per area in `src/routes`.
 
 # Package Development: Solid 2.0
 

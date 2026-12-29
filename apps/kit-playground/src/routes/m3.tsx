@@ -49,7 +49,7 @@ import {
   snackbar,
 } from "@solidx/kit/m3";
 
-export function M3Page() {
+export default function M3Page() {
   return (
     <div data-m3 class="flex flex-col gap-8 rounded-xl bg-surface p-6 text-on-surface">
       <div class="flex flex-wrap items-center gap-3">

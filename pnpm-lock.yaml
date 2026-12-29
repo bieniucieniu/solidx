@@ -197,6 +197,9 @@ importers:
 
   apps/kit-playground:
     dependencies:
+      '@solidjs/router':
+        specifier: 2.0.1
+        version: 2.0.1(@solidjs/web@2.0.3(solid-js@2.0.3))(filesystem-routing@0.5.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.10)(@volar/typescript@2.4.30(typescript@7.0.2))(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.0.2)))(solid-js@2.0.3)
       '@solidjs/web':
         specifier: ^2.0.3
         version: 2.0.3(solid-js@2.0.3)
@@ -231,6 +234,9 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.10)(@volar/typescript@2.4.30(typescript@7.0.2))(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.0.2))
+      filesystem-routing:
+        specifier: 0.5.0
+        version: 0.5.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.10)(@volar/typescript@2.4.30(typescript@7.0.2))(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.0.2))
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5

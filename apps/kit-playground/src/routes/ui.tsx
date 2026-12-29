@@ -127,7 +127,7 @@ function Section(props: { title: string; children: JSX.Element }) {
   );
 }
 
-export function UiPage() {
+export default function UiPage() {
   return (
     <div class="grid gap-8 md:grid-cols-2">
       <Section title="Buttons">
@@ -191,7 +191,7 @@ export function UiPage() {
           <TooltipContent>Add to library</TooltipContent>
         </Tooltip>
         <HoverCard>
-          <HoverCardTrigger href="#ui" class="text-xs underline">
+          <HoverCardTrigger href="/ui" class="text-xs underline">
             @solidx
           </HoverCardTrigger>
           <HoverCardContent>Solid components on ui-sdk.</HoverCardContent>
