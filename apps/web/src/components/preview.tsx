@@ -13,10 +13,10 @@ import {
 } from "@solidx/kit/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For } from "solid-js";
-import { DocsArticle } from "~/components/docs-article";
+import { DocsArticle, type DocsSection } from "~/components/docs-article";
 
 /** The demo in a bordered card, with the start of its code below. A button shows the rest. */
-function Preview(props: {
+export function Preview(props: {
   source: string;
   sourceTitle: string;
   class?: string;
@@ -86,6 +86,8 @@ export function DocsPage(props: {
   source: string;
   sourceTitle: string;
   previewClass?: string;
+  /** Shown after the usage. */
+  sections?: DocsSection[];
   children: JSX.Element;
 }) {
   return (
@@ -107,6 +109,7 @@ export function DocsPage(props: {
           ),
         },
         { id: "usage", title: "Usage", content: () => <CodeExample code={props.snippet} /> },
+        ...(props.sections ?? []),
       ]}
     />
   );
