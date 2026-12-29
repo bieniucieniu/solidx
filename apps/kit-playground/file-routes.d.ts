@@ -41,12 +41,6 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
-      path: "/excalidraw";
-      page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/excalidraw"), Extract<"default", keyof typeof import("./src/routes/excalidraw")>>>;
-      $$route?: undefined;
-    },
-    {
       path: "/";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/index"), Extract<"default", keyof typeof import("./src/routes/index")>>>;
@@ -140,14 +134,6 @@ declare module "virtual:file-routes" {
       id: "/xyflow";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/xyflow"), Extract<"default", keyof typeof import("./src/routes/xyflow")>>>;
-      $$route?: undefined;
-      children?: undefined;
-    },
-    {
-      path: "/excalidraw";
-      id: "/excalidraw";
-      page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/excalidraw"), Extract<"default", keyof typeof import("./src/routes/excalidraw")>>>;
       $$route?: undefined;
       children?: undefined;
     }

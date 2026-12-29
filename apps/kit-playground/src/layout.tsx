@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { For, createSignal } from "solid-js";
 
-const pages = ["ui", "m3", "motion", "xyflow", "tiptap", "excalidraw"] as const;
+const pages = ["ui", "m3", "motion", "xyflow", "tiptap"] as const;
 
 export function Layout(props: { children: JSX.Element }) {
   const [dark, setDark] = createSignal(matchMedia("(prefers-color-scheme: dark)").matches);
