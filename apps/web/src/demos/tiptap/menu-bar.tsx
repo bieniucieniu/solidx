@@ -1,6 +1,6 @@
 import { type JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import { ButtonGroup, IconButton, ToggleIconButton, Toolbar } from "@solidx/kit/m3";
+import { Button, ButtonGroup, Toggle } from "@solidx/kit/ui";
 import { useTiptap, useTiptapState } from "@solidx/kit/tiptap";
 
 const inactive = {
@@ -61,7 +61,8 @@ export function MenuToggle(props: {
   children: JSX.Element;
 }) {
   return (
-    <ToggleIconButton
+    <Toggle
+      size="lg"
       aria-label={props.label}
       title={props.label}
       pressed={props.pressed}
@@ -69,7 +70,7 @@ export function MenuToggle(props: {
       onMouseDown={keepSelection}
     >
       {props.children}
-    </ToggleIconButton>
+    </Toggle>
   );
 }
 
@@ -212,7 +213,9 @@ export function HistoryButtons(props: { state: MenuState }) {
   const ctx = useTiptap();
   return (
     <ButtonGroup aria-label="History">
-      <IconButton
+      <Button
+        variant="ghost"
+        size="icon-lg"
         aria-label="Undo"
         title="Undo"
         disabled={!props.state().canUndo}
@@ -223,8 +226,10 @@ export function HistoryButtons(props: { state: MenuState }) {
           <path d="M9 14 4 9l5-5" />
           <path d="M4 9h11a5 5 0 0 1 0 10h-3" />
         </Icon>
-      </IconButton>
-      <IconButton
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-lg"
         aria-label="Redo"
         title="Redo"
         disabled={!props.state().canRedo}
@@ -235,7 +240,7 @@ export function HistoryButtons(props: { state: MenuState }) {
           <path d="m15 14 5-5-5-5" />
           <path d="M20 9H9a5 5 0 0 0 0 10h3" />
         </Icon>
-      </IconButton>
+      </Button>
     </ButtonGroup>
   );
 }
@@ -243,11 +248,15 @@ export function HistoryButtons(props: { state: MenuState }) {
 export function MenuBar() {
   const state = useMenuState();
   return (
-    <Toolbar aria-label="Formatting" class="h-auto min-h-16 flex-wrap justify-start gap-2 py-2">
+    <div
+      role="group"
+      aria-label="Formatting"
+      class="flex flex-wrap items-center gap-2 border-b border-border p-2"
+    >
       <MarkButtons state={state} />
       <HeadingButtons state={state} />
       <BlockButtons state={state} />
       <HistoryButtons state={state} />
-    </Toolbar>
+    </div>
   );
 }

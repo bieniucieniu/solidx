@@ -1,5 +1,6 @@
 import FileCode from "@lucide/solid/icons/file-code";
 import {
+  Button,
   cn,
   CodeBlock,
   CodeBlockActions,
@@ -9,9 +10,8 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
   createHighlightedCode,
-} from "@solidx/kit/m3";
+} from "@solidx/kit/ui";
 import type { JSX } from "@solidjs/web";
-import { Button } from "@solidx/kit/ui";
 import { createSignal, For } from "solid-js";
 import { DocsArticle } from "~/components/docs-article";
 
@@ -24,9 +24,17 @@ function Preview(props: {
 }) {
   const [expanded, setExpanded] = createSignal(false);
   return (
-    <div class="flex flex-col overflow-hidden border border-border bg-background in-data-m3:border-outline-variant in-data-m3:bg-surface in-data-m3:text-on-surface">
-      <div class={cn("grid min-h-72 grid-cols-[minmax(0,1fr)] content-center p-6", props.class)}>
-        {props.children}
+    <div class="flex flex-col overflow-hidden border border-border bg-background">
+      <div
+        class={cn(
+          "flex min-h-72 flex-col justify-center p-6",
+          // Pages in `data-m3` show their demo on a stock M3 surface.
+          "in-data-m3:bg-surface in-data-m3:[font-family:var(--md-ref-typeface-plain)] in-data-m3:text-on-surface in-data-m3:[--radius:0.625rem]",
+          props.class,
+        )}
+      >
+        {/* A plain block, so a lone button keeps its own width. */}
+        <div>{props.children}</div>
       </div>
       <div class="relative border-t border-border">
         <CodeExample
@@ -119,7 +127,7 @@ export function CodeExample(props: {
     () => props.language ?? "tsx",
   );
   return (
-    <CodeBlock class={props.class}>
+    <CodeBlock class={cn("bg-background", props.class)}>
       <CodeBlockHeader>
         <CodeBlockTitle>
           <FileCode />

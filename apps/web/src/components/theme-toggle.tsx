@@ -1,15 +1,15 @@
 import Moon from "@lucide/solid/icons/moon";
 import Sun from "@lucide/solid/icons/sun";
 import {
-  Menu,
-  MenuContent,
-  MenuItemIndicator,
-  MenuItemLabel,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-  iconButtonVariants,
-} from "@solidx/kit/m3";
+  buttonVariants,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItemIndicator,
+  DropdownMenuItemLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@solidx/kit/ui";
 import { For, createSignal } from "solid-js";
 
 type Theme = "light" | "dark";
@@ -89,29 +89,29 @@ export function ThemeToggle(props: { class?: string }) {
   // The server can't know the theme, so the markup must not depend on it (hydration would
   // fail). Both icons render and the `.dark` class on <html> picks one, from the first paint.
   return (
-    <Menu>
-      <MenuTrigger
+    <DropdownMenu>
+      <DropdownMenuTrigger
         aria-label="Change theme"
-        class={iconButtonVariants({ size: "sm", class: props.class })}
+        class={buttonVariants({ variant: "ghost", size: "icon-lg", class: props.class })}
       >
         <Sun class="dark:hidden" />
         <Moon class="hidden dark:inline" />
-      </MenuTrigger>
-      <MenuContent align="end">
-        <MenuRadioGroup
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuRadioGroup
           value={preference()}
           onValueChange={(value) => setThemePreference(parsePreference(value))}
         >
           <For each={options}>
             {(option) => (
-              <MenuRadioItem value={option.value}>
-                <MenuItemLabel>{option.label}</MenuItemLabel>
-                <MenuItemIndicator />
-              </MenuRadioItem>
+              <DropdownMenuRadioItem value={option.value}>
+                <DropdownMenuItemLabel>{option.label}</DropdownMenuItemLabel>
+                <DropdownMenuItemIndicator />
+              </DropdownMenuRadioItem>
             )}
           </For>
-        </MenuRadioGroup>
-      </MenuContent>
-    </Menu>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

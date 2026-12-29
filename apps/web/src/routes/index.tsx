@@ -1,13 +1,12 @@
 import { buttonVariants } from "@solidx/kit/ui";
 import { For } from "solid-js";
 import { Footer } from "~/components/footer";
-import { pageEnter } from "~/components/layout";
 import { packages } from "~/nav";
 
 export default function Home() {
   return (
     <>
-      <main class={["flex flex-1 flex-col", pageEnter]}>
+      <main class="flex flex-1 flex-col">
         <section class="flex flex-col items-center gap-4 py-16 text-center lg:py-24">
           <h1 class="max-w-3xl text-4xl font-black tracking-tight text-balance sm:text-5xl">
             Solid 2.0 components

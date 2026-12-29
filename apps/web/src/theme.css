@@ -1,11 +1,13 @@
 /*
- * The portfolio look: black and white, square, Lato, on a tilted checker. `:root:root` and
- * `:root.dark` beat the `:root` / `.dark` defaults of the ui theme and the m3 tokens, whatever
+ * The portfolio look: black and white, square, Lato, on a tilted checker. It covers the site and
+ * the ui kit. The m3 kit keeps its own tokens, so its demos look like stock Material 3.
+ * `:root:root` and `:root.dark` beat the `:root` / `.dark` defaults of the ui theme, whatever
  * order the stylesheets load in.
  */
 
 @theme {
   --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --radius-xs: 0;
 }
 
 :root:root {
@@ -23,15 +25,14 @@
 
 /* ui theme */
 :root:root {
+  --radius: 0px;
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: var(--soft);
   --secondary-foreground: var(--ink);
   --muted: var(--soft);
   --muted-foreground: var(--ink);
@@ -43,64 +44,10 @@
   --ring: var(--ink);
 }
 
-/* m3 tokens */
-:root:root {
-  --md-ref-typeface-brand: var(--font-sans);
-  --md-ref-typeface-plain: var(--font-sans);
-
-  --md-sys-color-surface: var(--paper);
-  --md-sys-color-surface-dim: var(--paper);
-  --md-sys-color-surface-bright: var(--paper);
-  --md-sys-color-surface-container-lowest: var(--paper);
-  --md-sys-color-surface-container-low: var(--paper);
-  --md-sys-color-surface-container: var(--paper);
-  --md-sys-color-surface-container-high: var(--paper);
-  --md-sys-color-surface-container-highest: var(--soft);
-  --md-sys-color-surface-variant: var(--soft);
-  --md-sys-color-on-surface: var(--ink);
-  --md-sys-color-on-surface-variant: var(--ink);
-  --md-sys-color-outline: var(--ink);
-  --md-sys-color-outline-variant: var(--ink);
-  --md-sys-color-inverse-surface: var(--ink);
-  --md-sys-color-inverse-on-surface: var(--paper);
-  --md-sys-color-inverse-primary: var(--paper);
-
-  --md-sys-color-primary: var(--ink);
-  --md-sys-color-on-primary: var(--paper);
-  --md-sys-color-primary-container: var(--ink);
-  --md-sys-color-on-primary-container: var(--paper);
-  --md-sys-color-secondary: var(--ink);
-  --md-sys-color-on-secondary: var(--paper);
-  --md-sys-color-secondary-container: var(--soft);
-  --md-sys-color-on-secondary-container: var(--ink);
-  --md-sys-color-tertiary: var(--ink);
-  --md-sys-color-on-tertiary: var(--paper);
-  --md-sys-color-tertiary-container: var(--ink);
-  --md-sys-color-on-tertiary-container: var(--paper);
-  --md-sys-color-error: var(--ink);
-  --md-sys-color-on-error: var(--paper);
-  --md-sys-color-error-container: var(--soft);
-  --md-sys-color-on-error-container: var(--ink);
-
-  --md-sys-color-primary-fixed: var(--ink);
-  --md-sys-color-primary-fixed-dim: var(--ink);
-  --md-sys-color-on-primary-fixed: var(--paper);
-  --md-sys-color-on-primary-fixed-variant: var(--paper);
-  --md-sys-color-secondary-fixed: var(--ink);
-  --md-sys-color-secondary-fixed-dim: var(--ink);
-  --md-sys-color-on-secondary-fixed: var(--paper);
-  --md-sys-color-on-secondary-fixed-variant: var(--paper);
-  --md-sys-color-tertiary-fixed: var(--ink);
-  --md-sys-color-tertiary-fixed-dim: var(--ink);
-  --md-sys-color-on-tertiary-fixed: var(--paper);
-  --md-sys-color-on-tertiary-fixed-variant: var(--paper);
-
-  /* Shadows vanish on black, so elevation is an outline. */
-  --md-sys-elevation-level1: 0 0 0 1px var(--ink);
-  --md-sys-elevation-level2: 0 0 0 1px var(--ink);
-  --md-sys-elevation-level3: 0 0 0 1px var(--ink);
-  --md-sys-elevation-level4: 0 0 0 1px var(--ink);
-  --md-sys-elevation-level5: 0 0 0 1px var(--ink);
+/* tokens.css points these two at M3 while a [data-m3] page is open. */
+:root:not(:has([data-m3])) {
+  --primary: var(--ink);
+  --secondary: var(--soft);
 }
 
 /*
@@ -124,11 +71,16 @@ html.dark {
  * The rest stays unlayered so it wins over the utilities of the kit's components.
  */
 
-/* Square corners everywhere. Radios stay round, so they don't read as checkboxes. */
-*:not([role="radio"], [role="radio"] *),
-*:not([role="radio"], [role="radio"] *)::before,
-*:not([role="radio"], [role="radio"] *)::after {
-  border-radius: 0 !important;
+/*
+ * Square corners, also where a ui component asks for a pill. Radios stay round, so they don't read
+ * as checkboxes. M3 pages are left out: there `--radius: 0px` alone squares the site around them.
+ */
+:root:not(:has([data-m3])) :not([role="radio"], [role="radio"] *) {
+  &,
+  &::before,
+  &::after {
+    border-radius: 0 !important;
+  }
 }
 
 /* The ui overlays and cards ask for a 10% ring. */
@@ -141,7 +93,7 @@ html.dark {
 }
 
 /* A square thumb as tall as its track reads as half a fill. Shrunk, it reads as a knob. */
-[class~="group/switch"] > * {
+:root:not(:has([data-m3])) [class~="group/switch"] > * {
   scale: 0.7;
 }
 

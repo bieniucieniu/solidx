@@ -4,7 +4,7 @@ import source from "~/demos/xyflow/edge-types.tsx?raw";
 
 const EdgeTypesDemo = clientOnly(() => import("~/demos/xyflow/edge-types"));
 
-const snippet = `import { InputChip } from "@solidx/kit/m3";
+const snippet = `import { Badge } from "@solidx/kit/ui";
 import { BaseEdge, createFlow, getBezierPath, type EdgeComponentProps } from "@solidx/kit/xyflow";
 
 function LabeledEdge(props: EdgeComponentProps) {
@@ -13,7 +13,7 @@ function LabeledEdge(props: EdgeComponentProps) {
     <>
       <BaseEdge path={geometry()[0]} />
       <foreignObject x={geometry()[1] - 50} y={geometry()[2] - 12} width={100} height={24}>
-        <InputChip class="h-6 bg-surface px-2">{props.edge.label}</InputChip>
+        <Badge variant="outline">{props.edge.label}</Badge>
       </foreignObject>
     </>
   );

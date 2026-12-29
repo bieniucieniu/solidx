@@ -4,7 +4,7 @@ import { buttonVariants } from "@solidx/kit/ui";
 import { useLocation } from "@solidjs/router";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, onSettled, Show } from "solid-js";
-import { pageEnter, pageTitle } from "~/components/layout";
+import { pageTitle } from "~/components/layout";
 import { navLink } from "~/components/links";
 import { neighbours } from "~/nav";
 
@@ -74,9 +74,7 @@ export function DocsArticle(props: {
   const next = () => neighbours(location.pathname).next;
   return (
     <>
-      <article
-        class={["mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-10 py-6 lg:py-8", pageEnter]}
-      >
+      <article class="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-10 py-6 lg:py-8">
         <header class="flex flex-col gap-2">
           <div class="flex items-start justify-between gap-4">
             <h1 class={pageTitle}>{props.title}</h1>

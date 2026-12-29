@@ -261,6 +261,9 @@ importers:
       '@fontsource/nunito':
         specifier: 5.3.0
         version: 5.3.0
+      '@fontsource/roboto':
+        specifier: 6.0.1
+        version: 6.0.1
       '@lucide/solid':
         specifier: 1.96.0
         version: 1.96.0(solid-js@2.0.3)
@@ -901,6 +904,9 @@ packages:
 
   '@fontsource/nunito@5.3.0':
     resolution: {integrity: sha512-vw9TaTQJ/zpEpKrsODuPmOvaVjXgdda6B+xXA4YqjrdeJ62MLgVoDerdRXFQHyBnSCt2yQ2nHKCHPP/Pv7Xq4Q==}
+
+  '@fontsource/roboto@6.0.1':
+    resolution: {integrity: sha512-vdcvuq21Y9QqxGDDIbS/vMvTO/XtuaTmDawxeHVno6xX2gTKclNu6JFJZchD+PIgaja1Gh+LUezJVy9A0xLAZA==}
 
   '@isaacs/nonrecursive-glob-match@1.1.13':
     resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
@@ -4164,6 +4170,8 @@ snapshots:
   '@fontsource/lilita-one@5.3.0': {}
 
   '@fontsource/nunito@5.3.0': {}
+
+  '@fontsource/roboto@6.0.1': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.13': {}
 

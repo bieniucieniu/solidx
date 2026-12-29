@@ -1,7 +1,7 @@
 import type { RouteDefinition } from "@solidjs/router";
 import { httpStatus } from "@solidjs/web";
 import { Footer } from "~/components/footer";
-import { pageEnter, pageTitle } from "~/components/layout";
+import { pageTitle } from "~/components/layout";
 import { inlineLink } from "~/components/links";
 
 // The catch-all route. httpStatus() sets the response status during SSR (a no-op in the browser);
@@ -13,12 +13,7 @@ export const route = {
 export default function NotFound() {
   return (
     <>
-      <main
-        class={[
-          "flex flex-1 flex-col items-center justify-center gap-4 py-16 text-center",
-          pageEnter,
-        ]}
-      >
+      <main class="flex flex-1 flex-col items-center justify-center gap-4 py-16 text-center">
         <h1 class={pageTitle}>Page not found</h1>
         <p>Nothing lives at this address.</p>
         <a href="/" class={inlineLink}>

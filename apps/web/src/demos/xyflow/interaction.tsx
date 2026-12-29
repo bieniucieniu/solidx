@@ -1,4 +1,4 @@
-import { Switch, SwitchControl, SwitchLabel } from "@solidx/kit/m3";
+import { Switch, SwitchLabel } from "@solidx/kit/ui";
 import { Flow, Position, createFlow, type FlowEdge, type FlowNode } from "@solidx/kit/xyflow";
 import { Background, Controls } from "@solidx/kit/xyflow/panels";
 import { type Accessor, For, createSignal, type Setter } from "solid-js";
@@ -45,16 +45,13 @@ export default function InteractionDemo() {
 
   return (
     <div class="flex flex-col">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-outline-variant px-4 py-3">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border px-4 py-3">
         <For each={options}>
           {(option) => (
-            <Switch>
-              <SwitchControl
-                checked={option.value()}
-                onCheckedChange={(next) => option.set(next)}
-              />
-              <SwitchLabel>{option.label}</SwitchLabel>
-            </Switch>
+            <SwitchLabel>
+              <Switch checked={option.value()} onCheckedChange={(next) => option.set(next)} />
+              {option.label}
+            </SwitchLabel>
           )}
         </For>
       </div>

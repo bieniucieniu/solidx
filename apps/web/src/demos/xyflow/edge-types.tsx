@@ -1,4 +1,4 @@
-import { InputChip } from "@solidx/kit/m3";
+import { Badge } from "@solidx/kit/ui";
 import {
   BaseEdge,
   Flow,
@@ -47,9 +47,9 @@ function LabeledEdge(props: EdgeComponentProps) {
         class="overflow-visible"
       >
         <div class="flex h-full items-center justify-center">
-          <InputChip class="h-6 bg-surface px-2 typescale-label-medium">
+          <Badge variant="outline" class="bg-background dark:bg-background">
             {props.edge.label ?? kind()}
-          </InputChip>
+          </Badge>
         </div>
       </foreignObject>
     </>

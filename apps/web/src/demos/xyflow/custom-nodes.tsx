@@ -1,15 +1,14 @@
 import {
+  Badge,
   Card,
   CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-  InputChip,
   Switch,
-  SwitchControl,
   SwitchLabel,
-} from "@solidx/kit/m3";
+} from "@solidx/kit/ui";
 import {
   Flow,
   Handle,
@@ -31,31 +30,25 @@ function TaskNode(props: NodeComponentProps) {
   return (
     <>
       <Handle type="target" position={Position.Left} />
-      <Card variant="outlined" class="w-60">
+      <Card class="w-60">
         <CardHeader>
           <CardTitle>{data().title}</CardTitle>
           <CardDescription>{data().owner}</CardDescription>
           <CardAction>
-            <InputChip
-              class={
-                data().done
-                  ? "h-6 border-transparent bg-secondary-container px-2 text-on-secondary-container"
-                  : "h-6 px-2"
-              }
-            >
+            <Badge variant={data().done ? "default" : "outline"}>
               {data().done ? "Done" : "Open"}
-            </InputChip>
+            </Badge>
           </CardAction>
         </CardHeader>
         <CardContent>
           {/* `nodrag` lets the switch take the pointer instead of starting a node drag. */}
-          <Switch class="nodrag">
-            <SwitchControl
+          <SwitchLabel class="nodrag">
+            <Switch
               checked={data().done}
               onCheckedChange={(done) => flow.updateNode(props.node.id, { data: { done } })}
             />
-            <SwitchLabel>Complete</SwitchLabel>
-          </Switch>
+            Complete
+          </SwitchLabel>
         </CardContent>
       </Card>
       <Handle type="source" position={Position.Right} />
@@ -69,12 +62,12 @@ function ReviewNode(props: NodeComponentProps) {
   return (
     <>
       <Handle type="target" position={Position.Left} />
-      <Card variant="outlined" class="w-44">
+      <Card class="w-44">
         <CardHeader>
           <CardTitle>{data().title}</CardTitle>
           <CardDescription>Two outcomes</CardDescription>
         </CardHeader>
-        <CardContent class="grid gap-2 text-right typescale-body-medium text-on-surface-variant">
+        <CardContent class="grid gap-2 text-right text-muted-foreground">
           <span>Approved</span>
           <span>Changes</span>
         </CardContent>

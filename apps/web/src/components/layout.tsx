@@ -93,6 +93,3 @@ export function Layout(props: { children: JSX.Element }) {
 
 /** A page's main heading. */
 export const pageTitle = "text-3xl font-black tracking-tight";
-
-/** The short fade-in of a page body. CSS, so prerendered pages are never stuck hidden. */
-export const pageEnter = "animate-in fade-in slide-in-from-bottom-2 duration-250";

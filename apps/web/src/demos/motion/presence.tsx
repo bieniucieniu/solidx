@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from "@solidx/kit/motion";
-import { Button } from "@solidx/kit/m3";
+import { Button } from "@solidx/kit/ui";
 import { createSignal } from "solid-js";
 
 export default function PresenceDemo() {
@@ -11,7 +11,7 @@ export default function PresenceDemo() {
         <Button onClick={() => setOpen((value) => !value)}>Toggle</Button>
         <AnimatePresence when={open}>
           <motion.div
-            class="rounded-large bg-secondary-container px-4 py-3 typescale-body-medium text-on-secondary-container"
+            class="rounded-lg bg-secondary px-4 py-3 text-sm text-secondary-foreground"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}

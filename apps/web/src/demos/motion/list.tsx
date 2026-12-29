@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from "@solidx/kit/motion";
-import { Button } from "@solidx/kit/m3";
+import { Button } from "@solidx/kit/ui";
 import { createSignal } from "solid-js";
 
 interface Item {
@@ -25,7 +25,7 @@ export default function ListDemo() {
           >
             Add
           </Button>
-          <Button variant="outlined" onClick={() => setItems((list) => list.slice(0, -1))}>
+          <Button variant="outline" onClick={() => setItems((list) => list.slice(0, -1))}>
             Remove
           </Button>
         </div>
@@ -33,7 +33,7 @@ export default function ListDemo() {
           <AnimatePresence each={items} by={(item) => item.id}>
             {(item) => (
               <motion.div
-                class="rounded-medium bg-surface-container-high px-4 py-3 typescale-body-medium text-on-surface"
+                class="rounded-md bg-muted px-4 py-3 text-sm"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}

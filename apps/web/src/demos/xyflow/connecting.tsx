@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Toolbar } from "@solidx/kit/m3";
+import { Button, ButtonGroup } from "@solidx/kit/ui";
 import { Flow, Position, createFlow, type FlowEdge, type FlowNode } from "@solidx/kit/xyflow";
 import { Background, Controls } from "@solidx/kit/xyflow/panels";
 import { createSignal } from "solid-js";
@@ -59,25 +59,25 @@ export default function ConnectingDemo() {
 
   return (
     <div class="flex flex-col">
-      <Toolbar class="h-auto min-h-16 flex-wrap justify-start gap-x-4 gap-y-2 py-2">
-        <ButtonGroup variant="connected" size="sm">
-          <Button variant="tonal" onClick={addNode}>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
+        <ButtonGroup aria-label="Graph">
+          <Button variant="outline" onClick={addNode}>
             Add node
           </Button>
-          <Button variant="tonal" onClick={() => void flow.fitView()}>
+          <Button variant="outline" onClick={() => void flow.fitView()}>
             Fit view
           </Button>
-          <Button variant="tonal" onClick={reset}>
+          <Button variant="outline" onClick={reset}>
             Reset
           </Button>
         </ButtonGroup>
-        <span class="typescale-label-large text-on-surface">
+        <span class="text-sm font-medium">
           {flow.nodes.length} nodes · {flow.edges.length} edges
         </span>
-        <p class="typescale-body-small text-on-surface-variant" aria-live="polite">
+        <p class="text-xs text-muted-foreground" aria-live="polite">
           {last()}
         </p>
-      </Toolbar>
+      </div>
       <div class="h-96">
         <Flow flow={flow}>
           <Background />
