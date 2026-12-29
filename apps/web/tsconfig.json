@@ -14,9 +14,7 @@
     "isolatedModules": true,
     "paths": {
       "~/*": ["./src/*"],
-      "@/*": ["../../packages/kit/src/*"],
-      "@ex/*": ["../../packages/excalidraw/src/*"],
-      "@excalidraw/excalidraw/*": ["../../packages/excalidraw/src/core/*"]
+      "@/*": ["../../packages/kit/src/*"]
     }
   },
   "include": ["src", "file-routes.d.ts"]

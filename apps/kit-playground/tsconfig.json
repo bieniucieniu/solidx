@@ -14,9 +14,7 @@
     "noEmit": true,
     "isolatedModules": true,
     "paths": {
-      "@/*": ["../../packages/kit/src/*"],
-      "@ex/*": ["../../packages/excalidraw/src/*"],
-      "@excalidraw/excalidraw/*": ["../../packages/excalidraw/src/core/*"]
+      "@/*": ["../../packages/kit/src/*"]
     }
   },
   "include": ["src"]
