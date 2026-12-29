@@ -28,9 +28,11 @@ import {
   RadioGroupItem,
   RadioGroupItemLabel,
   Switch,
+  ToggleGroup,
+  ToggleGroupItem,
 } from "@solidx/kit/ui";
 import type { JSX } from "@solidjs/web";
-import { createSignal, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import * as v from "valibot";
 
 function Section(props: { title: string; children: JSX.Element }) {
@@ -87,23 +89,86 @@ function Parts() {
   );
 }
 
-/** Every layout, with plain signals. The switches at the top change all of them. */
+const messageKinds = [
+  { value: "none", label: "Off" },
+  { value: "short", label: "Short" },
+  { value: "long", label: "Long" },
+  { value: "list", label: "List" },
+  { value: "long-list", label: "Long list" },
+  { value: "mixed-list", label: "Mixed list" },
+] as const;
+
+type MessageKind = (typeof messageKinds)[number]["value"];
+type Messages = { short: [string, string]; long: [string, string] };
+
+const errorMessages: Messages = {
+  short: ["This is an error.", "Add a digit."],
+  long: [
+    "Use 8 characters or more, with at least one digit, one capital letter and one sign.",
+    "This value is already taken by another account, so pick a different one to go on.",
+  ],
+};
+
+const warningMessages: Messages = {
+  short: ["This is a warning.", "Easy to guess."],
+  long: [
+    "This was used on another site before, so someone may be able to guess it.",
+    "People on your team can see this value, so do not put anything private in it.",
+  ],
+};
+
+function pickMessages({ short, long }: Messages, kind: MessageKind) {
+  switch (kind) {
+    case "none":
+      return null;
+    case "short":
+      return short.slice(0, 1);
+    case "long":
+      return long.slice(0, 1);
+    case "list":
+      return short;
+    case "long-list":
+      return long;
+    case "mixed-list":
+      return [long[0], short[1]];
+  }
+}
+
+function MessageToggle(props: {
+  label: string;
+  value: MessageKind;
+  onChange: (kind: MessageKind) => void;
+}) {
+  return (
+    <div class="flex flex-col gap-1">
+      <span class="text-xs font-medium">{props.label}</span>
+      <ToggleGroup
+        aria-label={props.label}
+        variant="outline"
+        size="sm"
+        spacing={1}
+        class="flex-wrap"
+        value={[props.value]}
+        // Pressing the active one again turns the messages off.
+        onValueChange={(next) => props.onChange((next[0] as MessageKind | undefined) ?? "none")}
+      >
+        <For each={messageKinds}>
+          {(kind) => <ToggleGroupItem value={kind.value}>{kind.label}</ToggleGroupItem>}
+        </For>
+      </ToggleGroup>
+    </div>
+  );
+}
+
+/** Every layout, with plain signals. The buttons at the top change all of them. */
 function Layouts() {
-  const [showErrors, setShowErrors] = createSignal(false);
-  const [showWarnings, setShowWarnings] = createSignal(false);
+  const [errorKind, setErrorKind] = createSignal<MessageKind>("none");
+  const [warningKind, setWarningKind] = createSignal<MessageKind>("none");
   const [disabled, setDisabled] = createSignal(false);
   const [name, setName] = createSignal("");
 
-  const errors = () => (showErrors() ? ["This is an error."] : null);
-  const warnings = () => (showWarnings() ? ["This is a warning."] : null);
-  const longErrors = () =>
-    showErrors()
-      ? ["Use 8 characters or more, with at least one digit, one capital letter and one sign."]
-      : null;
-  const longWarnings = () =>
-    showWarnings()
-      ? ["This was used on another site before, so someone may be able to guess it."]
-      : null;
+  const errors = () => pickMessages(errorMessages, errorKind());
+  const warnings = () => pickMessages(warningMessages, warningKind());
   const action = () => (
     <a class="underline underline-offset-4" href="/ui">
       Help
@@ -112,14 +177,10 @@ function Layouts() {
 
   return (
     <>
-      <div class="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => setShowErrors((on) => !on)}>
-          Errors: {showErrors() ? "on" : "off"}
-        </Button>
-        <Button variant="outline" onClick={() => setShowWarnings((on) => !on)}>
-          Warnings: {showWarnings() ? "on" : "off"}
-        </Button>
-        <Button variant="outline" onClick={() => setDisabled((on) => !on)}>
+      <div class="flex flex-col gap-3">
+        <MessageToggle label="Errors" value={errorKind()} onChange={setErrorKind} />
+        <MessageToggle label="Warnings" value={warningKind()} onChange={setWarningKind} />
+        <Button variant="outline" class="w-fit" onClick={() => setDisabled((on) => !on)}>
           Disabled: {disabled() ? "on" : "off"}
         </Button>
       </div>
@@ -173,75 +234,6 @@ function Layouts() {
               <RadioGroupItemLabel>
                 <RadioGroupItem value="b" />
                 Option B
-              </RadioGroupItemLabel>
-            </RadioGroup>
-          )}
-        />
-        <FieldSeparator>Long messages</FieldSeparator>
-        <FieldLayout
-          label="Password"
-          description="Too long for the row: messages drop below the label."
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => <InputControl {...a11y} type="password" />}
-        />
-        <FieldLayout
-          label="The password you use to sign in on all devices"
-          description="A long label leaves less room beside it."
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => <InputControl {...a11y} type="password" />}
-        />
-        <FieldLayout
-          label="Password"
-          description="With an action: messages take their own line."
-          action={action()}
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => <InputControl {...a11y} type="password" />}
-        />
-        <FieldHorizontalLayout
-          label="Sync"
-          description="Beside a switch."
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => <Switch {...a11y} />}
-        />
-        <FieldChoiceLayout
-          label="Terms"
-          description="Beside a checkbox."
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => <Checkbox {...a11y} />}
-        />
-        <FieldCardLayout
-          label="Backups"
-          description="Inside a card."
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => <Checkbox {...a11y} />}
-        />
-        <FieldSetLayout
-          label="Plan"
-          description="Above several controls."
-          errors={longErrors()}
-          warnings={longWarnings()}
-          disabled={disabled()}
-          input={(a11y) => (
-            <RadioGroup {...a11y} defaultValue="free">
-              <RadioGroupItemLabel>
-                <RadioGroupItem value="free" />
-                Free
-              </RadioGroupItemLabel>
-              <RadioGroupItemLabel>
-                <RadioGroupItem value="pro" />
-                Pro
               </RadioGroupItemLabel>
             </RadioGroup>
           )}

@@ -23,7 +23,7 @@ const texts = {
   label: "Label",
   description: "Description",
   action: "Action",
-  errors: ["Error", "Second"],
+  errors: ["Error"],
   warnings: ["Warn"],
 };
 
@@ -88,6 +88,23 @@ describe("accessibility", () => {
       .toHaveAccessibleDescription("Work address. Not an email. Looks unusual.");
     await expect.element(input).toHaveAttribute("aria-invalid", "true");
     await expect.element(page.getByText("Work address.")).toBeVisible();
+  });
+
+  test("several errors and warnings show as lists that describe the input", async () => {
+    const { container } = render(() => (
+      <FieldLayout
+        label="Password"
+        errors={["Too short.", "No digit."]}
+        warnings={["Easy to guess.", "Used before."]}
+        input={(a11y) => <InputControl {...a11y} />}
+      />
+    ));
+    const items = (slot: string) =>
+      [...container.querySelectorAll(`[data-slot=${slot}] li`)].map((item) => item.textContent);
+    expect(items("field-error")).toEqual(["Too short.", "No digit."]);
+    expect(items("field-warning")).toEqual(["Easy to guess.", "Used before."]);
+    const input = page.getByRole("textbox", { name: "Password" });
+    await expect.element(input).toHaveAccessibleDescription(/Too short.*No digit.*Easy.*Used/);
   });
 
   test("a message shows without a label", async () => {

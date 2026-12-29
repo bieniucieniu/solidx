@@ -30,9 +30,9 @@ export type FieldLayoutProps = {
   description?: JSX.Element;
   /** Sits at the end of the label's row, such as a "Forgot password?" link. Messages then get their own line. */
   action?: JSX.Element;
-  /** The first one shows, beside the label when it fits. */
+  /** Beside the label when they fit. Several show as a list. */
   errors?: FieldErrors;
-  /** The first one shows, after the error. Warnings never make the field invalid. */
+  /** After the errors. Several show as a list. Warnings never make the field invalid. */
   warnings?: FieldErrors;
   /** Defaults to whether there are errors. */
   invalid?: boolean;
@@ -61,9 +61,8 @@ function createFieldLayout(props: Omit<FieldLayoutProps, "action"> & { action?: 
   const label = createMemo(() => props.label);
   const description = createMemo(() => props.description);
   const action = createMemo(() => props.action);
-  // Only the first of each, so the label's row keeps its height.
-  const errors = createMemo(() => getFieldMessages(props.errors).slice(0, 1));
-  const warnings = createMemo(() => getFieldMessages(props.warnings).slice(0, 1));
+  const errors = createMemo(() => getFieldMessages(props.errors));
+  const warnings = createMemo(() => getFieldMessages(props.warnings));
   const invalid = () => props.invalid ?? errors().length > 0;
 
   const ids = {
@@ -124,10 +123,13 @@ type Layout = ReturnType<typeof createFieldLayout>;
 /**
  * The row above the input: label, action, messages. The messages share the row when they fit
  * whole. Otherwise they drop below the label together, and only then wrap their own text. With an
- * action they always take the next line. Everything has the label's line height, so messages that
+ * action, or with several errors or warnings, they always take the next line, and each list has a
+ * line of its own. Everything has the label's line height, so messages that
  * fit do not move the input.
  */
 function LayoutHeader(props: { layout: Layout; children: JSX.Element }) {
+  const manyErrors = () => props.layout.errors().length > 1;
+  const manyWarnings = () => props.layout.warnings().length > 1;
   const hasMessages = () => props.layout.errors().length > 0 || props.layout.warnings().length > 0;
   return (
     <Show when={props.layout.label() || props.layout.action() || hasMessages()}>
@@ -146,19 +148,22 @@ function LayoutHeader(props: { layout: Layout; children: JSX.Element }) {
             data-slot="field-messages"
             class={cn(
               "flex flex-wrap justify-start gap-x-1",
-              props.layout.action() && "basis-full",
+              (props.layout.action() || manyErrors() || manyWarnings()) && "basis-full",
             )}
           >
             <FieldError
               id={props.layout.ids.errors}
-              class="leading-snug"
+              class={cn("leading-snug", manyErrors() && "basis-full")}
               errors={props.layout.errors()}
             />
             <FieldError
               id={props.layout.ids.warnings}
               role="status"
               data-slot="field-warning"
-              class="leading-snug text-amber-700 dark:text-amber-400"
+              class={cn(
+                "leading-snug text-amber-700 dark:text-amber-400",
+                manyWarnings() && "basis-full",
+              )}
               errors={props.layout.warnings()}
             />
           </div>
