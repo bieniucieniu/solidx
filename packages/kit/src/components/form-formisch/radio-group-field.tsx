@@ -38,7 +38,6 @@ export function RadioGroupField<Value extends string>(props: RadioGroupFieldProp
                   ref={(element: HTMLButtonElement) => props.field.props.ref(element)}
                   value={option.value}
                   disabled={option.disabled}
-                  aria-invalid={a11y["aria-invalid"]}
                 />
                 {option.label}
               </RadioGroupItemLabel>

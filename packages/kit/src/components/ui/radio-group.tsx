@@ -7,12 +7,13 @@ import {
 import { type ComponentProps } from "solid-js";
 import { cn, partClass } from "@/lib/utils";
 
+/** `aria-invalid` on the group marks every radio in it. */
 export function RadioGroup(props: ComponentProps<typeof RadioGroupPrimitive>) {
   return (
     <RadioGroupPrimitive
       {...props}
       class={partClass(
-        "grid w-full gap-3 text-xs text-foreground data-disabled:opacity-50",
+        "group/radio-group grid w-full gap-3 text-xs text-foreground data-disabled:opacity-50",
         props.class,
       )}
     />
@@ -25,7 +26,7 @@ export function RadioGroupItem(props: ComponentProps<typeof RadioPrimitive>) {
     <RadioPrimitive
       {...props}
       class={partClass(
-        "relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-input outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
+        "relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-input outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 group-aria-invalid/radio-group:border-destructive group-aria-invalid/radio-group:ring-3 group-aria-invalid/radio-group:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:group-aria-invalid/radio-group:border-destructive/50 dark:group-aria-invalid/radio-group:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
         props.class,
       )}
     >
