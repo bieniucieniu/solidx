@@ -1,6 +1,6 @@
 import * as utilities from "@material/material-color-utilities";
 import { describe, expect, test } from "vite-plus/test";
-import { applyScheme, buildScheme, createScheme, schemeCss, schemeCssFrom } from "./scheme";
+import { applyScheme, buildScheme, createScheme, schemeCss, schemeCssFrom } from "@/lib/m3/scheme";
 
 const options = { seed: "#6750A4", variant: "tonal-spot" } as const;
 

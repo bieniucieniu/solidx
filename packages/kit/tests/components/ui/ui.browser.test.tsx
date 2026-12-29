@@ -41,7 +41,7 @@ import {
   Toggle,
   buttonVariants,
   toast,
-} from "./index";
+} from "@/components/ui";
 
 describe("ui on ui-sdk", () => {
   test("checkbox toggles and reports through onCheckedChange", async () => {

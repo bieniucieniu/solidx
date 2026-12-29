@@ -9,7 +9,7 @@ import {
   mountFlow,
   nodeTransform,
   nodes,
-} from "@/testing/xyflow/mount";
+} from "../../support/xyflow/mount";
 
 describe("nodes", () => {
   installFlowBrowser();

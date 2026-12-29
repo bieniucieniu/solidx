@@ -3,8 +3,8 @@ import StarterKit from "@tiptap/starter-kit";
 import { render } from "@solidjs/testing-library";
 import { describe, expect, test } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { NodeViewWrapper, SolidNodeViewRenderer } from "./node-view";
-import { Tiptap, TiptapContent, useEditor, useTiptapState } from "./index";
+import { NodeViewWrapper, SolidNodeViewRenderer } from "@/components/tiptap/node-view";
+import { Tiptap, TiptapContent, useEditor, useTiptapState } from "@/components/tiptap";
 
 function WordCount() {
   const words = useTiptapState({

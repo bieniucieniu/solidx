@@ -2,7 +2,7 @@ import { render } from "@solidjs/testing-library";
 import { describe, expect, test, vi } from "vite-plus/test";
 import { MarkViewContent, SolidMarkViewContext } from "@/lib/tiptap/SolidMarkViewRenderer";
 import { SolidNodeViewContext } from "@/lib/tiptap/useSolidNodeView";
-import { NodeViewContent } from "./NodeViewContent";
+import { NodeViewContent } from "@/components/tiptap/NodeViewContent";
 
 // The content elements hand themselves to the renderer through a context ref. A ref from the
 // caller must reach the same element too, not replace or be replaced by the renderer's.

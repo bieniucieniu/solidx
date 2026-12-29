@@ -12,6 +12,8 @@ The main package, one subpath each:
 
 Run tooling through devenv: `devenv shell -- vp check packages/kit`, `devenv shell -- vp test` (browser tests, Playwright chromium), and `devenv shell -- pnpm --filter @solidx/kit typecheck`.
 
+Tests live in `tests/`, next to `src/` and with the same folders (`src/components/ui/field.tsx` → `tests/components/ui/field.browser.test.tsx`). They import the source through `@/…`.
+
 ## Stack
 
 - `solid-js` and `@solidjs/web` `^2.0.3`. `jsxImportSource` is `@solidjs/web`. The Vite plugin is `@solidjs/vite-plugin`.

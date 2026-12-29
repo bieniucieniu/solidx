@@ -32,7 +32,7 @@ import {
   TextFieldLabel,
   ToggleButton,
   snackbar,
-} from "./index";
+} from "@/components/m3";
 
 describe("m3 on ui-sdk", () => {
   test("toggle button keeps its pressed state", async () => {
