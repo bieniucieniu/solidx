@@ -9,27 +9,50 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
   createHighlightedCode,
-  Tabs,
-  TabsContent,
-  TabsIndicator,
-  TabsList,
-  TabsTrigger,
 } from "@solidx/kit/m3";
 import type { JSX } from "@solidjs/web";
-import { For, Show } from "solid-js";
-import { pageEnter, sectionTitle } from "~/components/layout";
+import { Button } from "@solidx/kit/ui";
+import { createSignal, For } from "solid-js";
+import { DocsArticle } from "~/components/docs-article";
 
-export function Preview(props: { children?: JSX.Element; class?: string }) {
+/** The demo in a bordered card, with the start of its code below. A button shows the rest. */
+function Preview(props: {
+  source: string;
+  sourceTitle: string;
+  class?: string;
+  children: JSX.Element;
+}) {
+  const [expanded, setExpanded] = createSignal(false);
   return (
-    <div
-      class={cn(
-        "overflow-hidden rounded-lg border border-border bg-background p-6",
-        // Sections wrapped in `data-m3` (m3, motion, xyflow, tiptap) get an M3 surface.
-        "in-data-m3:rounded-large in-data-m3:border-outline-variant in-data-m3:bg-surface in-data-m3:text-on-surface",
-        props.class,
-      )}
-    >
-      {props.children}
+    <div class="flex flex-col overflow-hidden border border-border bg-background in-data-m3:border-outline-variant in-data-m3:bg-surface in-data-m3:text-on-surface">
+      <div class={cn("grid min-h-72 grid-cols-[minmax(0,1fr)] content-center p-6", props.class)}>
+        {props.children}
+      </div>
+      <div class="relative border-t border-border">
+        <CodeExample
+          code={props.source}
+          title={props.sourceTitle}
+          class="border-0"
+          collapsed={!expanded()}
+        />
+        <div
+          class={
+            expanded()
+              ? "flex justify-center border-t border-border p-2"
+              : "pointer-events-none absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-linear-to-t from-background to-transparent pb-4"
+          }
+        >
+          <Button
+            variant="outline"
+            size="lg"
+            aria-expanded={expanded() ? "true" : "false"}
+            onClick={() => setExpanded(!expanded())}
+            class="pointer-events-auto bg-background dark:bg-background"
+          >
+            {expanded() ? "Hide Code" : "View Code"}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -51,43 +74,33 @@ export function DocsPage(props: {
   title: string;
   description: string;
   snippet: string;
-  /**
-   * The demo file's contents, loaded with `import source from "~/demos/<pkg>/<name>.tsx?raw"`.
-   * When set, the preview gets a Code tab that shows it.
-   */
-  source?: string;
-  sourceTitle?: string;
+  /** The demo file's contents, loaded with `import source from "~/demos/<pkg>/<name>.tsx?raw"`. */
+  source: string;
+  sourceTitle: string;
   previewClass?: string;
   children: JSX.Element;
 }) {
   return (
-    <article class={["space-y-6", pageEnter]}>
-      <header class="space-y-2">
-        <h1 class={sectionTitle}>{props.title}</h1>
-        <p class="text-sm leading-relaxed">{props.description}</p>
-      </header>
-      <Show
-        when={props.source}
-        fallback={<Preview class={props.previewClass}>{props.children}</Preview>}
-      >
-        {(source) => (
-          <Tabs defaultValue="preview">
-            <TabsList aria-label="Example" class="w-fit bg-transparent">
-              <TabsTrigger value="preview">Preview</TabsTrigger>
-              <TabsTrigger value="code">Code</TabsTrigger>
-              <TabsIndicator />
-            </TabsList>
-            <TabsContent value="preview" class="text-base">
-              <Preview class={props.previewClass}>{props.children}</Preview>
-            </TabsContent>
-            <TabsContent value="code" class="text-base">
-              <CodeExample code={source()} title={props.sourceTitle ?? "Source"} />
-            </TabsContent>
-          </Tabs>
-        )}
-      </Show>
-      <CodeExample code={props.snippet} />
-    </article>
+    <DocsArticle
+      title={props.title}
+      description={props.description}
+      sections={[
+        {
+          id: "preview",
+          title: "Preview",
+          content: () => (
+            <Preview
+              source={props.source}
+              sourceTitle={props.sourceTitle}
+              class={props.previewClass}
+            >
+              {props.children}
+            </Preview>
+          ),
+        },
+        { id: "usage", title: "Usage", content: () => <CodeExample code={props.snippet} /> },
+      ]}
+    />
   );
 }
 
@@ -97,6 +110,8 @@ export function CodeExample(props: {
   language?: string;
   title?: string;
   wrap?: boolean;
+  /** Cut the code off after a few lines. */
+  collapsed?: boolean;
   class?: string;
 }) {
   const lines = createHighlightedCode(
@@ -114,7 +129,11 @@ export function CodeExample(props: {
           <CodeBlockCopyButton value={props.code} />
         </CodeBlockActions>
       </CodeBlockHeader>
-      <CodeBlockContent wrap={props.wrap} class="max-h-[32rem]">
+      <CodeBlockContent
+        wrap={props.wrap}
+        tabindex={props.collapsed ? -1 : 0}
+        class={props.collapsed ? "max-h-40 overflow-hidden" : "max-h-[32rem]"}
+      >
         <For each={lines()}>{(line) => <CodeBlockLine>{line}</CodeBlockLine>}</For>
       </CodeBlockContent>
     </CodeBlock>

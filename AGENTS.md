@@ -96,7 +96,7 @@ A component function runs once. Updates come from signals read in JSX, `createMe
 - `@solidjs/router` 2: links are plain `<a href>`; there is no `<A>`. The router sets `data-active` on every link the path is under and `aria-current="page"` on the exact one. Use `useLinkState(href, { end })` for active state in JS.
 - `prerender-crawler` writes every page reachable from `/` to static HTML in `dist/client`. `dist/server/node.js` serves those and renders the rest; it bundles its dependencies (`ssr.noExternal`), so it runs without `node_modules`.
 - Browser-only code (tiptap, xyflow, motion demos) goes through `clientOnly(() => import(...))`.
-- The chrome is m3 (`AppBar`, `NavigationDrawer`, `Tabs`). The `/m3` section wraps its pages in `data-m3` so `--primary` and friends switch to the M3 scheme.
+- The layout follows ui.shadcn.com: a sticky header with search (`layout.tsx`), a sidebar (`docs-layout.tsx`), and a page column with a table of contents (`docs-article.tsx`). `src/nav.ts` drives all of them. The `/m3` section wraps its pages in `data-m3` so `--primary` and friends switch to the M3 scheme.
 
 ## Tiptap
 

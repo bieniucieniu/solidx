@@ -5,7 +5,9 @@ import { DocsLayout } from "~/components/docs-layout";
 export default function MotionLayout(props: ParentProps) {
   return (
     <DocsLayout pkg="motion">
-      <div data-m3>{props.children}</div>
+      <div data-m3 class="contents">
+        {props.children}
+      </div>
     </DocsLayout>
   );
 }

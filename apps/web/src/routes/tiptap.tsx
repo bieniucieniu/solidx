@@ -5,7 +5,9 @@ import { DocsLayout } from "~/components/docs-layout";
 export default function TiptapLayout(props: ParentProps) {
   return (
     <DocsLayout pkg="tiptap">
-      <div data-m3>{props.children}</div>
+      <div data-m3 class="contents">
+        {props.children}
+      </div>
     </DocsLayout>
   );
 }

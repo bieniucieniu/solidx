@@ -173,3 +173,18 @@ export const sidebars: Record<PackageId, NavItem[]> = {
     { title: "Menus", href: "/tiptap/menus" },
   ],
 };
+
+/** The package a path belongs to, or undefined outside the docs. */
+export function packageAt(path: string): PackageId | undefined {
+  const first = path.split("/")[1];
+  return first in sidebars ? (first as PackageId) : undefined;
+}
+
+/** The pages before and after a path in its package's sidebar. */
+export function neighbours(path: string): { previous?: NavItem; next?: NavItem } {
+  const id = packageAt(path);
+  if (!id) return {};
+  const pages = sidebars[id];
+  const index = pages.findIndex((item) => item.href === path.replace(/\/$/, ""));
+  return index < 0 ? {} : { previous: pages[index - 1], next: pages[index + 1] };
+}

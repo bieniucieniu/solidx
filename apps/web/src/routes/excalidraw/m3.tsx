@@ -27,7 +27,7 @@ function StrokeColor() {
 export default function ExcalidrawM3DemoPage() {
   // `data-m3` points the demo's primary/secondary colors at the M3 scheme
   return (
-    <div data-m3>
+    <div data-m3 class="contents">
       <DocsPage
         title="Material 3 chrome"
         description="The same editor UI built from @solidx/kit/m3."
