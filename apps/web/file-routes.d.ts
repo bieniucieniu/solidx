@@ -473,9 +473,21 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
+      path: "/ui/field-layout";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/field-layout"), Extract<"default", keyof typeof import("./src/routes/ui/field-layout")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/ui/field";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/field"), Extract<"default", keyof typeof import("./src/routes/ui/field")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form"), Extract<"default", keyof typeof import("./src/routes/ui/form")>>>;
       $$route?: undefined;
     },
     {
@@ -1048,6 +1060,14 @@ declare module "virtual:file-routes" {
           children?: undefined;
         },
         {
+          path: "/form";
+          id: "/form";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form"), Extract<"default", keyof typeof import("./src/routes/ui/form")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
           path: "/item";
           id: "/item";
           page: true;
@@ -1404,6 +1424,14 @@ declare module "virtual:file-routes" {
           id: "/context-menu";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/context-menu"), Extract<"default", keyof typeof import("./src/routes/ui/context-menu")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/field-layout";
+          id: "/field-layout";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/field-layout"), Extract<"default", keyof typeof import("./src/routes/ui/field-layout")>>>;
           $$route?: undefined;
           children?: undefined;
         },

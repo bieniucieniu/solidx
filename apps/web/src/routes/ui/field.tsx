@@ -6,9 +6,11 @@ const snippet = `import {
   Field,
   FieldContent,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
+  FieldSeparator,
   FieldSet,
 } from "@solidx/kit/ui";
 
@@ -27,6 +29,13 @@ const snippet = `import {
         <FieldDescription>Anyone can see your name.</FieldDescription>
       </FieldContent>
       <Switch id="public">...</Switch>
+    </Field>
+    <FieldSeparator>Or</FieldSeparator>
+    <Field data-invalid="true">
+      <FieldLabel for="email">Email</FieldLabel>
+      <input id="email" aria-invalid="true" />
+      {/* Strings, or issues with a message. */}
+      <FieldError errors={["Enter a valid email."]} />
     </Field>
   </FieldGroup>
 </FieldSet>`;

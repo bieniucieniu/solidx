@@ -24,6 +24,7 @@ export default defineConfig({
       platform: "browser",
       entry: {
         ui: "src/components/ui/index.ts",
+        "form-formisch": "src/components/form-formisch/index.ts",
         m3: "src/components/m3/index.ts",
         motion: "src/components/motion/index.ts",
         xyflow: "src/components/xyflow/index.ts",

@@ -69,6 +69,8 @@ export const sidebars: Record<PackageId, NavItem[]> = {
     { title: "Dropdown menu", href: "/ui/dropdown-menu" },
     { title: "Empty", href: "/ui/empty" },
     { title: "Field", href: "/ui/field" },
+    { title: "Field layout", href: "/ui/field-layout" },
+    { title: "Form", href: "/ui/form" },
     { title: "Hover card", href: "/ui/hover-card" },
     { title: "Input", href: "/ui/input" },
     { title: "Input group", href: "/ui/input-group" },

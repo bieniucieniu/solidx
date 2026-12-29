@@ -798,12 +798,84 @@
       "name": "field",
       "title": "Field",
       "description": "Field with label, description, and error around a control.",
-      "registryDependencies": ["bieniucieniu/solidx/utils"],
+      "registryDependencies": ["bieniucieniu/solidx/separator", "bieniucieniu/solidx/utils"],
       "files": [
         {
           "path": "packages/kit/src/components/ui/field.tsx",
           "type": "registry:ui",
           "target": "@ui/field.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "field-layout",
+      "title": "Field Layout",
+      "description": "Label, description, action, errors and warnings laid out around any input. No form library.",
+      "registryDependencies": ["bieniucieniu/solidx/field", "bieniucieniu/solidx/utils"],
+      "files": [
+        {
+          "path": "packages/kit/src/components/ui/field-layout.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field-layout.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "form-formisch",
+      "title": "Form (Formisch)",
+      "description": "Text, textarea, select, checkbox, switch and radio group fields wired to Formisch. Import createForm, Form and Field from @formisch/solid/v2.",
+      "dependencies": ["@formisch/solid@^1.3.0", "valibot@^1.4.1"],
+      "registryDependencies": [
+        "bieniucieniu/solidx/checkbox",
+        "bieniucieniu/solidx/field-layout",
+        "bieniucieniu/solidx/input",
+        "bieniucieniu/solidx/radio-group",
+        "bieniucieniu/solidx/select",
+        "bieniucieniu/solidx/switch",
+        "bieniucieniu/solidx/textarea"
+      ],
+      "files": [
+        {
+          "path": "packages/kit/src/components/form-formisch/index.ts",
+          "type": "registry:ui",
+          "target": "@ui/form/index.ts"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/types.ts",
+          "type": "registry:ui",
+          "target": "@ui/form/types.ts"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/checkbox-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/checkbox-field.tsx"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/radio-group-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/radio-group-field.tsx"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/select-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/select-field.tsx"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/switch-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/switch-field.tsx"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/text-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/text-field.tsx"
+        },
+        {
+          "path": "packages/kit/src/components/form-formisch/textarea-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form/textarea-field.tsx"
         }
       ],
       "type": "registry:ui"

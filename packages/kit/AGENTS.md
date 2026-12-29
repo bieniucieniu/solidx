@@ -5,6 +5,7 @@ The main package, one subpath each:
 | Subpath                                              | Source                                     |
 | ---------------------------------------------------- | ------------------------------------------ |
 | `@solidx/kit/ui`, `/ui/theme.css`                    | `src/components/ui/`                       |
+| `@solidx/kit/form/formisch`                          | `src/components/form-formisch/`            |
 | `@solidx/kit/m3`, `/m3/theme.css`, `/m3/tokens.css`  | `src/components/m3/`, `src/lib/m3/`        |
 | `@solidx/kit/motion`                                 | `src/components/motion/`, `src/lib/motion` |
 | `@solidx/kit/xyflow`, `/xyflow/panels`, `/style.css` | `src/components/xyflow/`, `src/lib/xyflow` |

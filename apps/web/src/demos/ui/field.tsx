@@ -6,6 +6,7 @@ import {
   FieldGroup,
   FieldLabel,
   FieldLegend,
+  FieldSeparator,
   FieldSet,
   Switch,
 } from "@solidx/kit/ui";
@@ -42,6 +43,12 @@ export function FieldDemo() {
           <FieldLabel for="field-email">Email</FieldLabel>
           <input id="field-email" class={inputClass} aria-invalid="true" value="ada@" />
           <FieldError>Enter a valid email.</FieldError>
+        </Field>
+        <FieldSeparator>Or</FieldSeparator>
+        <Field data-invalid="true">
+          <FieldLabel for="field-password">Password</FieldLabel>
+          <input id="field-password" type="password" class={inputClass} aria-invalid="true" />
+          <FieldError errors={["Use 8 characters or more.", { message: "Add a digit." }]} />
         </Field>
       </FieldGroup>
     </FieldSet>

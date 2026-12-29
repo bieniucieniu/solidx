@@ -1,13 +1,14 @@
 import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import { createMemo, For, omit, Show } from "solid-js";
+import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 const fieldOrientationClasses = {
-  vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
+  vertical: "flex-col *:not-[:where([popover])]:w-full [&>.sr-only]:w-auto",
   horizontal:
     "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
   responsive:
-    "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+    "flex-col *:not-[:where([popover])]:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:not-[:where([popover])]:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
 };
 
 export function Field(
@@ -23,7 +24,7 @@ export function Field(
       data-orientation={props.orientation ?? "vertical"}
       {...rest}
       class={cn(
-        "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
+        "group/field flex w-full gap-2",
         fieldOrientationClasses[props.orientation ?? "vertical"],
         props.class,
       )}
@@ -90,7 +91,7 @@ export function FieldLabel(props: JSX.LabelHTMLAttributes<HTMLLabelElement>) {
       data-slot="field-label"
       {...props}
       class={cn(
-        "group/field-label peer/field-label flex w-fit items-center gap-2 text-xs/relaxed leading-snug font-medium select-none group-data-[disabled=true]/field:opacity-50 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/30 *:data-[slot=field]:p-2 dark:has-data-checked:bg-primary/10",
+        "group/field-label peer/field-label flex w-fit items-center gap-2 text-xs/relaxed leading-snug font-medium select-none group-data-[disabled=true]/field:opacity-50 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-input/40 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-2 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/30 *:data-[slot=field]:p-2 dark:has-data-checked:bg-primary/10",
         props.class,
       )}
     />
@@ -125,13 +126,70 @@ export function FieldDescription(props: JSX.HTMLAttributes<HTMLParagraphElement>
   );
 }
 
-export function FieldError(props: JSX.HTMLAttributes<HTMLDivElement>) {
+/** A line between fields, with optional text in the middle. */
+export function FieldSeparator(props: JSX.HTMLAttributes<HTMLDivElement>) {
+  const rest = omit(props, "children");
+  const content = createMemo(() => props.children);
   return (
     <div
-      role="alert"
-      data-slot="field-error"
-      {...props}
-      class={cn("text-xs/relaxed font-normal text-destructive", props.class)}
-    />
+      data-slot="field-separator"
+      data-content={content() ? "true" : "false"}
+      {...rest}
+      class={cn(
+        "relative -my-2 h-5 text-xs/relaxed group-data-[variant=outline]/field-group:-mb-2",
+        props.class,
+      )}
+    >
+      <Separator class="absolute inset-0 top-1/2" />
+      <Show when={content()}>
+        <span
+          data-slot="field-separator-content"
+          class="relative mx-auto block w-fit bg-background px-2 text-muted-foreground"
+        >
+          {content()}
+        </span>
+      </Show>
+    </div>
+  );
+}
+
+/** Messages from any validator: plain strings, or issues with a `message`. */
+export type FieldErrors = readonly (string | { message?: string } | undefined)[] | null;
+
+/** The texts in `errors`, without empty ones and duplicates. */
+export function getFieldMessages(errors: FieldErrors | undefined): string[] {
+  const messages = (errors ?? []).map((error) =>
+    typeof error === "string" ? error : error?.message,
+  );
+  return [...new Set(messages.filter((message) => !!message))] as string[];
+}
+
+/** Shows its children, or the messages in `errors`: one as text, several as a list. Renders nothing without either. */
+export function FieldError(props: JSX.HTMLAttributes<HTMLDivElement> & { errors?: FieldErrors }) {
+  const rest = omit(props, "errors", "children");
+  const children = createMemo(() => props.children);
+  const messages = createMemo(() => getFieldMessages(props.errors));
+  return (
+    <Show when={children() || messages().length > 0}>
+      <div
+        role="alert"
+        data-slot="field-error"
+        {...rest}
+        class={cn("text-xs/relaxed font-normal text-destructive", props.class)}
+      >
+        <Show
+          when={children()}
+          fallback={
+            <Show when={messages().length > 1} fallback={messages()[0]}>
+              <ul class="ml-4 flex list-disc flex-col gap-1">
+                <For each={messages()}>{(message) => <li>{message}</li>}</For>
+              </ul>
+            </Show>
+          }
+        >
+          {children()}
+        </Show>
+      </div>
+    </Show>
   );
 }
