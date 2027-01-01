@@ -1,4 +1,5 @@
-import { Button, SnackbarRegion, snackbar } from "@solidx/kit/m3";
+import { Button } from "@/components/m3/button";
+import { SnackbarRegion, snackbar } from "@/components/m3/snackbar";
 
 let count = 0;
 

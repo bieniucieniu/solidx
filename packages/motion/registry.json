@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "motion",
+      "type": "registry:block",
+      "title": "Motion",
+      "description": "Solid bindings over the vanilla motion API.",
+      "dependencies": ["motion@^14.9.0", "solid-js@^2.0.3", "@solidjs/web@^2.0.3"],
+      "files": [
+        {
+          "path": "src/components/motion/index.ts",
+          "type": "registry:component",
+          "target": "@components/motion/index.ts"
+        },
+        {
+          "path": "src/components/motion/context.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/context.tsx"
+        },
+        {
+          "path": "src/lib/motion/hooks.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion/hooks.ts"
+        },
+        {
+          "path": "src/components/motion/motion.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/motion.tsx"
+        },
+        {
+          "path": "src/components/motion/presence.tsx",
+          "type": "registry:component",
+          "target": "@components/motion/presence.tsx"
+        },
+        {
+          "path": "src/lib/utils/motion/resolve.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils/motion/resolve.ts"
+        },
+        {
+          "path": "src/lib/motion/schedule.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion/schedule.ts"
+        },
+        {
+          "path": "src/lib/motion/state.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion/state.ts"
+        },
+        {
+          "path": "src/lib/utils/motion/target-style.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils/motion/target-style.ts"
+        },
+        {
+          "path": "src/lib/motion/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion/types.ts"
+        }
+      ]
+    }
+  ]
+}

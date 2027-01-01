@@ -2,7 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { SplitButtonDemo } from "~/demos/m3/split-button";
 import source from "~/demos/m3/split-button.tsx?raw";
 
-const snippet = `import { Menu, MenuContent, MenuItem, SplitButton, SplitButtonAction, SplitButtonTrigger } from "@solidx/kit/m3";
+const snippet = `import { Menu, MenuContent, MenuItem } from "@/components/m3/menu";
+import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/m3/split-button";
 
 <SplitButton variant="tonal" size="sm">
   <SplitButtonAction>Send</SplitButtonAction>

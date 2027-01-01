@@ -1,4 +1,8 @@
-import { SegmentedButton, SegmentedButtonIcon, SegmentedButtonItem } from "@solidx/kit/m3";
+import {
+  SegmentedButton,
+  SegmentedButtonIcon,
+  SegmentedButtonItem,
+} from "@/components/m3/segmented-button";
 import { createSignal } from "solid-js";
 import { DemoRow, DemoStack, HomeIcon, MailIcon, PersonIcon } from "./shared";
 

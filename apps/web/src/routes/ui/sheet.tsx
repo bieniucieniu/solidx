@@ -2,18 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { SheetDemo } from "~/demos/ui/sheet";
 import source from "~/demos/ui/sheet.tsx?raw";
 
-const snippet = `import {
-  buttonVariants,
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetOverlay,
-  SheetTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { buttonVariants } from "@/components/ui/button";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetOverlay, SheetTrigger } from "@/components/ui/sheet";
 
 // Sheet side: "top" | "right" | "bottom" | "left"
 <Sheet side="left">

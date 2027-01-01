@@ -5,7 +5,7 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
-} from "@solidx/kit/ui";
+} from "@/components/ui/avatar";
 import { For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 

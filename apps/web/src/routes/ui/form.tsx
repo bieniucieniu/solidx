@@ -6,7 +6,7 @@ import { FormCardFieldDemo } from "~/demos/ui/form-card-field";
 import cardSource from "~/demos/ui/form-card-field.tsx?raw";
 
 const snippet = `import { createForm, Field, Form } from "@formisch/solid/v2";
-import { TextField } from "@solidx/kit/form/formisch";
+import { TextField } from "@/components/ui/form";
 import * as v from "valibot";
 
 const form = createForm({

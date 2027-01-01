@@ -4,7 +4,7 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/accordion";
 
 export function AccordionDemo() {
   return (

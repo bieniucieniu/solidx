@@ -6,8 +6,9 @@ import {
   SwitchField,
   TextareaField,
   TextField,
-} from "@solidx/kit/form/formisch";
-import { Button, FieldGroup } from "@solidx/kit/ui";
+} from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { FieldGroup } from "@/components/ui/field";
 import { createSignal, Show } from "solid-js";
 import * as v from "valibot";
 

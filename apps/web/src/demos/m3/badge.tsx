@@ -1,4 +1,4 @@
-import { Badge, BadgeAnchor } from "@solidx/kit/m3";
+import { Badge, BadgeAnchor } from "@/components/m3/badge";
 import { DemoRow, DemoStack, MailIcon } from "./shared";
 
 export function BadgeDemo() {

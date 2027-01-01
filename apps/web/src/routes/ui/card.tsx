@@ -2,16 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { CardDemo } from "~/demos/ui/card";
 import source from "~/demos/ui/card.tsx?raw";
 
-const snippet = `import {
-  Button,
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@solidx/kit/ui";
+const snippet = `import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 // size: "default" | "sm"
 <Card size="sm">

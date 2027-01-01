@@ -1,8 +1,8 @@
-import { Switch, SwitchLabel } from "@solidx/kit/ui";
-import { Flow, Position, createFlow, type FlowEdge, type FlowNode } from "@solidx/kit/xyflow";
-import { Background, Controls } from "@solidx/kit/xyflow/panels";
+import { Switch, SwitchLabel } from "@/components/ui/switch";
+import { Flow, Position, createFlow, type FlowEdge, type FlowNode } from "@/components/xyflow";
+import { Background, Controls } from "@/components/xyflow/panels";
 import { type Accessor, For, createSignal, type Setter } from "solid-js";
-import "@solidx/kit/xyflow/style.css";
+import "@/components/xyflow/style.css";
 
 const side = { sourcePosition: Position.Right, targetPosition: Position.Left };
 

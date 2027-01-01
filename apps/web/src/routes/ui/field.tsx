@@ -2,17 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { FieldDemo } from "~/demos/ui/field";
 import source from "~/demos/ui/field.tsx?raw";
 
-const snippet = `import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-} from "@solidx/kit/ui";
+const snippet = `import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet } from "@/components/ui/field";
 
 // orientation: "vertical" | "horizontal" | "responsive"
 <FieldSet>

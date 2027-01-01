@@ -7,7 +7,7 @@
   "registryDependencies": ["bieniucieniu/solidx/utils"],
   "files": [
     {
-      "path": "packages/kit/src/components/ui/spinner.tsx",
+      "path": "packages/ui/src/components/ui/spinner.tsx",
       "content": "import LoaderCircle from \"@lucide/solid/icons/loader-circle\";\nimport type { ComponentProps } from \"solid-js\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function Spinner(props: ComponentProps<typeof LoaderCircle>) {\n  return (\n    <LoaderCircle\n      role=\"status\"\n      aria-label=\"Loading\"\n      {...props}\n      class={cn(\"size-4 shrink-0 animate-spin\", props.class)}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/spinner.tsx"

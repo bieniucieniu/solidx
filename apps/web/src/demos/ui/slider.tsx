@@ -5,7 +5,7 @@ import {
   SliderThumb,
   SliderTrack,
   SliderValue,
-} from "@solidx/kit/ui";
+} from "@/components/ui/slider";
 import { createSignal } from "solid-js";
 
 export function SliderDemo() {

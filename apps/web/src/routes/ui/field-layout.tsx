@@ -5,7 +5,8 @@ import source from "~/demos/ui/field-layout.tsx?raw";
 import { FieldLayoutMessagesDemo } from "~/demos/ui/field-layout-messages";
 import messagesSource from "~/demos/ui/field-layout-messages.tsx?raw";
 
-const snippet = `import { FieldLayout, InputControl } from "@solidx/kit/ui";
+const snippet = `import { FieldLayout } from "@/components/ui/field-layout";
+import { InputControl } from "@/components/ui/input";
 
 const [name, setName] = createSignal("");
 
@@ -16,7 +17,7 @@ const [name, setName] = createSignal("");
   input={(a11y) => <InputControl {...a11y} value={name()} onValueChange={setName} />}
 />`;
 
-const customInput = `import type { FieldInputProps } from "@solidx/kit/ui";
+const customInput = `import type { FieldInputProps } from "@/components/ui/field-layout";
 
 function ColorInput(props: FieldInputProps & { value: string; onPick: (color: string) => void }) {
   const rest = omit(props, "value", "onPick");

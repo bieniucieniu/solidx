@@ -1,9 +1,7 @@
+import { Button, ToggleButton, buttonVariants } from "@/components/m3/button";
+import { Checkbox, CheckboxControl, CheckboxLabel } from "@/components/m3/checkbox";
+import { FilterChip } from "@/components/m3/chip";
 import {
-  Button,
-  Checkbox,
-  CheckboxControl,
-  CheckboxLabel,
-  CircularProgress,
   Dialog,
   DialogActions,
   DialogClose,
@@ -12,42 +10,27 @@ import {
   DialogHeadline,
   DialogOverlay,
   DialogTrigger,
-  FilterChip,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuItemLabel,
-  MenuTrigger,
-  Progress,
-  ProgressFill,
-  ProgressTrack,
-  SegmentedButton,
-  SegmentedButtonItem,
+} from "@/components/m3/dialog";
+import { Menu, MenuContent, MenuItem, MenuItemLabel, MenuTrigger } from "@/components/m3/menu";
+import { CircularProgress, Progress, ProgressFill, ProgressTrack } from "@/components/m3/progress";
+import { SegmentedButton, SegmentedButtonItem } from "@/components/m3/segmented-button";
+import {
   Slider,
   SliderControl,
   SliderFill,
   SliderThumb,
   SliderTrack,
-  SnackbarRegion,
-  Switch,
-  SwitchControl,
-  SwitchLabel,
-  Tabs,
-  TabsContent,
-  TabsIndicator,
-  TabsList,
-  TabsTrigger,
+} from "@/components/m3/slider";
+import { SnackbarRegion, snackbar } from "@/components/m3/snackbar";
+import { Switch, SwitchControl, SwitchLabel } from "@/components/m3/switch";
+import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@/components/m3/tabs";
+import {
   TextField,
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-  ToggleButton,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  buttonVariants,
-  snackbar,
-} from "@solidx/kit/m3";
+} from "@/components/m3/text-field";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/m3/tooltip";
 
 export default function M3Page() {
   return (

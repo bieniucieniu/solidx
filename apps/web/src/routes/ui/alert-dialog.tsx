@@ -2,18 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { AlertDialogDemo } from "~/demos/ui/alert-dialog";
 import source from "~/demos/ui/alert-dialog.tsx?raw";
 
-const snippet = `import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogOverlay,
-  AlertDialogTrigger,
-  buttonVariants,
-} from "@solidx/kit/ui";
+const snippet = `import { AlertDialog, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogOverlay, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { buttonVariants } from "@/components/ui/button";
 
 // AlertDialogContent size: "default" | "sm"
 <AlertDialog>

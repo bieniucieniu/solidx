@@ -2,15 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { PopoverDemo } from "~/demos/ui/popover";
 import source from "~/demos/ui/popover.tsx?raw";
 
-const snippet = `import {
-  buttonVariants,
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { buttonVariants } from "@/components/ui/button";
+import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 
 <Popover>
   <PopoverTrigger class={buttonVariants()}>Open</PopoverTrigger>

@@ -1,10 +1,10 @@
+import { type ButtonSize } from "@/components/m3/button";
 import {
   IconButton,
   type IconButtonVariant,
   type IconButtonWidth,
   ToggleIconButton,
-  type ButtonSize,
-} from "@solidx/kit/m3";
+} from "@/components/m3/icon-button";
 import { For } from "solid-js";
 import { DemoRow, DemoStack, FavoriteIcon, SettingsIcon, StarIcon } from "./shared";
 

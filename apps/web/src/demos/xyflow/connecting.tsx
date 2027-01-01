@@ -1,8 +1,9 @@
-import { Button, ButtonGroup } from "@solidx/kit/ui";
-import { Flow, Position, createFlow, type FlowEdge, type FlowNode } from "@solidx/kit/xyflow";
-import { Background, Controls } from "@solidx/kit/xyflow/panels";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Flow, Position, createFlow, type FlowEdge, type FlowNode } from "@/components/xyflow";
+import { Background, Controls } from "@/components/xyflow/panels";
 import { createSignal } from "solid-js";
-import "@solidx/kit/xyflow/style.css";
+import "@/components/xyflow/style.css";
 
 const side = { sourcePosition: Position.Right, targetPosition: Position.Left };
 

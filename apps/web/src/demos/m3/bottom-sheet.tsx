@@ -7,13 +7,15 @@ import {
   BottomSheetOverlay,
   BottomSheetTitle,
   BottomSheetTrigger,
-  buttonVariants,
+} from "@/components/m3/bottom-sheet";
+import { buttonVariants } from "@/components/m3/button";
+import {
   List,
   ListItem,
   ListItemContent,
   ListItemHeadline,
   ListItemLeading,
-} from "@solidx/kit/m3";
+} from "@/components/m3/list";
 import { For } from "solid-js";
 import { MailIcon, PersonIcon, ShareIcon } from "./shared";
 

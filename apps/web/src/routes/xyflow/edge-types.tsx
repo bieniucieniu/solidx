@@ -4,8 +4,8 @@ import source from "~/demos/xyflow/edge-types.tsx?raw";
 
 const EdgeTypesDemo = clientOnly(() => import("~/demos/xyflow/edge-types"));
 
-const snippet = `import { Badge } from "@solidx/kit/ui";
-import { BaseEdge, createFlow, getBezierPath, type EdgeComponentProps } from "@solidx/kit/xyflow";
+const snippet = `import { Badge } from "@/components/ui/badge";
+import { BaseEdge, createFlow, getBezierPath, type EdgeComponentProps } from "@/components/xyflow";
 
 function LabeledEdge(props: EdgeComponentProps) {
   const geometry = () => getBezierPath(props);

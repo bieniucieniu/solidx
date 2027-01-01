@@ -1,4 +1,4 @@
-import { ExtendedFab, Fab, type FabSize, type FabVariant } from "@solidx/kit/m3";
+import { ExtendedFab, Fab, type FabSize, type FabVariant } from "@/components/m3/fab";
 import { For } from "solid-js";
 import { DemoRow, DemoStack, EditIcon } from "./shared";
 

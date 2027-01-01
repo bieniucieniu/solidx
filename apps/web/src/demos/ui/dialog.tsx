@@ -1,5 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
 import {
-  buttonVariants,
   Dialog,
   DialogClose,
   DialogContent,
@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogOverlay,
   DialogTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/dialog";
 
 export function DialogDemo() {
   return (

@@ -1,5 +1,5 @@
-import { AnimatePresence, MotionConfig, motion } from "@solidx/kit/motion";
-import { Button } from "@solidx/kit/ui";
+import { AnimatePresence, MotionConfig, motion } from "@/components/motion";
+import { Button } from "@/components/ui/button";
 import { createSignal } from "solid-js";
 
 interface Item {

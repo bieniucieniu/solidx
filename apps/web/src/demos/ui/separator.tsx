@@ -1,4 +1,4 @@
-import { Separator } from "@solidx/kit/ui";
+import { Separator } from "@/components/ui/separator";
 
 export function SeparatorDemo() {
   return (

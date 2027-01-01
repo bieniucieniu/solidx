@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@solidx/kit/ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 

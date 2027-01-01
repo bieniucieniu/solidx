@@ -2,14 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { SliderDemo } from "~/demos/ui/slider";
 import source from "~/demos/ui/slider.tsx?raw";
 
-const snippet = `import {
-  Slider,
-  SliderControl,
-  SliderIndicator,
-  SliderThumb,
-  SliderTrack,
-  SliderValue,
-} from "@solidx/kit/ui";
+const snippet = `import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@/components/ui/slider";
 
 <Slider value={value()} onValueChange={(next) => setValue(next)} min={0} max={100}>
   <SliderValue />

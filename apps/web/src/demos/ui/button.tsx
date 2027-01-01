@@ -1,5 +1,5 @@
 import Plus from "@lucide/solid/icons/plus";
-import { Button, type ButtonSize, type ButtonVariant } from "@solidx/kit/ui";
+import { Button, type ButtonSize, type ButtonVariant } from "@/components/ui/button";
 import { For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 

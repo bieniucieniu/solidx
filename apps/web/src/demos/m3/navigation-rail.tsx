@@ -1,13 +1,12 @@
+import { ExtendedFab, Fab } from "@/components/m3/fab";
+import { IconButton } from "@/components/m3/icon-button";
 import {
-  ExtendedFab,
-  Fab,
-  IconButton,
   NavigationRail,
   NavigationRailHeader,
   NavigationRailIcon,
   NavigationRailItem,
   NavigationRailLabel,
-} from "@solidx/kit/m3";
+} from "@/components/m3/navigation-rail";
 import { type JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import { EditIcon, HomeIcon, MailIcon, MenuIcon, PersonIcon, StarIcon } from "./shared";

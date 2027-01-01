@@ -6,8 +6,8 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-  Kbd,
-} from "@solidx/kit/ui";
+} from "@/components/ui/input-group";
+import { Kbd } from "@/components/ui/kbd";
 import { createSignal } from "solid-js";
 
 export function InputGroupDemo() {

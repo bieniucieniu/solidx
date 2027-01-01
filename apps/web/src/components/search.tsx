@@ -1,12 +1,7 @@
 import Search from "@lucide/solid/icons/search";
-import {
-  buttonVariants,
-  Dialog,
-  DialogContent,
-  DialogOverlay,
-  DialogTitle,
-  Kbd,
-} from "@solidx/kit/ui";
+import { buttonVariants } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogOverlay, DialogTitle } from "@/components/ui/dialog";
+import { Kbd } from "@/components/ui/kbd";
 import { useNavigate } from "@solidjs/router";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { packages, sidebars } from "~/nav";

@@ -4,8 +4,9 @@ import source from "~/demos/xyflow/connecting.tsx?raw";
 
 const ConnectingDemo = clientOnly(() => import("~/demos/xyflow/connecting"));
 
-const snippet = `import { Button, ButtonGroup } from "@solidx/kit/ui";
-import { Flow, createFlow } from "@solidx/kit/xyflow";
+const snippet = `import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Flow, createFlow } from "@/components/xyflow";
 
 const flow = createFlow(() => ({
   nodes: initialNodes,

@@ -4,14 +4,15 @@ import source from "~/demos/xyflow/custom-nodes.tsx?raw";
 
 const CustomNodesDemo = clientOnly(() => import("~/demos/xyflow/custom-nodes"));
 
-const snippet = `import { Card, CardHeader, CardTitle, Switch, SwitchLabel } from "@solidx/kit/ui";
+const snippet = `import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { Switch, SwitchLabel } from "@/components/ui/switch";
 import {
   Handle,
   Position,
   createFlow,
   useFlow,
   type NodeComponentProps,
-} from "@solidx/kit/xyflow";
+} from "@/components/xyflow";
 
 function TaskNode(props: NodeComponentProps) {
   const flow = useFlow();

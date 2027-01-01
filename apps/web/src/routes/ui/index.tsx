@@ -8,7 +8,11 @@ export default function UIIndex() {
     <PackageIndex
       title="UI"
       description="Buttons, form controls, overlays, and layout."
-      snippet={'import { Button, Dialog, Input, Select, Tabs } from "@solidx/kit/ui";'}
+      snippet={`import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Tabs } from "@/components/ui/tabs";`}
       pages={pages}
     />
   );

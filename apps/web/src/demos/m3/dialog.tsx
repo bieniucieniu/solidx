@@ -1,5 +1,5 @@
+import { buttonVariants } from "@/components/m3/button";
 import {
-  buttonVariants,
   Dialog,
   DialogActions,
   DialogClose,
@@ -11,12 +11,14 @@ import {
   DialogIcon,
   DialogOverlay,
   DialogTrigger,
-  iconButtonVariants,
+} from "@/components/m3/dialog";
+import { iconButtonVariants } from "@/components/m3/icon-button";
+import {
   TextField,
   TextFieldContainer,
   TextFieldInput,
   TextFieldLabel,
-} from "@solidx/kit/m3";
+} from "@/components/m3/text-field";
 import { CloseIcon, DeleteIcon } from "./shared";
 
 export function DialogDemo() {

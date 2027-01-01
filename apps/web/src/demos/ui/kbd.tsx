@@ -1,4 +1,4 @@
-import { Kbd } from "@solidx/kit/ui";
+import { Kbd } from "@/components/ui/kbd";
 
 export function KbdDemo() {
   return (

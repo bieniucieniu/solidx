@@ -1,6 +1,9 @@
 import { createForm, Field, Form } from "@formisch/solid/v2";
-import type { FormFieldProps } from "@solidx/kit/form/formisch";
-import { Button, Checkbox, FieldCardLayout, FieldGroup } from "@solidx/kit/ui";
+import type { FormFieldProps } from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { FieldGroup } from "@/components/ui/field";
+import { FieldCardLayout } from "@/components/ui/field-layout";
 import * as v from "valibot";
 
 /** Your own field: pick a layout, then wire the control to `props.field`. */

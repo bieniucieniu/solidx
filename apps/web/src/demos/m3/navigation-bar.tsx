@@ -1,11 +1,10 @@
+import { Badge, BadgeAnchor } from "@/components/m3/badge";
 import {
-  Badge,
-  BadgeAnchor,
   NavigationBar,
   NavigationBarIcon,
   NavigationBarItem,
   NavigationBarLabel,
-} from "@solidx/kit/m3";
+} from "@/components/m3/navigation-bar";
 import { type JSX } from "@solidjs/web";
 import { createSignal, For } from "solid-js";
 import { DemoRow, DemoStack, HomeIcon, MailIcon, PersonIcon, StarIcon } from "./shared";

@@ -6,31 +6,30 @@ import {
   SwitchField,
   TextareaField,
   TextField,
-} from "@solidx/kit/form/formisch";
+} from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
-  Button,
-  Checkbox,
   Field,
-  FieldCardLayout,
-  FieldChoiceLayout,
   FieldDescription,
   FieldError,
   FieldGroup,
-  FieldHorizontalLayout,
   FieldLabel,
-  FieldLayout,
   FieldLegend,
   FieldSeparator,
   FieldSet,
+} from "@/components/ui/field";
+import {
+  FieldCardLayout,
+  FieldChoiceLayout,
+  FieldHorizontalLayout,
+  FieldLayout,
   FieldSetLayout,
-  InputControl,
-  RadioGroup,
-  RadioGroupItem,
-  RadioGroupItemLabel,
-  Switch,
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@solidx/kit/ui";
+} from "@/components/ui/field-layout";
+import { InputControl } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from "@/components/ui/radio-group";
+import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import * as v from "valibot";

@@ -1,4 +1,5 @@
-import { buttonVariants, HoverCard, HoverCardContent, HoverCardTrigger } from "@solidx/kit/ui";
+import { buttonVariants } from "@/components/ui/button";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 export function HoverCardDemo() {
   return (

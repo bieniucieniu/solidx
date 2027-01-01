@@ -2,8 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { FoundationsDemo } from "~/demos/m3/foundations";
 import source from "~/demos/m3/foundations.tsx?raw";
 
-const snippet = `/* app.css */
-@import "@solidx/kit/m3/theme.css";
+const snippet = `/* src/index.css. 'shadcn add bieniucieniu/solidx/m3-theme' adds the file and this line. */
+@import "./m3-tokens.css";
 
 /* Color roles */
 <div class="bg-primary-container text-on-primary-container" />

@@ -1,5 +1,5 @@
+import { IconButton } from "@/components/m3/icon-button";
 import {
-  IconButton,
   Search,
   SearchContent,
   SearchControl,
@@ -11,7 +11,7 @@ import {
   SearchListbox,
   SearchNoResult,
   SearchTrailing,
-} from "@solidx/kit/m3";
+} from "@/components/m3/search";
 import { For } from "solid-js";
 import { MenuIcon, PersonIcon, SearchIcon } from "./shared";
 

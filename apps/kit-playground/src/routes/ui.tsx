@@ -4,8 +4,9 @@ import {
   AccordionHeader,
   AccordionItem,
   AccordionTrigger,
-  Alert,
-  AlertDescription,
+} from "@/components/ui/accordion";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import {
   AlertDialog,
   AlertDialogClose,
   AlertDialogContent,
@@ -15,19 +16,14 @@ import {
   AlertDialogOverlay,
   AlertDialogTitle,
   AlertDialogTrigger,
-  AlertTitle,
-  Avatar,
-  AvatarFallback,
-  Badge,
-  Button,
-  Calendar,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Checkbox,
-  CheckboxLabel,
+} from "@/components/ui/alert-dialog";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox, CheckboxLabel } from "@/components/ui/checkbox";
+import {
   Combobox,
   ComboboxContent,
   ComboboxControl,
@@ -35,6 +31,8 @@ import {
   ComboboxItem,
   ComboboxListbox,
   ComboboxTrigger,
+} from "@/components/ui/combobox";
+import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -44,6 +42,8 @@ import {
   DialogOverlay,
   DialogTitle,
   DialogTrigger,
+} from "@/components/ui/dialog";
+import {
   Drawer,
   DrawerContent,
   DrawerDescription,
@@ -51,41 +51,38 @@ import {
   DrawerOverlay,
   DrawerTitle,
   DrawerTrigger,
+} from "@/components/ui/drawer";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-  Input,
-  InputControl,
-  InputLabel,
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-  Kbd,
-  Pagination,
-  PaginationItems,
+} from "@/components/ui/dropdown-menu";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { Input, InputControl, InputLabel } from "@/components/ui/input";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { Kbd } from "@/components/ui/kbd";
+import { Pagination, PaginationItems } from "@/components/ui/pagination";
+import {
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-  Progress,
-  ProgressIndicator,
-  ProgressTrack,
-  RadioGroup,
-  RadioGroupItem,
-  RadioGroupItemLabel,
+} from "@/components/ui/popover";
+import { Progress, ProgressIndicator, ProgressTrack } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from "@/components/ui/radio-group";
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Separator,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import {
   Sheet,
   SheetContent,
   SheetDescription,
@@ -93,29 +90,22 @@ import {
   SheetOverlay,
   SheetTitle,
   SheetTrigger,
-  Skeleton,
+} from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
   Slider,
   SliderControl,
   SliderIndicator,
   SliderThumb,
   SliderTrack,
-  Spinner,
-  Switch,
-  SwitchLabel,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  ToastRegion,
-  Toggle,
-  ToggleGroup,
-  ToggleGroupItem,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  buttonVariants,
-  toast,
-} from "@solidx/kit/ui";
+} from "@/components/ui/slider";
+import { Spinner } from "@/components/ui/spinner";
+import { Switch, SwitchLabel } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToastRegion, toast } from "@/components/ui/toast";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { JSX } from "@solidjs/web";
 
 function Section(props: { title: string; children: JSX.Element }) {

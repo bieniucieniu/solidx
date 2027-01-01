@@ -2,14 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { SelectDemo } from "~/demos/ui/select";
 import source from "~/demos/ui/select.tsx?raw";
 
-const snippet = `import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@solidx/kit/ui";
+const snippet = `import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 <Select value={fruit()} onValueChange={(next) => setFruit(next)} placeholder="Pick a fruit">
   <SelectLabel>Fruit</SelectLabel>

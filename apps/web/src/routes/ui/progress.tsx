@@ -2,13 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { ProgressDemo } from "~/demos/ui/progress";
 import source from "~/demos/ui/progress.tsx?raw";
 
-const snippet = `import {
-  Progress,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from "@solidx/kit/ui";
+const snippet = `import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@/components/ui/progress";
 
 <Progress value={64}>
   <ProgressLabel>Upload</ProgressLabel>

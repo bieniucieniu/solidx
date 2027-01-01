@@ -1,4 +1,4 @@
-import { Spinner } from "@solidx/kit/ui";
+import { Spinner } from "@/components/ui/spinner";
 
 export function SpinnerDemo() {
   return <Spinner />;

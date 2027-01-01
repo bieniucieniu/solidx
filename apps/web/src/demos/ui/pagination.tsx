@@ -1,4 +1,4 @@
-import { Pagination, PaginationItems } from "@solidx/kit/ui";
+import { Pagination, PaginationItems } from "@/components/ui/pagination";
 import { createSignal } from "solid-js";
 
 export function PaginationDemo() {

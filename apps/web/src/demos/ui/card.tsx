@@ -1,5 +1,5 @@
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Card,
   CardAction,
   CardContent,
@@ -7,7 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@solidx/kit/ui";
+} from "@/components/ui/card";
 import { For } from "solid-js";
 
 const sizes = ["default", "sm"] as const;

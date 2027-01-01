@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from "@solidx/kit/ui";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export function AlertDemo() {
   return (

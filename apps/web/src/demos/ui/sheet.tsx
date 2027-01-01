@@ -1,5 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
 import {
-  buttonVariants,
   Sheet,
   SheetClose,
   SheetContent,
@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetOverlay,
   SheetTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/sheet";
 import { For } from "solid-js";
 
 const sides = ["top", "right", "bottom", "left"] as const;

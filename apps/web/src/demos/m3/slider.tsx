@@ -5,7 +5,7 @@ import {
   SliderThumb,
   SliderTrack,
   SliderValueLabel,
-} from "@solidx/kit/m3";
+} from "@/components/m3/slider";
 import { DemoRow, DemoStack } from "./shared";
 
 export function SliderDemo() {

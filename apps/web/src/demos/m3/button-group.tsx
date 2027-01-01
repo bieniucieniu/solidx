@@ -1,11 +1,6 @@
-import {
-  Button,
-  ButtonGroup,
-  IconButton,
-  ToggleButton,
-  ToggleIconButton,
-  type ButtonSize,
-} from "@solidx/kit/m3";
+import { Button, ToggleButton, type ButtonSize } from "@/components/m3/button";
+import { ButtonGroup } from "@/components/m3/button-group";
+import { IconButton, ToggleIconButton } from "@/components/m3/icon-button";
 import { createSignal, For } from "solid-js";
 import { DemoRow, DemoStack, FavoriteIcon, ShareIcon, StarIcon } from "./shared";
 

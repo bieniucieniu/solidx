@@ -2,7 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { AlertDemo } from "~/demos/ui/alert";
 import source from "~/demos/ui/alert.tsx?raw";
 
-const snippet = `import { Alert, AlertDescription, AlertTitle } from "@solidx/kit/ui";
+const snippet = `import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 // variant: "default" | "destructive"
 <Alert variant="destructive">

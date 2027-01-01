@@ -1,11 +1,11 @@
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
-} from "@solidx/kit/ui";
+} from "@/components/ui/empty";
 
 export function EmptyDemo() {
   return (

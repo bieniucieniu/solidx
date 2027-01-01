@@ -1,5 +1,5 @@
+import { IconButton } from "@/components/m3/icon-button";
 import {
-  IconButton,
   TextField,
   TextFieldContainer,
   TextFieldDescription,
@@ -10,7 +10,7 @@ import {
   TextFieldTextArea,
   TextFieldTrailing,
   type TextFieldVariant,
-} from "@solidx/kit/m3";
+} from "@/components/m3/text-field";
 import { For } from "solid-js";
 import { CloseIcon, DemoRow, DemoStack, SearchIcon } from "./shared";
 

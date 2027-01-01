@@ -2,15 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { SearchDemo } from "~/demos/m3/search";
 import source from "~/demos/m3/search.tsx?raw";
 
-const snippet = `import {
-  Search,
-  SearchContent,
-  SearchControl,
-  SearchInput,
-  SearchItem,
-  SearchListbox,
-  SearchNoResult,
-} from "@solidx/kit/m3";
+const snippet = `import { Search, SearchContent, SearchControl, SearchInput, SearchItem, SearchListbox, SearchNoResult } from "@/components/m3/search";
 
 // Search is ui-sdk's Combobox: it filters the items by their label as you type.
 <Search>

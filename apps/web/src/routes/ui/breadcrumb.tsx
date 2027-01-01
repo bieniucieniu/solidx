@@ -2,13 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { BreadcrumbDemo } from "~/demos/ui/breadcrumb";
 import source from "~/demos/ui/breadcrumb.tsx?raw";
 
-const snippet = `import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@solidx/kit/ui";
+const snippet = `import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 
 <Breadcrumb>
   <BreadcrumbList>

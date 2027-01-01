@@ -6,8 +6,8 @@ import {
   AppBarTitle,
   AppBarTrailing,
   type AppBarVariant,
-  IconButton,
-} from "@solidx/kit/m3";
+} from "@/components/m3/app-bar";
+import { IconButton } from "@/components/m3/icon-button";
 import { For } from "solid-js";
 import { ArrowBackIcon, DemoRow, DemoStack, MoreVertIcon, StarIcon } from "./shared";
 

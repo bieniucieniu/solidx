@@ -1,4 +1,4 @@
-import { AspectRatio } from "@solidx/kit/ui";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 export function AspectRatioDemo() {
   return (

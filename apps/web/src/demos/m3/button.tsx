@@ -5,7 +5,7 @@ import {
   type ButtonVariant,
   ToggleButton,
   type ToggleButtonVariant,
-} from "@solidx/kit/m3";
+} from "@/components/m3/button";
 import { For } from "solid-js";
 import { AddIcon, DemoRow, DemoStack, EditIcon, FavoriteIcon } from "./shared";
 

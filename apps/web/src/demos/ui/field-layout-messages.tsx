@@ -1,4 +1,6 @@
-import { FieldGroup, FieldLayout, InputControl } from "@solidx/kit/ui";
+import { FieldGroup } from "@/components/ui/field";
+import { FieldLayout } from "@/components/ui/field-layout";
+import { InputControl } from "@/components/ui/input";
 
 export function FieldLayoutMessagesDemo() {
   return (

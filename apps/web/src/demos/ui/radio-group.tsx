@@ -1,4 +1,4 @@
-import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from "@solidx/kit/ui";
+import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from "@/components/ui/radio-group";
 import { createSignal } from "solid-js";
 
 export function RadioGroupDemo() {

@@ -1,4 +1,6 @@
-import { Fab, IconButton, Toolbar, ToggleIconButton } from "@solidx/kit/m3";
+import { Fab } from "@/components/m3/fab";
+import { IconButton, ToggleIconButton } from "@/components/m3/icon-button";
+import { Toolbar } from "@/components/m3/toolbar";
 import { AddIcon, DeleteIcon, DemoRow, DemoStack, EditIcon, ShareIcon, StarIcon } from "./shared";
 
 function Actions() {

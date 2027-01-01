@@ -1,4 +1,5 @@
-import { Button, ToastRegion, toast } from "@solidx/kit/ui";
+import { Button } from "@/components/ui/button";
+import { ToastRegion, toast } from "@/components/ui/toast";
 
 export function ToastDemo() {
   return (

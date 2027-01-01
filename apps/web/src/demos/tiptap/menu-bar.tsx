@@ -13,8 +13,10 @@ import TextQuote from "@lucide/solid/icons/text-quote";
 import Undo2 from "@lucide/solid/icons/undo-2";
 import { type JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
-import { Button, ButtonGroup, Toggle } from "@solidx/kit/ui";
-import { useTiptap, useTiptapState } from "@solidx/kit/tiptap";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Toggle } from "@/components/ui/toggle";
+import { useTiptap, useTiptapState } from "@/components/tiptap";
 
 const inactive = {
   isBold: false,

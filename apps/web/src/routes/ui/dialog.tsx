@@ -2,16 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { DialogDemo } from "~/demos/ui/dialog";
 import source from "~/demos/ui/dialog.tsx?raw";
 
-const snippet = `import {
-  buttonVariants,
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogOverlay,
-  DialogTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { buttonVariants } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogOverlay, DialogTrigger } from "@/components/ui/dialog";
 
 <Dialog>
   <DialogTrigger class={buttonVariants()}>Open</DialogTrigger>

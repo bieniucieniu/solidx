@@ -1,4 +1,4 @@
-import { Divider } from "@solidx/kit/m3";
+import { Divider } from "@/components/m3/divider";
 import { DemoRow, DemoStack } from "./shared";
 
 export function DividerDemo() {

@@ -1,4 +1,4 @@
-import { Badge } from "@solidx/kit/ui";
+import { Badge } from "@/components/ui/badge";
 import {
   BaseEdge,
   Flow,
@@ -10,9 +10,9 @@ import {
   type EdgeComponentProps,
   type FlowEdge,
   type FlowNode,
-} from "@solidx/kit/xyflow";
-import { Background, Controls } from "@solidx/kit/xyflow/panels";
-import "@solidx/kit/xyflow/style.css";
+} from "@/components/xyflow";
+import { Background, Controls } from "@/components/xyflow/panels";
+import "@/components/xyflow/style.css";
 
 type PathKind = "bezier" | "straight" | "step" | "smoothstep";
 

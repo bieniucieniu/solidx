@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxControl, CheckboxLabel } from "@solidx/kit/m3";
+import { Checkbox, CheckboxControl, CheckboxLabel } from "@/components/m3/checkbox";
 import { DemoRow, DemoStack } from "./shared";
 
 function Example(props: {

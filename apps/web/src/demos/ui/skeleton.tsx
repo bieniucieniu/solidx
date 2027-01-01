@@ -1,4 +1,4 @@
-import { Skeleton } from "@solidx/kit/ui";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function SkeletonDemo() {
   return (

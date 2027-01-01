@@ -1,10 +1,11 @@
+import { Button, buttonVariants } from "@/components/m3/button";
 import {
-  Button,
-  buttonVariants,
   Checkbox,
   CheckboxControl,
   CheckboxIndicator,
   CheckboxLabel,
+} from "@/components/m3/checkbox";
+import {
   SideSheet,
   SideSheetActions,
   SideSheetBody,
@@ -14,7 +15,7 @@ import {
   SideSheetOverlay,
   SideSheetTitle,
   SideSheetTrigger,
-} from "@solidx/kit/m3";
+} from "@/components/m3/side-sheet";
 import { For } from "solid-js";
 
 const filters = ["In stock", "Free shipping", "On sale", "New arrivals"];

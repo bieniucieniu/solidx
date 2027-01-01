@@ -2,12 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { HoverCardDemo } from "~/demos/ui/hover-card";
 import source from "~/demos/ui/hover-card.tsx?raw";
 
-const snippet = `import {
-  buttonVariants,
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { buttonVariants } from "@/components/ui/button";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 
 <HoverCard>
   <HoverCardTrigger class={buttonVariants()}>Hover</HoverCardTrigger>

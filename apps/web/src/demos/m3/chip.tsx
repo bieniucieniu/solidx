@@ -5,7 +5,7 @@ import {
   InputChip,
   InputChipRemove,
   SuggestionChip,
-} from "@solidx/kit/m3";
+} from "@/components/m3/chip";
 import { createSignal, For } from "solid-js";
 import { DemoRow, DemoStack, PersonIcon, StarIcon } from "./shared";
 

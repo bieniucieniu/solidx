@@ -1,17 +1,15 @@
+import { Checkbox } from "@/components/ui/checkbox";
+import { FieldGroup } from "@/components/ui/field";
 import {
-  Checkbox,
   FieldCardLayout,
   FieldChoiceLayout,
-  FieldGroup,
   FieldHorizontalLayout,
   FieldLayout,
   FieldSetLayout,
-  InputControl,
-  RadioGroup,
-  RadioGroupItem,
-  RadioGroupItemLabel,
-  Switch,
-} from "@solidx/kit/ui";
+} from "@/components/ui/field-layout";
+import { InputControl } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem, RadioGroupItemLabel } from "@/components/ui/radio-group";
+import { Switch } from "@/components/ui/switch";
 import { createSignal } from "solid-js";
 
 export function FieldLayoutDemo() {

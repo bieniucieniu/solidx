@@ -1,4 +1,4 @@
-import { Input, InputControl, InputDescription, InputLabel } from "@solidx/kit/ui";
+import { Input, InputControl, InputDescription, InputLabel } from "@/components/ui/input";
 import { createSignal } from "solid-js";
 
 export function InputDemo() {

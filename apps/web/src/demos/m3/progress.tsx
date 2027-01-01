@@ -5,7 +5,7 @@ import {
   ProgressLabel,
   ProgressTrack,
   ProgressValueLabel,
-} from "@solidx/kit/m3";
+} from "@/components/m3/progress";
 import { createSignal, onSettled } from "solid-js";
 import { DemoRow, DemoStack } from "./shared";
 

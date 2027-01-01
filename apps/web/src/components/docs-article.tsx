@@ -1,6 +1,6 @@
 import ArrowLeft from "@lucide/solid/icons/arrow-left";
 import ArrowRight from "@lucide/solid/icons/arrow-right";
-import { buttonVariants } from "@solidx/kit/ui";
+import { buttonVariants } from "@/components/ui/button";
 import { useLocation } from "@solidjs/router";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, onSettled, Show } from "solid-js";

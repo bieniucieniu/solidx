@@ -1,6 +1,7 @@
 import Minus from "@lucide/solid/icons/minus";
 import Plus from "@lucide/solid/icons/plus";
-import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@solidx/kit/ui";
+import { Button } from "@/components/ui/button";
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/components/ui/button-group";
 import { VariantRow, VariantStack } from "~/components/preview";
 
 export function ButtonGroupDemo() {

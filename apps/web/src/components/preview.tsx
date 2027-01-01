@@ -1,7 +1,6 @@
 import FileCode from "@lucide/solid/icons/file-code";
+import { Button } from "@/components/ui/button";
 import {
-  Button,
-  cn,
   CodeBlock,
   CodeBlockActions,
   CodeBlockContent,
@@ -10,7 +9,8 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
   createHighlightedCode,
-} from "@solidx/kit/ui";
+} from "@/components/ui/code-block";
+import { cn } from "@/lib/utils";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For } from "solid-js";
 import { DocsArticle, type DocsSection } from "~/components/docs-article";

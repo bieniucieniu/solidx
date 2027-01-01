@@ -2,17 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { ComboboxDemo } from "~/demos/ui/combobox";
 import source from "~/demos/ui/combobox.tsx?raw";
 
-const snippet = `import {
-  Combobox,
-  ComboboxContent,
-  ComboboxControl,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxLabel,
-  ComboboxListbox,
-  ComboboxTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { Combobox, ComboboxContent, ComboboxControl, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxListbox, ComboboxTrigger } from "@/components/ui/combobox";
 
 <Combobox value={value()} onValueChange={(next) => setValue(next)}>
   <ComboboxLabel>Fruit</ComboboxLabel>

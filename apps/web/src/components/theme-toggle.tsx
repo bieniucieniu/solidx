@@ -1,7 +1,7 @@
 import Moon from "@lucide/solid/icons/moon";
 import Sun from "@lucide/solid/icons/sun";
+import { buttonVariants } from "@/components/ui/button";
 import {
-  buttonVariants,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItemIndicator,
@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/dropdown-menu";
 import { For, createSignal } from "solid-js";
 
 type Theme = "light" | "dark";

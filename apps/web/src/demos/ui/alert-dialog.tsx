@@ -8,8 +8,8 @@ import {
   AlertDialogTitle,
   AlertDialogOverlay,
   AlertDialogTrigger,
-  buttonVariants,
-} from "@solidx/kit/ui";
+} from "@/components/ui/alert-dialog";
+import { buttonVariants } from "@/components/ui/button";
 import { For } from "solid-js";
 
 const sizes = ["default", "sm"] as const;

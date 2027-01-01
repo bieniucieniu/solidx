@@ -1,0 +1,153 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "tiptap",
+      "type": "registry:block",
+      "title": "Tiptap",
+      "description": "Core editor.",
+      "dependencies": [
+        "fast-equals@^6.4.0",
+        "@tiptap/core@^3.23.5",
+        "@tiptap/pm@^3.23.5",
+        "solid-js@^2.0.3",
+        "@solidjs/web@^2.0.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/tiptap/index.ts",
+          "type": "registry:component",
+          "target": "@components/tiptap/index.ts"
+        },
+        {
+          "path": "src/components/tiptap/Context.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/Context.tsx"
+        },
+        {
+          "path": "src/components/tiptap/EditorContent.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/EditorContent.tsx"
+        },
+        {
+          "path": "src/components/tiptap/Tiptap.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/Tiptap.tsx"
+        },
+        {
+          "path": "src/lib/tiptap/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/types.ts"
+        },
+        {
+          "path": "src/lib/tiptap/useEditor.ts",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/useEditor.ts"
+        },
+        {
+          "path": "src/components/tiptap/useEditorState.ts",
+          "type": "registry:component",
+          "target": "@components/tiptap/useEditorState.ts"
+        },
+        {
+          "path": "src/lib/tiptap/editor.ts",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/editor.ts"
+        }
+      ]
+    },
+    {
+      "name": "tiptap-menus",
+      "type": "registry:block",
+      "title": "Tiptap Menus",
+      "description": "Bubble menu and floating menu.",
+      "dependencies": [
+        "@tiptap/extension-bubble-menu@^3.23.5",
+        "@tiptap/extension-floating-menu@^3.23.5",
+        "@tiptap/pm@^3.23.5",
+        "solid-js@^2.0.3",
+        "@solidjs/web@^2.0.3"
+      ],
+      "registryDependencies": ["bieniucieniu/solidx/tiptap"],
+      "files": [
+        {
+          "path": "src/components/tiptap/menus/index.ts",
+          "type": "registry:component",
+          "target": "@components/tiptap/menus/index.ts"
+        },
+        {
+          "path": "src/components/tiptap/menus/createMenuPlugin.ts",
+          "type": "registry:component",
+          "target": "@components/tiptap/menus/createMenuPlugin.ts"
+        },
+        {
+          "path": "src/components/tiptap/menus/BubbleMenu.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/menus/BubbleMenu.tsx"
+        },
+        {
+          "path": "src/components/tiptap/menus/FloatingMenu.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/menus/FloatingMenu.tsx"
+        },
+        {
+          "path": "src/lib/utils/tiptap/getAutoPluginKey.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils/tiptap/getAutoPluginKey.ts"
+        }
+      ],
+      "docs": "Import from \"@/components/tiptap/menus\"."
+    },
+    {
+      "name": "tiptap-node-view",
+      "type": "registry:block",
+      "title": "Tiptap Node View",
+      "description": "Node and mark view renderers.",
+      "dependencies": [
+        "@tiptap/core@^3.23.5",
+        "@tiptap/pm@^3.23.5",
+        "solid-js@^2.0.3",
+        "@solidjs/web@^2.0.3"
+      ],
+      "registryDependencies": ["bieniucieniu/solidx/tiptap"],
+      "files": [
+        {
+          "path": "src/components/tiptap/node-view.ts",
+          "type": "registry:component",
+          "target": "@components/tiptap/node-view.ts"
+        },
+        {
+          "path": "src/components/tiptap/NodeViewContent.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/NodeViewContent.tsx"
+        },
+        {
+          "path": "src/components/tiptap/NodeViewWrapper.tsx",
+          "type": "registry:component",
+          "target": "@components/tiptap/NodeViewWrapper.tsx"
+        },
+        {
+          "path": "src/lib/tiptap/SolidMarkViewRenderer.tsx",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/SolidMarkViewRenderer.tsx"
+        },
+        {
+          "path": "src/lib/tiptap/SolidNodeViewRenderer.tsx",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/SolidNodeViewRenderer.tsx"
+        },
+        {
+          "path": "src/lib/tiptap/SolidRenderer.tsx",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/SolidRenderer.tsx"
+        },
+        {
+          "path": "src/lib/tiptap/useSolidNodeView.ts",
+          "type": "registry:lib",
+          "target": "@lib/tiptap/useSolidNodeView.ts"
+        }
+      ],
+      "docs": "Import from \"@/components/tiptap/node-view\"."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@solidx/form-formisch",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Formisch form fields built on @solidx/ui.",
+  "type": "module",
+  "scripts": {
+    "test": "vp test",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "@solidx/lib": "workspace:*",
+    "@solidx/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@formisch/solid": "^1.3.0",
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "^2.0.3",
+    "@vitest/browser-playwright": "catalog:",
+    "playwright": "^1.65.1",
+    "solid-js": "^2.0.3",
+    "typescript": "^7.0.2",
+    "valibot": "^1.6.0",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@formisch/solid": "^1.3.0",
+    "@solidjs/web": "^2.0.3",
+    "solid-js": "^2.0.3",
+    "valibot": "^1.4.1"
+  }
+}

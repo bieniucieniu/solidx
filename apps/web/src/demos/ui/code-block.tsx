@@ -1,7 +1,7 @@
 import Terminal from "@lucide/solid/icons/terminal";
 import TextWrap from "@lucide/solid/icons/text-wrap";
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   CodeBlock,
   CodeBlockActions,
   CodeBlockContent,
@@ -11,7 +11,7 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
   createHighlightedCode,
-} from "@solidx/kit/ui";
+} from "@/components/ui/code-block";
 import { createSignal, For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 

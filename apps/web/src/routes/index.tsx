@@ -1,4 +1,4 @@
-import { buttonVariants } from "@solidx/kit/ui";
+import { buttonVariants } from "@/components/ui/button";
 import { For } from "solid-js";
 import { Footer } from "~/components/footer";
 import { packages } from "~/nav";

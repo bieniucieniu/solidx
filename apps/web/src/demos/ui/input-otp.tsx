@@ -1,4 +1,9 @@
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@solidx/kit/ui";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
 
 export function InputOTPDemo() {
   return (

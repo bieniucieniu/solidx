@@ -1,14 +1,13 @@
+import { Badge } from "@/components/ui/badge";
 import {
-  Badge,
   Card,
   CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-  Switch,
-  SwitchLabel,
-} from "@solidx/kit/ui";
+} from "@/components/ui/card";
+import { Switch, SwitchLabel } from "@/components/ui/switch";
 import {
   Flow,
   Handle,
@@ -16,9 +15,9 @@ import {
   createFlow,
   useFlow,
   type NodeComponentProps,
-} from "@solidx/kit/xyflow";
-import { Background, Controls } from "@solidx/kit/xyflow/panels";
-import "@solidx/kit/xyflow/style.css";
+} from "@/components/xyflow";
+import { Background, Controls } from "@/components/xyflow/panels";
+import "@/components/xyflow/style.css";
 
 type TaskData = { title: string; owner: string; done: boolean };
 type ReviewData = { title: string };

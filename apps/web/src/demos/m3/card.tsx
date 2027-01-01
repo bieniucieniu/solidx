@@ -1,5 +1,5 @@
+import { Button } from "@/components/m3/button";
 import {
-  Button,
   Card,
   CardAction,
   CardContent,
@@ -9,8 +9,8 @@ import {
   CardMedia,
   CardTitle,
   type CardVariant,
-  IconButton,
-} from "@solidx/kit/m3";
+} from "@/components/m3/card";
+import { IconButton } from "@/components/m3/icon-button";
 import { For } from "solid-js";
 import { MoreVertIcon } from "./shared";
 

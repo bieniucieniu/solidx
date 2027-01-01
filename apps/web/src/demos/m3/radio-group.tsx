@@ -4,7 +4,7 @@ import {
   RadioGroupItemControl,
   RadioGroupItemLabel,
   RadioGroupLabel,
-} from "@solidx/kit/m3";
+} from "@/components/m3/radio-group";
 import { For } from "solid-js";
 
 const options = ["Ringtone", "Vibrate", "Silent"];

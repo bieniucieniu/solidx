@@ -1,5 +1,5 @@
+import { buttonVariants } from "@/components/ui/button";
 import {
-  buttonVariants,
   Drawer,
   DrawerClose,
   DrawerContent,
@@ -9,7 +9,7 @@ import {
   DrawerTitle,
   DrawerOverlay,
   DrawerTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/drawer";
 
 export function DrawerDemo() {
   return (

@@ -1,4 +1,4 @@
-import { MotionConfig, motion } from "@solidx/kit/motion";
+import { MotionConfig, motion } from "@/components/motion";
 
 export default function AnimateDemo() {
   return (

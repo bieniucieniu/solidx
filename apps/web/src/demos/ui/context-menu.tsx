@@ -4,7 +4,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/context-menu";
 import { createSignal } from "solid-js";
 
 export function ContextMenuDemo() {

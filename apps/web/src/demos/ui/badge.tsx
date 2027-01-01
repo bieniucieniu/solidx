@@ -1,4 +1,4 @@
-import { Badge, type BadgeVariant } from "@solidx/kit/ui";
+import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import { For } from "solid-js";
 
 const variants: BadgeVariant[] = [

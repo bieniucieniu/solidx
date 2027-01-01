@@ -2,14 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { MenubarDemo } from "~/demos/ui/menubar";
 import source from "~/demos/ui/menubar.tsx?raw";
 
-const snippet = `import {
-  Menubar,
-  MenubarContent,
-  MenubarItem,
-  MenubarMenu,
-  MenubarSeparator,
-  MenubarTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger } from "@/components/ui/menubar";
 
 <Menubar>
   <MenubarMenu>

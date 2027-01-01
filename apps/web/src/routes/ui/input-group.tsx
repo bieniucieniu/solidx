@@ -2,14 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { InputGroupDemo } from "~/demos/ui/input-group";
 import source from "~/demos/ui/input-group.tsx?raw";
 
-const snippet = `import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-  InputGroupTextarea,
-} from "@solidx/kit/ui";
+const snippet = `import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
 
 <InputGroup>
   <InputGroupAddon>

@@ -5,7 +5,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@solidx/kit/ui";
+} from "@/components/ui/select";
 import { createSignal, For } from "solid-js";
 
 const options = ["Apple", "Banana", "Orange"];

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "xyflow",
+      "type": "registry:block",
+      "title": "XYFlow",
+      "description": "Canvas.",
+      "dependencies": [
+        "@xyflow/system@1.0.0",
+        "@lucide/solid@^1.96.0",
+        "solid-js@^2.0.3",
+        "@solidjs/web@^2.0.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/xyflow/index.ts",
+          "type": "registry:component",
+          "target": "@components/xyflow/index.ts"
+        },
+        {
+          "path": "src/components/xyflow/Flow.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/Flow.tsx"
+        },
+        {
+          "path": "src/lib/xyflow/createFlow.ts",
+          "type": "registry:lib",
+          "target": "@lib/xyflow/createFlow.ts"
+        },
+        {
+          "path": "src/components/xyflow/context.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/context.tsx"
+        },
+        {
+          "path": "src/lib/xyflow/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/xyflow/types.ts"
+        },
+        {
+          "path": "src/lib/utils/xyflow/changes.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils/xyflow/changes.ts"
+        },
+        {
+          "path": "src/lib/utils/xyflow/cx.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils/xyflow/cx.ts"
+        },
+        {
+          "path": "src/components/xyflow/style.css",
+          "type": "registry:file",
+          "target": "@components/xyflow/style.css"
+        },
+        {
+          "path": "src/components/xyflow/styles/init.css",
+          "type": "registry:file",
+          "target": "@components/xyflow/styles/init.css"
+        },
+        {
+          "path": "src/components/xyflow/styles/base.css",
+          "type": "registry:file",
+          "target": "@components/xyflow/styles/base.css"
+        },
+        {
+          "path": "src/components/xyflow/styles/style.css",
+          "type": "registry:file",
+          "target": "@components/xyflow/styles/style.css"
+        },
+        {
+          "path": "src/components/xyflow/styles/node-resizer.css",
+          "type": "registry:file",
+          "target": "@components/xyflow/styles/node-resizer.css"
+        },
+        {
+          "path": "src/components/xyflow/components/Edges.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/Edges.tsx"
+        },
+        {
+          "path": "src/components/xyflow/components/Handle.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/Handle.tsx"
+        },
+        {
+          "path": "src/components/xyflow/components/Nodes.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/Nodes.tsx"
+        },
+        {
+          "path": "src/components/xyflow/components/NodeView.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/NodeView.tsx"
+        },
+        {
+          "path": "src/components/xyflow/components/Pane.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/Pane.tsx"
+        }
+      ],
+      "docs": "Import the stylesheet from \"@/components/xyflow/style.css\"."
+    },
+    {
+      "name": "xyflow-panels",
+      "type": "registry:block",
+      "title": "XYFlow Panels",
+      "description": "Background and controls.",
+      "dependencies": ["solid-js@^2.0.3", "@solidjs/web@^2.0.3"],
+      "registryDependencies": ["bieniucieniu/solidx/xyflow"],
+      "files": [
+        {
+          "path": "src/components/xyflow/panels.ts",
+          "type": "registry:component",
+          "target": "@components/xyflow/panels.ts"
+        },
+        {
+          "path": "src/components/xyflow/components/Background.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/Background.tsx"
+        },
+        {
+          "path": "src/components/xyflow/components/Controls.tsx",
+          "type": "registry:component",
+          "target": "@components/xyflow/components/Controls.tsx"
+        }
+      ],
+      "docs": "Import { Background, Controls } from \"@/components/xyflow/panels\". The core stylesheet is still required."
+    }
+  ]
+}

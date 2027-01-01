@@ -1,6 +1,6 @@
+import { Button } from "@/components/m3/button";
+import { iconButtonVariants } from "@/components/m3/icon-button";
 import {
-  Button,
-  iconButtonVariants,
   RichTooltip,
   RichTooltipActions,
   RichTooltipContent,
@@ -10,7 +10,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@solidx/kit/m3";
+} from "@/components/m3/tooltip";
 import { DemoRow, DemoStack, InfoIcon, StarIcon } from "./shared";
 
 export function TooltipDemo() {

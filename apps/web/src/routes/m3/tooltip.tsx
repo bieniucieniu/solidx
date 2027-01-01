@@ -2,16 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { TooltipDemo } from "~/demos/m3/tooltip";
 import source from "~/demos/m3/tooltip.tsx?raw";
 
-const snippet = `import {
-  RichTooltip,
-  RichTooltipContent,
-  RichTooltipSubhead,
-  RichTooltipTrigger,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  iconButtonVariants,
-} from "@solidx/kit/m3";
+const snippet = `import { iconButtonVariants } from "@/components/m3/icon-button";
+import { RichTooltip, RichTooltipContent, RichTooltipSubhead, RichTooltipTrigger, Tooltip, TooltipContent, TooltipTrigger } from "@/components/m3/tooltip";
 
 <Tooltip>
   <TooltipTrigger class={iconButtonVariants()} aria-label="Favorite"><StarIcon /></TooltipTrigger>

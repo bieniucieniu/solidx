@@ -1,0 +1,30 @@
+{
+  "name": "@solidx/motion",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Solid 2.0 bindings over the vanilla motion API.",
+  "type": "module",
+  "scripts": {
+    "test": "vp test",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "^2.0.3",
+    "@vitest/browser-playwright": "catalog:",
+    "motion": "^14.14.0",
+    "playwright": "^1.65.1",
+    "solid-js": "^2.0.3",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.3",
+    "motion": "^14.9.0",
+    "solid-js": "^2.0.3"
+  }
+}

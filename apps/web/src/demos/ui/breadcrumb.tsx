@@ -4,7 +4,7 @@ import {
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbSeparator,
-} from "@solidx/kit/ui";
+} from "@/components/ui/breadcrumb";
 
 export function BreadcrumbDemo() {
   return (

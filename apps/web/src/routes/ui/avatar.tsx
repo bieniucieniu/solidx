@@ -2,14 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { AvatarDemo } from "~/demos/ui/avatar";
 import source from "~/demos/ui/avatar.tsx?raw";
 
-const snippet = `import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-} from "@solidx/kit/ui";
+const snippet = `import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar";
 
 // size: "sm" | "default" | "lg"
 <Avatar size="lg">

@@ -5,7 +5,7 @@ import {
   MenubarMenu,
   MenubarSeparator,
   MenubarTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/menubar";
 
 export function MenubarDemo() {
   return (

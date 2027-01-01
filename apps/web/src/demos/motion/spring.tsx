@@ -1,5 +1,5 @@
-import { MotionConfig, motion, useMotionValue, useSpring } from "@solidx/kit/motion";
-import { Button } from "@solidx/kit/ui";
+import { MotionConfig, motion, useMotionValue, useSpring } from "@/components/motion";
+import { Button } from "@/components/ui/button";
 
 export default function SpringDemo() {
   const x = useMotionValue(0);

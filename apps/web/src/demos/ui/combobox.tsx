@@ -9,7 +9,7 @@ import {
   ComboboxLabel,
   ComboboxListbox,
   ComboboxTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/combobox";
 import { createSignal, For } from "solid-js";
 
 const options = ["Apple", "Banana", "Orange"];

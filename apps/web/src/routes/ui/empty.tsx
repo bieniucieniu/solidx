@@ -2,14 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { EmptyDemo } from "~/demos/ui/empty";
 import source from "~/demos/ui/empty.tsx?raw";
 
-const snippet = `import {
-  Button,
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@solidx/kit/ui";
+const snippet = `import { Button } from "@/components/ui/button";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 
 <Empty>
   <EmptyHeader>

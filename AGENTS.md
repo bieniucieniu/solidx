@@ -49,12 +49,12 @@ ai/drawer-bottom-sheet
 
 pnpm workspace. Root `solidx` is private and exports nothing. Do not re-export a package from the root. Apps live in `apps/` and are never published; libraries live in `packages/`.
 
-`packages/kit` (`@solidx/kit`) is the main package (`src/components/<area>`, `src/lib/<area>`, one subpath per area: `./ui`, `./m3`, `./motion`, `./xyflow`, `./tiptap`). It feeds the shadcn registry. Its ui-sdk, subpath, and registry rules are in [packages/kit/AGENTS.md](packages/kit/AGENTS.md).
+Each area is its own package: `packages/ui`, `m3`, `form-formisch`, `motion`, `xyflow`, and `tiptap`, with source in `src/components/<area>` and `src/lib/<area>`. `packages/lib` holds shared helpers. They exist only as the source of the shadcn registry: no `exports`, no build, no npm. Their ui-sdk, import, and registry rules are in [packages/AGENTS.md](packages/AGENTS.md).
 
 Apps:
 
-- `apps/web` (`web`) is the docs site, on Solid 2.0 and `@solidx/kit`.
-- `apps/kit-playground` (`kit-playground`) is a client-only Solid 2.0 app that renders the kit, one file route per area in `src/routes`.
+- `apps/web` (`web`) is the docs site, on Solid 2.0 and the `@solidx` packages.
+- `apps/kit-playground` (`kit-playground`) is a client-only Solid 2.0 app that renders the packages, one file route per area in `src/routes`.
 
 # Package Development: Solid 2.0
 
@@ -85,7 +85,7 @@ A component function runs once. Updates come from signals read in JSX, `createMe
 - Do not write signals inside a memo or a component body. Writes go in event handlers, actions, or an effect's apply function. Writes apply on the next microtask; do not call `flush()` inside `onSettled`.
 - A ref callback cannot create effects or call `onCleanup`. Do that work in the component body and keep the element in a variable.
 - `JSX`, `ComponentProps`, `Portal`, `dynamic`, `isServer`, `render`, `clientOnly`, `HydrationScript`, `httpStatus` come from `@solidjs/web`. `Show`, `For`, `Switch`, `Match`, `Loading`, `createSignal`, `createMemo`, `createEffect`, `createStore`, `omit`, `merge` come from `solid-js`.
-- Components come from `@solidx/kit/<subpath>`.
+- Components come from `@/components/<area>/<name>`, as in an app that installed them from the registry. Never import `@solidx/*`.
 
 ## `apps/web`
 
@@ -98,7 +98,7 @@ A component function runs once. Updates come from signals read in JSX, `createMe
 
 ## Tiptap
 
-Match the public behavior of [Tiptap React](https://github.com/ueberdosis/tiptap/tree/main/packages/react). Implement it with the patterns already in `packages/kit/src/components/tiptap` and `src/lib/tiptap`. Copying React component bodies, hooks, or JSX is a bug.
+Match the public behavior of [Tiptap React](https://github.com/ueberdosis/tiptap/tree/main/packages/react). Implement it with the patterns already in `packages/tiptap/src/components/tiptap` and `packages/tiptap/src/lib/tiptap`. Copying React component bodies, hooks, or JSX is a bug.
 
 <!--VITE PLUS START-->
 

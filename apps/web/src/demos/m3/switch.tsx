@@ -1,4 +1,4 @@
-import { Switch, SwitchControl, SwitchLabel, SwitchThumb } from "@solidx/kit/m3";
+import { Switch, SwitchControl, SwitchLabel, SwitchThumb } from "@/components/m3/switch";
 import { DemoRow, DemoStack } from "./shared";
 
 function Example(props: { label: string; checked?: boolean; icons?: boolean; disabled?: boolean }) {

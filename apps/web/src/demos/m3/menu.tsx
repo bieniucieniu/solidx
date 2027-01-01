@@ -1,5 +1,5 @@
+import { buttonVariants } from "@/components/m3/button";
 import {
-  buttonVariants,
   Menu,
   MenuCheckboxItem,
   MenuContent,
@@ -17,7 +17,7 @@ import {
   MenuSubContent,
   MenuSubTrigger,
   MenuTrigger,
-} from "@solidx/kit/m3";
+} from "@/components/m3/menu";
 import { createSignal } from "solid-js";
 import { DeleteIcon, EditIcon, ShareIcon } from "./shared";
 

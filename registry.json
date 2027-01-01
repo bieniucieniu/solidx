@@ -101,7 +101,7 @@
       "dependencies": ["cn"],
       "files": [
         {
-          "path": "packages/kit/src/lib/utils.ts",
+          "path": "packages/lib/src/lib/utils.ts",
           "type": "registry:lib",
           "target": "@lib/utils.ts"
         }
@@ -116,7 +116,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/button.tsx",
+          "path": "packages/ui/src/components/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
         }
@@ -135,7 +135,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/dialog.tsx",
+          "path": "packages/ui/src/components/ui/dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/dialog.tsx"
         }
@@ -150,7 +150,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/tooltip.tsx",
+          "path": "packages/ui/src/components/ui/tooltip.tsx",
           "type": "registry:ui",
           "target": "@ui/tooltip.tsx"
         }
@@ -164,7 +164,7 @@
       "registryDependencies": ["bieniucieniu/solidx/highlighter"],
       "files": [
         {
-          "path": "packages/kit/src/lib/highlighted-code.tsx",
+          "path": "packages/lib/src/lib/highlighted-code.tsx",
           "type": "registry:lib",
           "target": "@lib/highlighted-code.tsx"
         }
@@ -183,7 +183,7 @@
       ],
       "files": [
         {
-          "path": "packages/kit/src/lib/highlighter.ts",
+          "path": "packages/lib/src/lib/highlighter.ts",
           "type": "registry:lib",
           "target": "@lib/highlighter.ts"
         }
@@ -202,7 +202,7 @@
       ],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/code-block.tsx",
+          "path": "packages/ui/src/components/ui/code-block.tsx",
           "type": "registry:ui",
           "target": "@ui/code-block.tsx"
         }
@@ -221,7 +221,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/checkbox.tsx",
+          "path": "packages/ui/src/components/ui/checkbox.tsx",
           "type": "registry:ui",
           "target": "@ui/checkbox.tsx"
         }
@@ -240,7 +240,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/accordion.tsx",
+          "path": "packages/ui/src/components/ui/accordion.tsx",
           "type": "registry:ui",
           "target": "@ui/accordion.tsx"
         }
@@ -254,7 +254,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/alert.tsx",
+          "path": "packages/ui/src/components/ui/alert.tsx",
           "type": "registry:ui",
           "target": "@ui/alert.tsx"
         }
@@ -269,7 +269,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/alert-dialog.tsx",
+          "path": "packages/ui/src/components/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
         }
@@ -283,7 +283,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/aspect-ratio.tsx",
+          "path": "packages/ui/src/components/ui/aspect-ratio.tsx",
           "type": "registry:ui",
           "target": "@ui/aspect-ratio.tsx"
         }
@@ -298,7 +298,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/avatar.tsx",
+          "path": "packages/ui/src/components/ui/avatar.tsx",
           "type": "registry:ui",
           "target": "@ui/avatar.tsx"
         }
@@ -312,7 +312,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/badge.tsx",
+          "path": "packages/ui/src/components/ui/badge.tsx",
           "type": "registry:ui",
           "target": "@ui/badge.tsx"
         }
@@ -327,7 +327,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/breadcrumb.tsx",
+          "path": "packages/ui/src/components/ui/breadcrumb.tsx",
           "type": "registry:ui",
           "target": "@ui/breadcrumb.tsx"
         }
@@ -341,7 +341,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/button-group.tsx",
+          "path": "packages/ui/src/components/ui/button-group.tsx",
           "type": "registry:ui",
           "target": "@ui/button-group.tsx"
         }
@@ -360,7 +360,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/calendar.tsx",
+          "path": "packages/ui/src/components/ui/calendar.tsx",
           "type": "registry:ui",
           "target": "@ui/calendar.tsx"
         }
@@ -374,7 +374,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/card.tsx",
+          "path": "packages/ui/src/components/ui/card.tsx",
           "type": "registry:ui",
           "target": "@ui/card.tsx"
         }
@@ -393,7 +393,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/collapsible.tsx",
+          "path": "packages/ui/src/components/ui/collapsible.tsx",
           "type": "registry:ui",
           "target": "@ui/collapsible.tsx"
         }
@@ -412,7 +412,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/combobox.tsx",
+          "path": "packages/ui/src/components/ui/combobox.tsx",
           "type": "registry:ui",
           "target": "@ui/combobox.tsx"
         }
@@ -427,7 +427,7 @@
       "registryDependencies": ["bieniucieniu/solidx/menu-parts", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/context-menu.tsx",
+          "path": "packages/ui/src/components/ui/context-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/context-menu.tsx"
         }
@@ -442,7 +442,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/drawer.tsx",
+          "path": "packages/ui/src/components/ui/drawer.tsx",
           "type": "registry:ui",
           "target": "@ui/drawer.tsx"
         }
@@ -461,7 +461,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/menu-parts.tsx",
+          "path": "packages/ui/src/components/ui/menu-parts.tsx",
           "type": "registry:ui",
           "target": "@ui/menu-parts.tsx"
         }
@@ -476,7 +476,7 @@
       "registryDependencies": ["bieniucieniu/solidx/menu-parts"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/dropdown-menu.tsx",
+          "path": "packages/ui/src/components/ui/dropdown-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/dropdown-menu.tsx"
         }
@@ -490,7 +490,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/empty.tsx",
+          "path": "packages/ui/src/components/ui/empty.tsx",
           "type": "registry:ui",
           "target": "@ui/empty.tsx"
         }
@@ -504,7 +504,7 @@
       "registryDependencies": ["bieniucieniu/solidx/separator", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/field.tsx",
+          "path": "packages/ui/src/components/ui/field.tsx",
           "type": "registry:ui",
           "target": "@ui/field.tsx"
         }
@@ -518,7 +518,7 @@
       "registryDependencies": ["bieniucieniu/solidx/field", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/field-layout.tsx",
+          "path": "packages/ui/src/components/ui/field-layout.tsx",
           "type": "registry:ui",
           "target": "@ui/field-layout.tsx"
         }
@@ -541,42 +541,42 @@
       ],
       "files": [
         {
-          "path": "packages/kit/src/components/form-formisch/index.ts",
+          "path": "packages/form-formisch/src/components/form-formisch/index.ts",
           "type": "registry:ui",
           "target": "@ui/form/index.ts"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/types.ts",
+          "path": "packages/form-formisch/src/components/form-formisch/types.ts",
           "type": "registry:ui",
           "target": "@ui/form/types.ts"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/checkbox-field.tsx",
+          "path": "packages/form-formisch/src/components/form-formisch/checkbox-field.tsx",
           "type": "registry:ui",
           "target": "@ui/form/checkbox-field.tsx"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/radio-group-field.tsx",
+          "path": "packages/form-formisch/src/components/form-formisch/radio-group-field.tsx",
           "type": "registry:ui",
           "target": "@ui/form/radio-group-field.tsx"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/select-field.tsx",
+          "path": "packages/form-formisch/src/components/form-formisch/select-field.tsx",
           "type": "registry:ui",
           "target": "@ui/form/select-field.tsx"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/switch-field.tsx",
+          "path": "packages/form-formisch/src/components/form-formisch/switch-field.tsx",
           "type": "registry:ui",
           "target": "@ui/form/switch-field.tsx"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/text-field.tsx",
+          "path": "packages/form-formisch/src/components/form-formisch/text-field.tsx",
           "type": "registry:ui",
           "target": "@ui/form/text-field.tsx"
         },
         {
-          "path": "packages/kit/src/components/form-formisch/textarea-field.tsx",
+          "path": "packages/form-formisch/src/components/form-formisch/textarea-field.tsx",
           "type": "registry:ui",
           "target": "@ui/form/textarea-field.tsx"
         }
@@ -591,7 +591,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/hover-card.tsx",
+          "path": "packages/ui/src/components/ui/hover-card.tsx",
           "type": "registry:ui",
           "target": "@ui/hover-card.tsx"
         }
@@ -606,7 +606,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/input.tsx",
+          "path": "packages/ui/src/components/ui/input.tsx",
           "type": "registry:ui",
           "target": "@ui/input.tsx"
         }
@@ -620,7 +620,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/input-group.tsx",
+          "path": "packages/ui/src/components/ui/input-group.tsx",
           "type": "registry:ui",
           "target": "@ui/input-group.tsx"
         }
@@ -639,7 +639,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/input-otp.tsx",
+          "path": "packages/ui/src/components/ui/input-otp.tsx",
           "type": "registry:ui",
           "target": "@ui/input-otp.tsx"
         }
@@ -653,7 +653,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/item.tsx",
+          "path": "packages/ui/src/components/ui/item.tsx",
           "type": "registry:ui",
           "target": "@ui/item.tsx"
         }
@@ -667,7 +667,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/kbd.tsx",
+          "path": "packages/ui/src/components/ui/kbd.tsx",
           "type": "registry:ui",
           "target": "@ui/kbd.tsx"
         }
@@ -681,7 +681,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/label.tsx",
+          "path": "packages/ui/src/components/ui/label.tsx",
           "type": "registry:ui",
           "target": "@ui/label.tsx"
         }
@@ -696,7 +696,7 @@
       "registryDependencies": ["bieniucieniu/solidx/menu-parts", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/menubar.tsx",
+          "path": "packages/ui/src/components/ui/menubar.tsx",
           "type": "registry:ui",
           "target": "@ui/menubar.tsx"
         }
@@ -711,7 +711,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/native-select.tsx",
+          "path": "packages/ui/src/components/ui/native-select.tsx",
           "type": "registry:ui",
           "target": "@ui/native-select.tsx"
         }
@@ -730,7 +730,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/navigation-menu.tsx",
+          "path": "packages/ui/src/components/ui/navigation-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/navigation-menu.tsx"
         }
@@ -749,7 +749,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/pagination.tsx",
+          "path": "packages/ui/src/components/ui/pagination.tsx",
           "type": "registry:ui",
           "target": "@ui/pagination.tsx"
         }
@@ -764,7 +764,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/popover.tsx",
+          "path": "packages/ui/src/components/ui/popover.tsx",
           "type": "registry:ui",
           "target": "@ui/popover.tsx"
         }
@@ -779,7 +779,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/progress.tsx",
+          "path": "packages/ui/src/components/ui/progress.tsx",
           "type": "registry:ui",
           "target": "@ui/progress.tsx"
         }
@@ -794,7 +794,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/radio-group.tsx",
+          "path": "packages/ui/src/components/ui/radio-group.tsx",
           "type": "registry:ui",
           "target": "@ui/radio-group.tsx"
         }
@@ -809,7 +809,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/resizable.tsx",
+          "path": "packages/ui/src/components/ui/resizable.tsx",
           "type": "registry:ui",
           "target": "@ui/resizable.tsx"
         }
@@ -823,7 +823,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/scroll-area.tsx",
+          "path": "packages/ui/src/components/ui/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@ui/scroll-area.tsx"
         }
@@ -842,7 +842,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/select.tsx",
+          "path": "packages/ui/src/components/ui/select.tsx",
           "type": "registry:ui",
           "target": "@ui/select.tsx"
         }
@@ -857,7 +857,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/separator.tsx",
+          "path": "packages/ui/src/components/ui/separator.tsx",
           "type": "registry:ui",
           "target": "@ui/separator.tsx"
         }
@@ -876,7 +876,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/sheet.tsx",
+          "path": "packages/ui/src/components/ui/sheet.tsx",
           "type": "registry:ui",
           "target": "@ui/sheet.tsx"
         }
@@ -890,7 +890,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/skeleton.tsx",
+          "path": "packages/ui/src/components/ui/skeleton.tsx",
           "type": "registry:ui",
           "target": "@ui/skeleton.tsx"
         }
@@ -905,7 +905,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/slider.tsx",
+          "path": "packages/ui/src/components/ui/slider.tsx",
           "type": "registry:ui",
           "target": "@ui/slider.tsx"
         }
@@ -920,7 +920,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/spinner.tsx",
+          "path": "packages/ui/src/components/ui/spinner.tsx",
           "type": "registry:ui",
           "target": "@ui/spinner.tsx"
         }
@@ -935,7 +935,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/switch.tsx",
+          "path": "packages/ui/src/components/ui/switch.tsx",
           "type": "registry:ui",
           "target": "@ui/switch.tsx"
         }
@@ -949,7 +949,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/table.tsx",
+          "path": "packages/ui/src/components/ui/table.tsx",
           "type": "registry:ui",
           "target": "@ui/table.tsx"
         }
@@ -964,7 +964,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/tabs.tsx",
+          "path": "packages/ui/src/components/ui/tabs.tsx",
           "type": "registry:ui",
           "target": "@ui/tabs.tsx"
         }
@@ -979,7 +979,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/textarea.tsx",
+          "path": "packages/ui/src/components/ui/textarea.tsx",
           "type": "registry:ui",
           "target": "@ui/textarea.tsx"
         }
@@ -998,7 +998,7 @@
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/toast.tsx",
+          "path": "packages/ui/src/components/ui/toast.tsx",
           "type": "registry:ui",
           "target": "@ui/toast.tsx"
         }
@@ -1013,7 +1013,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/toggle.tsx",
+          "path": "packages/ui/src/components/ui/toggle.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle.tsx"
         }
@@ -1028,7 +1028,7 @@
       "registryDependencies": ["bieniucieniu/solidx/toggle", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/ui/toggle-group.tsx",
+          "path": "packages/ui/src/components/ui/toggle-group.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle-group.tsx"
         }
@@ -1042,7 +1042,7 @@
       "devDependencies": ["tw-animate-css"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/tokens.css",
+          "path": "packages/m3/src/components/m3/tokens.css",
           "type": "registry:file",
           "target": "~/src/m3-tokens.css"
         }
@@ -1097,11 +1097,27 @@
       "dependencies": ["@material/material-color-utilities"],
       "files": [
         {
-          "path": "packages/kit/src/lib/m3/scheme.ts",
+          "path": "packages/m3/src/lib/m3-scheme.ts",
           "type": "registry:lib",
           "target": "@lib/m3-scheme.ts"
         }
       ]
+    },
+    {
+      "name": "m3-scheme-vite",
+      "type": "registry:lib",
+      "title": "M3 scheme Vite plugin",
+      "description": "Vite plugin that generates the M3 color scheme from a seed color at build time. Overrides the default tokens and serves the vars as virtual modules.",
+      "devDependencies": ["@types/node"],
+      "registryDependencies": ["bieniucieniu/solidx/m3-scheme"],
+      "files": [
+        {
+          "path": "packages/m3/src/lib/m3-scheme-vite.ts",
+          "type": "registry:lib",
+          "target": "@lib/m3-scheme-vite.ts"
+        }
+      ],
+      "docs": "Import the plugin in vite.config.ts by relative path (`./src/lib/m3-scheme-vite`): the `@/` alias does not resolve there. Then import `virtual:m3-scheme.css` from your app entry. With `types: true` the plugin writes `m3-scheme.d.ts` next to vite.config.ts; add it to tsconfig `include`."
     },
     {
       "name": "m3-button",
@@ -1112,7 +1128,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/button.tsx",
+          "path": "packages/m3/src/components/m3/button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/button.tsx"
         }
@@ -1127,7 +1143,7 @@
       "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/icon-button.tsx",
+          "path": "packages/m3/src/components/m3/icon-button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/icon-button.tsx"
         }
@@ -1141,7 +1157,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/fab.tsx",
+          "path": "packages/m3/src/components/m3/fab.tsx",
           "type": "registry:ui",
           "target": "@components/m3/fab.tsx"
         }
@@ -1160,7 +1176,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/fab-menu.tsx",
+          "path": "packages/m3/src/components/m3/fab-menu.tsx",
           "type": "registry:ui",
           "target": "@components/m3/fab-menu.tsx"
         }
@@ -1174,7 +1190,7 @@
       "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/button-group.tsx",
+          "path": "packages/m3/src/components/m3/button-group.tsx",
           "type": "registry:ui",
           "target": "@components/m3/button-group.tsx"
         }
@@ -1193,7 +1209,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/segmented-button.tsx",
+          "path": "packages/m3/src/components/m3/segmented-button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/segmented-button.tsx"
         }
@@ -1212,7 +1228,7 @@
       "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/split-button.tsx",
+          "path": "packages/m3/src/components/m3/split-button.tsx",
           "type": "registry:ui",
           "target": "@components/m3/split-button.tsx"
         }
@@ -1231,7 +1247,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/checkbox.tsx",
+          "path": "packages/m3/src/components/m3/checkbox.tsx",
           "type": "registry:ui",
           "target": "@components/m3/checkbox.tsx"
         }
@@ -1246,7 +1262,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/radio-group.tsx",
+          "path": "packages/m3/src/components/m3/radio-group.tsx",
           "type": "registry:ui",
           "target": "@components/m3/radio-group.tsx"
         }
@@ -1265,7 +1281,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/switch.tsx",
+          "path": "packages/m3/src/components/m3/switch.tsx",
           "type": "registry:ui",
           "target": "@components/m3/switch.tsx"
         }
@@ -1280,7 +1296,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/slider.tsx",
+          "path": "packages/m3/src/components/m3/slider.tsx",
           "type": "registry:ui",
           "target": "@components/m3/slider.tsx"
         }
@@ -1299,7 +1315,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/chip.tsx",
+          "path": "packages/m3/src/components/m3/chip.tsx",
           "type": "registry:ui",
           "target": "@components/m3/chip.tsx"
         }
@@ -1314,7 +1330,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/text-field.tsx",
+          "path": "packages/m3/src/components/m3/text-field.tsx",
           "type": "registry:ui",
           "target": "@components/m3/text-field.tsx"
         }
@@ -1329,7 +1345,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/search.tsx",
+          "path": "packages/m3/src/components/m3/search.tsx",
           "type": "registry:ui",
           "target": "@components/m3/search.tsx"
         }
@@ -1348,7 +1364,7 @@
       ],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/code-block.tsx",
+          "path": "packages/m3/src/components/m3/code-block.tsx",
           "type": "registry:ui",
           "target": "@components/m3/code-block.tsx"
         }
@@ -1362,7 +1378,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/card.tsx",
+          "path": "packages/m3/src/components/m3/card.tsx",
           "type": "registry:ui",
           "target": "@components/m3/card.tsx"
         }
@@ -1376,7 +1392,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/list.tsx",
+          "path": "packages/m3/src/components/m3/list.tsx",
           "type": "registry:ui",
           "target": "@components/m3/list.tsx"
         }
@@ -1391,7 +1407,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/divider.tsx",
+          "path": "packages/m3/src/components/m3/divider.tsx",
           "type": "registry:ui",
           "target": "@components/m3/divider.tsx"
         }
@@ -1405,7 +1421,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/scroll-area.tsx",
+          "path": "packages/m3/src/components/m3/scroll-area.tsx",
           "type": "registry:ui",
           "target": "@components/m3/scroll-area.tsx"
         }
@@ -1420,7 +1436,7 @@
       "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/dialog.tsx",
+          "path": "packages/m3/src/components/m3/dialog.tsx",
           "type": "registry:ui",
           "target": "@components/m3/dialog.tsx"
         }
@@ -1435,7 +1451,7 @@
       "registryDependencies": ["bieniucieniu/solidx/m3-scroll-area", "bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/bottom-sheet.tsx",
+          "path": "packages/m3/src/components/m3/bottom-sheet.tsx",
           "type": "registry:ui",
           "target": "@components/m3/bottom-sheet.tsx"
         }
@@ -1454,7 +1470,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/side-sheet.tsx",
+          "path": "packages/m3/src/components/m3/side-sheet.tsx",
           "type": "registry:ui",
           "target": "@components/m3/side-sheet.tsx"
         }
@@ -1473,7 +1489,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/menu.tsx",
+          "path": "packages/m3/src/components/m3/menu.tsx",
           "type": "registry:ui",
           "target": "@components/m3/menu.tsx"
         }
@@ -1488,7 +1504,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/tooltip.tsx",
+          "path": "packages/m3/src/components/m3/tooltip.tsx",
           "type": "registry:ui",
           "target": "@components/m3/tooltip.tsx"
         }
@@ -1507,7 +1523,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/snackbar.tsx",
+          "path": "packages/m3/src/components/m3/snackbar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/snackbar.tsx"
         }
@@ -1521,7 +1537,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/badge.tsx",
+          "path": "packages/m3/src/components/m3/badge.tsx",
           "type": "registry:ui",
           "target": "@components/m3/badge.tsx"
         }
@@ -1536,7 +1552,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/progress.tsx",
+          "path": "packages/m3/src/components/m3/progress.tsx",
           "type": "registry:ui",
           "target": "@components/m3/progress.tsx"
         }
@@ -1550,7 +1566,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/loading-indicator.tsx",
+          "path": "packages/m3/src/components/m3/loading-indicator.tsx",
           "type": "registry:ui",
           "target": "@components/m3/loading-indicator.tsx"
         }
@@ -1564,7 +1580,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/app-bar.tsx",
+          "path": "packages/m3/src/components/m3/app-bar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/app-bar.tsx"
         }
@@ -1578,7 +1594,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/toolbar.tsx",
+          "path": "packages/m3/src/components/m3/toolbar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/toolbar.tsx"
         }
@@ -1593,7 +1609,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/tabs.tsx",
+          "path": "packages/m3/src/components/m3/tabs.tsx",
           "type": "registry:ui",
           "target": "@components/m3/tabs.tsx"
         }
@@ -1607,7 +1623,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/navigation-bar.tsx",
+          "path": "packages/m3/src/components/m3/navigation-bar.tsx",
           "type": "registry:ui",
           "target": "@components/m3/navigation-bar.tsx"
         }
@@ -1621,7 +1637,7 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/navigation-rail.tsx",
+          "path": "packages/m3/src/components/m3/navigation-rail.tsx",
           "type": "registry:ui",
           "target": "@components/m3/navigation-rail.tsx"
         }
@@ -1636,12 +1652,16 @@
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
-          "path": "packages/kit/src/components/m3/navigation-drawer.tsx",
+          "path": "packages/m3/src/components/m3/navigation-drawer.tsx",
           "type": "registry:ui",
           "target": "@components/m3/navigation-drawer.tsx"
         }
       ]
     }
   ],
-  "include": ["packages/kit/registry.json"]
+  "include": [
+    "packages/motion/registry.json",
+    "packages/tiptap/registry.json",
+    "packages/xyflow/registry.json"
+  ]
 }

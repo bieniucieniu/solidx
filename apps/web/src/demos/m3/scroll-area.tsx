@@ -1,4 +1,5 @@
-import { List, ListItem, ListItemContent, ListItemHeadline, ScrollArea } from "@solidx/kit/m3";
+import { List, ListItem, ListItemContent, ListItemHeadline } from "@/components/m3/list";
+import { ScrollArea } from "@/components/m3/scroll-area";
 import { For } from "solid-js";
 
 const items = Array.from({ length: 20 }, (_, i) => `Item ${i + 1}`);

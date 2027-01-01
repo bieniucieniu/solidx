@@ -2,16 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { CodeBlockDemo } from "~/demos/ui/code-block";
 import source from "~/demos/ui/code-block.tsx?raw";
 
-const snippet = `import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockLine,
-  CodeBlockTitle,
-  createHighlightedCode,
-} from "@solidx/kit/ui";
+const snippet = `import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockLine, CodeBlockTitle, createHighlightedCode } from "@/components/ui/code-block";
 import { For } from "solid-js";
 
 // CodeBlock variant: "default" | "destructive"   size: "default" | "sm"

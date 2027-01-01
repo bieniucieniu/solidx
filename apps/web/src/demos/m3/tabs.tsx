@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@solidx/kit/m3";
+import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@/components/m3/tabs";
 import { DemoRow, DemoStack, HomeIcon, MailIcon, PersonIcon } from "./shared";
 
 export function TabsDemo() {

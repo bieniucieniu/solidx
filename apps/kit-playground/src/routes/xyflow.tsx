@@ -1,5 +1,5 @@
-import { Flow, Position, createFlow } from "@solidx/kit/xyflow";
-import { Background, Controls } from "@solidx/kit/xyflow/panels";
+import { Flow, Position, createFlow } from "@/components/xyflow";
+import { Background, Controls } from "@/components/xyflow/panels";
 
 export default function XyflowPage() {
   const flow = createFlow(() => ({

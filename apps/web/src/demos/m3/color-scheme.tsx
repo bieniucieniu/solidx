@@ -1,4 +1,5 @@
-import { applyScheme, Button, type SchemeVariant } from "@solidx/kit/m3";
+import { Button } from "@/components/m3/button";
+import { applyScheme, type SchemeVariant } from "@/lib/m3-scheme";
 import { createEffect, createSignal, For, onSettled } from "solid-js";
 import { ButtonDemo } from "./button";
 import { DemoRow, DemoStack } from "./shared";

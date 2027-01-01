@@ -2,15 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { ItemDemo } from "~/demos/ui/item";
 import source from "~/demos/ui/item.tsx?raw";
 
-const snippet = `import {
-  Button,
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@solidx/kit/ui";
+const snippet = `import { Button } from "@/components/ui/button";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 
 // variant: "default" | "outline" | "muted"   size: "default" | "sm" | "xs"
 // ItemMedia variant: "default" | "icon" | "image"

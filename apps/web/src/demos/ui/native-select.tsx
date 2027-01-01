@@ -1,4 +1,4 @@
-import { NativeSelect } from "@solidx/kit/ui";
+import { NativeSelect } from "@/components/ui/native-select";
 import { createSignal, For } from "solid-js";
 import { VariantRow } from "~/components/preview";
 

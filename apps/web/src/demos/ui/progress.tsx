@@ -4,7 +4,7 @@ import {
   ProgressLabel,
   ProgressTrack,
   ProgressValue,
-} from "@solidx/kit/ui";
+} from "@/components/ui/progress";
 
 export function ProgressDemo() {
   return (

@@ -2,7 +2,8 @@ import { DocsPage } from "~/components/preview";
 import { DialogDemo } from "~/demos/m3/dialog";
 import source from "~/demos/m3/dialog.tsx?raw";
 
-const snippet = `import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, DialogHeadline, DialogOverlay, DialogTrigger, buttonVariants } from "@solidx/kit/m3";
+const snippet = `import { buttonVariants } from "@/components/m3/button";
+import { Dialog, DialogActions, DialogClose, DialogContent, DialogDescription, DialogHeadline, DialogOverlay, DialogTrigger } from "@/components/m3/dialog";
 
 <Dialog>
   <DialogTrigger class={buttonVariants()}>Delete</DialogTrigger>

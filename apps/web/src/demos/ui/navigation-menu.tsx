@@ -6,7 +6,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@solidx/kit/ui";
+} from "@/components/ui/navigation-menu";
 import { For } from "solid-js";
 
 const gettingStarted = [
@@ -25,8 +25,8 @@ const components = [
 ];
 
 const packages = [
-  { title: "@solidx/kit/ui", href: "/ui", description: "shadcn-style components on ui-sdk." },
-  { title: "@solidx/kit/tiptap", href: "/", description: "Tiptap editor bindings for Solid." },
+  { title: "@/components/ui", href: "/ui", description: "shadcn-style components on ui-sdk." },
+  { title: "@/components/tiptap", href: "/", description: "Tiptap editor bindings for Solid." },
 ];
 
 export function NavigationMenuDemo() {

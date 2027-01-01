@@ -1,4 +1,4 @@
-import { Label } from "@solidx/kit/ui";
+import { Label } from "@/components/ui/label";
 
 export function LabelDemo() {
   return (

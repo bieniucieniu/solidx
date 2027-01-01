@@ -2,7 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { LoadingIndicatorDemo } from "~/demos/m3/loading-indicator";
 import source from "~/demos/m3/loading-indicator.tsx?raw";
 
-const snippet = `import { LoadingIndicator } from "@solidx/kit/m3";
+const snippet = `import { LoadingIndicator } from "@/components/m3/loading-indicator";
 
 <LoadingIndicator aria-label="Loading" />
 <LoadingIndicator contained aria-label="Loading" />`;

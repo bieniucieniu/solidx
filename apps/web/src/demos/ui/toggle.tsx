@@ -1,4 +1,4 @@
-import { Toggle, type ToggleSize, type ToggleVariant } from "@solidx/kit/ui";
+import { Toggle, type ToggleSize, type ToggleVariant } from "@/components/ui/toggle";
 import { createSignal, For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 

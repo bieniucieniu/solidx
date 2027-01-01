@@ -1,13 +1,13 @@
 import CircleAlert from "@lucide/solid/icons/circle-exclamation-point";
+import { Button } from "@/components/ui/button";
 import {
-  Button,
   Item,
   ItemActions,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@solidx/kit/ui";
+} from "@/components/ui/item";
 import { For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 

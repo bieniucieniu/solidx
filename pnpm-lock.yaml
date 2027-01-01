@@ -206,9 +206,24 @@ importers:
       '@solidjs/web':
         specifier: ^2.0.3
         version: 2.0.6(solid-js@2.0.6)
-      '@solidx/kit':
+      '@solidx/form-formisch':
         specifier: workspace:*
-        version: link:../../packages/kit
+        version: link:../../packages/form-formisch
+      '@solidx/m3':
+        specifier: workspace:*
+        version: link:../../packages/m3
+      '@solidx/motion':
+        specifier: workspace:*
+        version: link:../../packages/motion
+      '@solidx/tiptap':
+        specifier: workspace:*
+        version: link:../../packages/tiptap
+      '@solidx/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@solidx/xyflow':
+        specifier: workspace:*
+        version: link:../../packages/xyflow
       '@tiptap/core':
         specifier: ^3.35.0
         version: 3.35.3(@tiptap/pm@3.35.3)
@@ -276,9 +291,24 @@ importers:
       '@solidjs/web':
         specifier: ^2.0.3
         version: 2.0.6(solid-js@2.0.6)
-      '@solidx/kit':
+      '@solidx/form-formisch':
         specifier: workspace:*
-        version: link:../../packages/kit
+        version: link:../../packages/form-formisch
+      '@solidx/m3':
+        specifier: workspace:*
+        version: link:../../packages/m3
+      '@solidx/motion':
+        specifier: workspace:*
+        version: link:../../packages/motion
+      '@solidx/tiptap':
+        specifier: workspace:*
+        version: link:../../packages/tiptap
+      '@solidx/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@solidx/xyflow':
+        specifier: workspace:*
+        version: link:../../packages/xyflow
       '@tiptap/core':
         specifier: ^3.35.0
         version: 3.35.3(@tiptap/pm@3.35.3)
@@ -335,14 +365,54 @@ importers:
         specifier: 'catalog:'
         version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
 
-  packages/kit:
+  packages/form-formisch:
     dependencies:
-      '@lucide/solid':
-        specifier: 1.96.0
-        version: 1.96.0(solid-js@2.0.6)
-      '@material/material-color-utilities':
-        specifier: ^0.4.0
-        version: 0.4.0
+      '@solidx/lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@solidx/ui':
+        specifier: workspace:*
+        version: link:../ui
+    devDependencies:
+      '@formisch/solid':
+        specifier: ^1.3.0
+        version: 1.3.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(typescript@7.1.2)(valibot@1.6.0(typescript@7.1.2))
+      '@solidjs/testing-library':
+        specifier: 1.0.0-rc.2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(solid-js@2.0.6)
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.6(solid-js@2.0.6)
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(playwright@1.66.1)(vitest@5.1.0)
+      playwright:
+        specifier: ^1.65.1
+        version: 1.66.1
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.6
+      typescript:
+        specifier: ^7.0.2
+        version: 7.1.2
+      valibot:
+        specifier: ^1.6.0
+        version: 1.6.0(typescript@7.1.2)
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0)(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))
+
+  packages/lib:
+    dependencies:
       '@shikijs/core':
         specifier: ^4.6.0
         version: 4.8.3
@@ -355,21 +425,46 @@ importers:
       '@shikijs/themes':
         specifier: ^4.6.0
         version: 4.8.3
+      cn:
+        specifier: ^0.5.2
+        version: 0.5.2
+    devDependencies:
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(solid-js@2.0.6)
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.6(solid-js@2.0.6)
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.6
+      typescript:
+        specifier: ^7.0.2
+        version: 7.1.2
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
+
+  packages/m3:
+    dependencies:
+      '@lucide/solid':
+        specifier: 1.96.0
+        version: 1.96.0(solid-js@2.0.6)
+      '@material/material-color-utilities':
+        specifier: ^0.4.0
+        version: 0.4.0
+      '@solidx/lib':
+        specifier: workspace:*
+        version: link:../lib
       '@ui-sdk/core':
         specifier: 0.1.0-beta.13
         version: 0.1.0-beta.13
       '@ui-sdk/solid':
         specifier: 0.1.0-beta.13
         version: 0.1.0-beta.13(@solidjs/web@2.0.6(solid-js@2.0.6))(@ui-sdk/core@0.1.0-beta.13)(solid-js@2.0.6)
-      '@xyflow/system':
-        specifier: 1.0.0
-        version: 1.0.0
-      cn:
-        specifier: ^0.5.2
-        version: 0.5.2
-      fast-equals:
-        specifier: ^6.4.0
-        version: 6.4.4
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.5.0
@@ -377,9 +472,82 @@ importers:
         specifier: npm:@voidzero-dev/vite-plus-core@8.3.8000
         version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
     devDependencies:
-      '@formisch/solid':
-        specifier: ^1.3.0
-        version: 1.3.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(typescript@7.1.2)(valibot@1.6.0(typescript@7.1.2))
+      '@solidjs/testing-library':
+        specifier: 1.0.0-rc.2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(solid-js@2.0.6)
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.6(solid-js@2.0.6)
+      '@types/node':
+        specifier: ^26.6.10
+        version: 26.6.12
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(playwright@1.66.1)(vitest@5.1.0)
+      playwright:
+        specifier: ^1.65.1
+        version: 1.66.1
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.6
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.0.2
+        version: 7.1.2
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0)(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))
+
+  packages/motion:
+    devDependencies:
+      '@solidjs/testing-library':
+        specifier: 1.0.0-rc.2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(solid-js@2.0.6)
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.6(solid-js@2.0.6)
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(playwright@1.66.1)(vitest@5.1.0)
+      motion:
+        specifier: ^14.14.0
+        version: 14.14.0
+      playwright:
+        specifier: ^1.65.1
+        version: 1.66.1
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.6
+      typescript:
+        specifier: ^7.0.2
+        version: 7.1.2
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0)(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))
+
+  packages/tiptap:
+    dependencies:
+      fast-equals:
+        specifier: ^6.4.0
+        version: 6.4.4
+    devDependencies:
       '@solidjs/testing-library':
         specifier: 1.0.0-rc.2
         version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -404,15 +572,58 @@ importers:
       '@tiptap/starter-kit':
         specifier: ^3.35.0
         version: 3.35.3
-      '@types/node':
-        specifier: ^26.6.10
-        version: 26.6.12
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(playwright@1.66.1)(vitest@5.1.0)
-      motion:
-        specifier: ^14.14.0
-        version: 14.14.0
+      playwright:
+        specifier: ^1.65.1
+        version: 1.66.1
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.6
+      typescript:
+        specifier: ^7.0.2
+        version: 7.1.2
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0)(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))
+
+  packages/ui:
+    dependencies:
+      '@lucide/solid':
+        specifier: 1.96.0
+        version: 1.96.0(solid-js@2.0.6)
+      '@solidx/lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.13
+        version: 0.1.0-beta.13
+      '@ui-sdk/solid':
+        specifier: 0.1.0-beta.13
+        version: 0.1.0-beta.13(@solidjs/web@2.0.6(solid-js@2.0.6))(@ui-sdk/core@0.1.0-beta.13)(solid-js@2.0.6)
+      tw-animate-css:
+        specifier: ^1.4.0
+        version: 1.5.0
+    devDependencies:
+      '@solidjs/testing-library':
+        specifier: 1.0.0-rc.2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(solid-js@2.0.6)
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.6(solid-js@2.0.6)
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(playwright@1.66.1)(vitest@5.1.0)
       playwright:
         specifier: ^1.65.1
         version: 1.66.1
@@ -425,9 +636,49 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.1.2
-      valibot:
-        specifier: ^1.6.0
-        version: 1.6.0(typescript@7.1.2)
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/browser-preview@5.1.0)(@vitest/ui@5.1.0)(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))
+
+  packages/xyflow:
+    dependencies:
+      '@lucide/solid':
+        specifier: 1.96.0
+        version: 1.96.0(solid-js@2.0.6)
+      '@xyflow/system':
+        specifier: 1.0.0
+        version: 1.0.0
+    devDependencies:
+      '@solidjs/testing-library':
+        specifier: 1.0.0-rc.2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.21)(@solidjs/web@2.0.6(solid-js@2.0.6))(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(solid-js@2.0.6)
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.6(solid-js@2.0.6)
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.0(@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2))(playwright@1.66.1)(vitest@5.1.0)
+      playwright:
+        specifier: ^1.65.1
+        version: 1.66.1
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.6
+      typescript:
+        specifier: ^7.0.2
+        version: 7.1.2
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)'
       vite-plus:
         specifier: 'catalog:'
         version: 1.7.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.0)(@vitest/ui@5.1.0)(jiti@2.7.0)(playwright@1.66.1)(typescript@7.1.2)

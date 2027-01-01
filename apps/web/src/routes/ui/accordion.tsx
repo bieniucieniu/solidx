@@ -2,13 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { AccordionDemo } from "~/demos/ui/accordion";
 import source from "~/demos/ui/accordion.tsx?raw";
 
-const snippet = `import {
-  Accordion,
-  AccordionContent,
-  AccordionHeader,
-  AccordionItem,
-  AccordionTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { Accordion, AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 // The value is an array of open items. Pass \`multiple\` to open several at once.
 <Accordion defaultValue={["one"]}>

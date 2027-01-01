@@ -1,8 +1,6 @@
+import { Checkbox, CheckboxControl, CheckboxIndicator } from "@/components/m3/checkbox";
+import { Divider } from "@/components/m3/divider";
 import {
-  Checkbox,
-  CheckboxControl,
-  CheckboxIndicator,
-  Divider,
   List,
   ListItem,
   ListItemContent,
@@ -11,7 +9,7 @@ import {
   ListItemOverline,
   ListItemSupportingText,
   ListItemTrailing,
-} from "@solidx/kit/m3";
+} from "@/components/m3/list";
 import { HomeIcon, MailIcon, PersonIcon, StarIcon } from "./shared";
 
 export function ListDemo() {

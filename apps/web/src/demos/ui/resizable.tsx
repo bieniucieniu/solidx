@@ -1,4 +1,4 @@
-import { Resizable, ResizableHandle, ResizablePanel } from "@solidx/kit/ui";
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
 
 export function ResizableDemo() {
   return (

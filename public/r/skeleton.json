@@ -6,7 +6,7 @@
   "registryDependencies": ["bieniucieniu/solidx/utils"],
   "files": [
     {
-      "path": "packages/kit/src/components/ui/skeleton.tsx",
+      "path": "packages/ui/src/components/ui/skeleton.tsx",
       "content": "import type { JSX } from \"@solidjs/web\";\nimport { omit } from \"solid-js\";\nimport { cn } from \"@/lib/utils\";\n\ntype SkeletonProps = JSX.HTMLAttributes<HTMLDivElement> & {\n  /** Show the placeholder. When false, the children render as they are. Defaults to true. */\n  visible?: boolean;\n  /** Pulse while visible. Defaults to true. */\n  animate?: boolean;\n};\n\n/** A placeholder block. ui-sdk has no skeleton part, so this is a plain element. */\nexport function Skeleton(props: SkeletonProps) {\n  const rest = omit(props, \"visible\", \"animate\");\n  return (\n    <div\n      data-slot=\"skeleton\"\n      data-visible={(props.visible ?? true) ? \"\" : undefined}\n      data-animate={(props.animate ?? true) ? \"\" : undefined}\n      aria-busy={(props.visible ?? true) ? \"true\" : undefined}\n      {...rest}\n      class={cn(\n        \"block rounded-md data-visible:bg-muted data-visible:text-transparent data-visible:data-animate:animate-pulse data-visible:[&>*]:invisible\",\n        props.class,\n      )}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/skeleton.tsx"

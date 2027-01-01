@@ -1,12 +1,6 @@
 import MenuIcon from "@lucide/solid/icons/menu";
-import {
-  buttonVariants,
-  Sheet,
-  SheetContent,
-  SheetOverlay,
-  SheetTitle,
-  SheetTrigger,
-} from "@solidx/kit/ui";
+import { buttonVariants } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetOverlay, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useLocation } from "@solidjs/router";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For } from "solid-js";

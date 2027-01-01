@@ -1,4 +1,4 @@
-import { LoadingIndicator } from "@solidx/kit/m3";
+import { LoadingIndicator } from "@/components/m3/loading-indicator";
 import { DemoRow } from "./shared";
 
 export function LoadingIndicatorDemo() {

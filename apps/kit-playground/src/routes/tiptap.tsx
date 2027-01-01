@@ -1,4 +1,4 @@
-import { Tiptap, TiptapContent, useEditor, useTiptapState } from "@solidx/kit/tiptap";
+import { Tiptap, TiptapContent, useEditor, useTiptapState } from "@/components/tiptap";
 import StarterKit from "@tiptap/starter-kit";
 
 function WordCount() {

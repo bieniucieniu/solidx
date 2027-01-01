@@ -1,13 +1,11 @@
+import { type ButtonSize } from "@/components/m3/button";
+import { Menu, MenuContent, MenuItem } from "@/components/m3/menu";
 import {
-  type ButtonSize,
-  Menu,
-  MenuContent,
-  MenuItem,
   SplitButton,
   SplitButtonAction,
   SplitButtonTrigger,
   type SplitButtonVariant,
-} from "@solidx/kit/m3";
+} from "@/components/m3/split-button";
 import { For } from "solid-js";
 import { DemoRow, DemoStack, SendIcon } from "./shared";
 

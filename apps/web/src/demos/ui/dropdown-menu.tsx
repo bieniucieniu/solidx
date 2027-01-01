@@ -1,11 +1,11 @@
+import { buttonVariants } from "@/components/ui/button";
 import {
-  buttonVariants,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/dropdown-menu";
 import { createSignal } from "solid-js";
 
 export function DropdownMenuDemo() {

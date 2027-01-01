@@ -2,13 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { NavigationMenuDemo } from "~/demos/ui/navigation-menu";
 import source from "~/demos/ui/navigation-menu.tsx?raw";
 
-const snippet = `import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
 <NavigationMenu>
   <NavigationMenuItem>
@@ -34,8 +28,8 @@ const snippet = `import {
   <NavigationMenuItem>
     <NavigationMenuTrigger>Packages</NavigationMenuTrigger>
     <NavigationMenuContent class="w-72">
-      <NavigationMenuLink href="/ui">@solidx/kit/ui</NavigationMenuLink>
-      <NavigationMenuLink href="/">@solidx/kit/tiptap</NavigationMenuLink>
+      <NavigationMenuLink href="/ui">@/components/ui</NavigationMenuLink>
+      <NavigationMenuLink href="/">@/components/tiptap</NavigationMenuLink>
     </NavigationMenuContent>
   </NavigationMenuItem>
   {/* A Trigger with href outside an Item is a plain link. */}

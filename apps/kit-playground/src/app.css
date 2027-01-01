@@ -1,8 +1,14 @@
 /* The ui theme declares `@layer ui-sdk;` first and imports Tailwind. */
-@import "@solidx/kit/ui/theme.css";
-@import "@solidx/kit/m3/tokens.css";
-@import "@solidx/kit/xyflow/style.css";
-@source "../../../packages/kit/src";
+@import "@/components/ui/theme.css";
+@import "@/components/m3/tokens.css";
+@import "@/components/xyflow/style.css";
+@source "../../../packages/form-formisch/src";
+@source "../../../packages/lib/src";
+@source "../../../packages/m3/src";
+@source "../../../packages/motion/src";
+@source "../../../packages/tiptap/src";
+@source "../../../packages/ui/src";
+@source "../../../packages/xyflow/src";
 @source ".";
 
 .ProseMirror {

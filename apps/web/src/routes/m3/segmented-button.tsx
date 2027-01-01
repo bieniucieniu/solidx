@@ -2,7 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { SegmentedButtonDemo } from "~/demos/m3/segmented-button";
 import source from "~/demos/m3/segmented-button.tsx?raw";
 
-const snippet = `import { SegmentedButton, SegmentedButtonIcon, SegmentedButtonItem } from "@solidx/kit/m3";
+const snippet = `import { SegmentedButton, SegmentedButtonIcon, SegmentedButtonItem } from "@/components/m3/segmented-button";
 
 // The value is the array of selected segments. Pass \`multiple\` to select several.
 <SegmentedButton value={size()} onValueChange={(next) => setSize(next)}>

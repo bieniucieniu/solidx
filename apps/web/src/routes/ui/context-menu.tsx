@@ -2,13 +2,7 @@ import { DocsPage } from "~/components/preview";
 import { ContextMenuDemo } from "~/demos/ui/context-menu";
 import source from "~/demos/ui/context-menu.tsx?raw";
 
-const snippet = `import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from "@solidx/kit/ui";
+const snippet = `import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@/components/ui/context-menu";
 
 <ContextMenu>
   <ContextMenuTrigger>Right click</ContextMenuTrigger>

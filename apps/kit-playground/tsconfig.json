@@ -14,7 +14,19 @@
     "noEmit": true,
     "isolatedModules": true,
     "paths": {
-      "@/*": ["../../packages/kit/src/*"]
+      "@/components/ui/form": [
+        "../../packages/form-formisch/src/components/form-formisch/index.ts"
+      ],
+      "@/components/ui/form/*": ["../../packages/form-formisch/src/components/form-formisch/*"],
+      "@/*": [
+        "../../packages/lib/src/*",
+        "../../packages/ui/src/*",
+        "../../packages/m3/src/*",
+        "../../packages/form-formisch/src/*",
+        "../../packages/motion/src/*",
+        "../../packages/xyflow/src/*",
+        "../../packages/tiptap/src/*"
+      ]
     }
   },
   "include": ["src", "file-routes.d.ts"]

@@ -1,12 +1,12 @@
+import { buttonVariants } from "@/components/ui/button";
 import {
-  buttonVariants,
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "@solidx/kit/ui";
+} from "@/components/ui/popover";
 
 export function PopoverDemo() {
   return (

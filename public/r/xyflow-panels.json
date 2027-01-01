@@ -7,19 +7,19 @@
   "registryDependencies": ["bieniucieniu/solidx/xyflow"],
   "files": [
     {
-      "path": "packages/kit/src/components/xyflow/panels.ts",
+      "path": "packages/xyflow/src/components/xyflow/panels.ts",
       "content": "export { Background } from \"./components/Background\";\nexport { Controls } from \"./components/Controls\";\n",
       "type": "registry:component",
       "target": "@components/xyflow/panels.ts"
     },
     {
-      "path": "packages/kit/src/components/xyflow/components/Background.tsx",
+      "path": "packages/xyflow/src/components/xyflow/components/Background.tsx",
       "content": "import { useFlow } from \"../context\";\n\nexport function Background() {\n  const flow = useFlow();\n  const gap = () => 20 * (flow.transform[2] || 1);\n  const patternId = \"xy-flow-background\";\n\n  return (\n    <svg class=\"xy-flow__background xy-flow__container\" data-testid=\"rf__background\">\n      <pattern\n        id={patternId}\n        x={flow.transform[0] % gap()}\n        y={flow.transform[1] % gap()}\n        width={gap()}\n        height={gap()}\n        patternUnits=\"userSpaceOnUse\"\n      >\n        <circle cx=\"1\" cy=\"1\" r={flow.transform[2]} class=\"xy-flow__background-pattern dots\" />\n      </pattern>\n      <rect width=\"100%\" height=\"100%\" fill={`url(#${patternId})`} />\n    </svg>\n  );\n}\n",
       "type": "registry:component",
       "target": "@components/xyflow/components/Background.tsx"
     },
     {
-      "path": "packages/kit/src/components/xyflow/components/Controls.tsx",
+      "path": "packages/xyflow/src/components/xyflow/components/Controls.tsx",
       "content": "import Maximize from \"@lucide/solid/icons/maximize\";\nimport Minus from \"@lucide/solid/icons/minus\";\nimport Plus from \"@lucide/solid/icons/plus\";\nimport { useFlow } from \"../context\";\n\nexport function Controls() {\n  const flow = useFlow();\n\n  return (\n    <div\n      class=\"xy-flow__panel bottom left xy-flow__controls\"\n      data-testid=\"rf__controls\"\n      role=\"group\"\n      aria-label=\"Flow controls\"\n    >\n      <button\n        type=\"button\"\n        class=\"xy-flow__controls-button xy-flow__controls-zoomin\"\n        aria-label=\"zoom in\"\n        disabled={flow.transform[2] >= flow.maxZoom}\n        onClick={() => void flow.zoomIn()}\n      >\n        <Plus />\n      </button>\n      <button\n        type=\"button\"\n        class=\"xy-flow__controls-button xy-flow__controls-zoomout\"\n        aria-label=\"zoom out\"\n        disabled={flow.transform[2] <= flow.minZoom}\n        onClick={() => void flow.zoomOut()}\n      >\n        <Minus />\n      </button>\n      <button\n        type=\"button\"\n        class=\"xy-flow__controls-button xy-flow__controls-fitview\"\n        aria-label=\"fit view\"\n        onClick={() => void flow.fitView()}\n      >\n        <Maximize />\n      </button>\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": "@components/xyflow/components/Controls.tsx"

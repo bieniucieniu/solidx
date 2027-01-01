@@ -1,4 +1,4 @@
-import { cn } from "@solidx/kit/m3";
+import { cn } from "@/lib/utils";
 import { type JSX } from "@solidjs/web";
 
 /** Demo helpers. */
