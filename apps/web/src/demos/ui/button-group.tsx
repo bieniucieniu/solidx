@@ -1,3 +1,5 @@
+import Minus from "@lucide/solid/icons/minus";
+import Plus from "@lucide/solid/icons/plus";
 import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@solidx/kit/ui";
 import { VariantRow, VariantStack } from "~/components/preview";
 
@@ -21,9 +23,13 @@ export function ButtonGroupDemo() {
       <VariantRow label="With text and separator">
         <ButtonGroup>
           <ButtonGroupText>Zoom</ButtonGroupText>
-          <Button variant="secondary">-</Button>
+          <Button variant="secondary" size="icon" aria-label="Zoom out">
+            <Minus />
+          </Button>
           <ButtonGroupSeparator />
-          <Button variant="secondary">+</Button>
+          <Button variant="secondary" size="icon" aria-label="Zoom in">
+            <Plus />
+          </Button>
         </ButtonGroup>
       </VariantRow>
     </VariantStack>

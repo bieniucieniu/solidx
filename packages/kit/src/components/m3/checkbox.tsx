@@ -1,10 +1,12 @@
+import Check from "@lucide/solid/icons/check";
+import Minus from "@lucide/solid/icons/minus";
 import type { JSX } from "@solidjs/web";
 import {
   Checkbox as CheckboxPrimitive,
   CheckboxIndicator as CheckboxIndicatorPrimitive,
 } from "@ui-sdk/solid/checkbox";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 // ui-sdk's Checkbox is the box itself. `Checkbox` here is the `<label>` that lays out the box
 // and its text; put `checked` / `onCheckedChange` on `CheckboxControl`.
@@ -30,7 +32,7 @@ export function CheckboxControl(props: ComponentProps<typeof CheckboxPrimitive>)
   return (
     <CheckboxPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "group/checkbox-control relative m-2.75 flex size-4.5 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border-2 border-on-surface-variant text-on-primary state-layer outline-none motion-fast [--state-layer-color:var(--md-sys-color-on-surface)] [--state-layer-inset:-13px] [--state-layer-radius:9999px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-secondary focus-visible:before:opacity-10 data-checked:border-primary data-checked:bg-primary data-checked:[--state-layer-color:var(--md-sys-color-primary)] data-indeterminate:border-primary data-indeterminate:bg-primary aria-invalid:border-error aria-invalid:[--state-layer-color:var(--md-sys-color-error)] aria-invalid:data-checked:bg-error aria-invalid:data-checked:text-on-error data-disabled:border-on-surface/38 data-disabled:data-checked:border-transparent data-disabled:data-checked:bg-on-surface/38 data-disabled:data-checked:text-surface",
         props.class,
       )}
@@ -44,22 +46,16 @@ export function CheckboxIndicator(props: ComponentProps<typeof CheckboxIndicator
   return (
     <CheckboxIndicatorPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "grid place-content-center text-current transition-[scale] duration-150 data-starting-style:scale-50 [&>svg]:size-4.5",
         props.class,
       )}
     >
       {(props.children as JSX.Element) ?? (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            class="group-data-indeterminate/checkbox-control:hidden"
-            d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"
-          />
-          <path
-            class="hidden group-data-indeterminate/checkbox-control:block"
-            d="M19 13H5v-2h14z"
-          />
-        </svg>
+        <>
+          <Check class="group-data-indeterminate/checkbox-control:hidden" />
+          <Minus class="hidden group-data-indeterminate/checkbox-control:block" />
+        </>
       )}
     </CheckboxIndicatorPrimitive>
   );

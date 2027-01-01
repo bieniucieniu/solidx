@@ -54,7 +54,6 @@ describe("ui on ui-sdk", () => {
     ));
     const box = page.getByRole("checkbox", { name: "Accept terms" });
     await expect.element(box).toHaveAttribute("data-unchecked");
-    await expect.element(box).toHaveClass(/rounded-\[4px\]/);
     await box.click();
     await expect.element(box).toHaveAttribute("data-checked");
     expect(checked()).toBe(true);

@@ -6,19 +6,17 @@ import {
   ProgressValue as ProgressValuePrimitive,
 } from "@ui-sdk/solid/progress";
 import { type ComponentProps } from "solid-js";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 export function Progress(props: ComponentProps<typeof ProgressPrimitive>) {
-  return (
-    <ProgressPrimitive {...props} class={partClass("flex w-full flex-col gap-2", props.class)} />
-  );
+  return <ProgressPrimitive {...props} class={pcn("flex w-full flex-col gap-2", props.class)} />;
 }
 
 export function ProgressLabel(props: ComponentProps<typeof ProgressLabelPrimitive>) {
   return (
     <ProgressLabelPrimitive
       {...props}
-      class={partClass("text-xs/relaxed font-medium text-foreground", props.class)}
+      class={pcn("text-xs/relaxed font-medium text-foreground", props.class)}
     />
   );
 }
@@ -27,7 +25,7 @@ export function ProgressValue(props: ComponentProps<typeof ProgressValuePrimitiv
   return (
     <ProgressValuePrimitive
       {...props}
-      class={partClass("text-xs/relaxed text-muted-foreground tabular-nums", props.class)}
+      class={pcn("text-xs/relaxed text-muted-foreground tabular-nums", props.class)}
     />
   );
 }
@@ -36,7 +34,7 @@ export function ProgressTrack(props: ComponentProps<typeof ProgressTrackPrimitiv
   return (
     <ProgressTrackPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "relative flex h-1 w-full items-center overflow-x-hidden rounded-md bg-muted",
         props.class,
       )}
@@ -49,7 +47,7 @@ export function ProgressIndicator(props: ComponentProps<typeof ProgressIndicator
   return (
     <ProgressIndicatorPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "h-full bg-primary transition-all data-indeterminate:w-full data-indeterminate:animate-pulse",
         props.class,
       )}

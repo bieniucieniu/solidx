@@ -1,3 +1,5 @@
+import Check from "@lucide/solid/icons/check";
+import ChevronDown from "@lucide/solid/icons/chevron-down";
 import type { JSX } from "@solidjs/web";
 import {
   Select as SelectPrimitive,
@@ -14,39 +16,9 @@ import {
   SelectValue as SelectValuePrimitive,
 } from "@ui-sdk/solid/select";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass, popupMotion } from "@/lib/utils";
+import { cn, pcn, popupMotion } from "@/lib/utils";
 
 export { createSelectController } from "@ui-sdk/solid/select";
-
-function ChevronDownIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      class="size-3.5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      class="size-3.5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
 
 /** Pick one value (or several with `multiple`) from a list. Items are `SelectItem` children or `items` data. */
 export const Select = SelectPrimitive;
@@ -55,7 +27,7 @@ export function SelectLabel(props: ComponentProps<typeof SelectLabelPrimitive>) 
   return (
     <SelectLabelPrimitive
       {...props}
-      class={partClass("text-xs/relaxed font-medium text-foreground", props.class)}
+      class={pcn("text-xs/relaxed font-medium text-foreground", props.class)}
     />
   );
 }
@@ -65,14 +37,14 @@ export function SelectTrigger(props: ComponentProps<typeof SelectTriggerPrimitiv
   return (
     <SelectTriggerPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "flex h-7 w-fit items-center justify-between gap-1.5 rounded-md border border-input bg-input/20 px-2 py-1.5 text-left text-xs/relaxed whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         props.class,
       )}
     >
       {props.children as JSX.Element}
       <span class="pointer-events-none flex text-muted-foreground" aria-hidden="true">
-        <ChevronDownIcon />
+        <ChevronDown class="size-3.5" />
       </span>
     </SelectTriggerPrimitive>
   );
@@ -82,7 +54,7 @@ export function SelectValue(props: ComponentProps<typeof SelectValuePrimitive>) 
   return (
     <SelectValuePrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "line-clamp-1 flex flex-1 items-center gap-1.5 text-left data-placeholder:text-muted-foreground",
         props.class,
       )}
@@ -95,7 +67,7 @@ export function SelectContent(props: ComponentProps<typeof SelectContentPrimitiv
     <SelectContentPrimitive
       sideOffset={4}
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "relative z-50 max-h-(--available-height) min-w-[max(--spacing(32),var(--anchor-width))] overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none",
           popupMotion,
@@ -111,7 +83,7 @@ export function SelectListbox(props: ComponentProps<typeof SelectListPrimitive>)
   return (
     <SelectListPrimitive
       {...props}
-      class={partClass("max-h-72 scroll-my-1 overflow-y-auto outline-none", props.class)}
+      class={pcn("max-h-72 scroll-my-1 overflow-y-auto outline-none", props.class)}
     />
   );
 }
@@ -121,7 +93,7 @@ export function SelectItem(props: ComponentProps<typeof SelectItemPrimitive>) {
   return (
     <SelectItemPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "relative flex min-h-7 w-full cursor-default items-center gap-2 rounded-md py-1 pr-8 pl-2 text-xs/relaxed outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         props.class,
       )}
@@ -134,7 +106,7 @@ export function SelectItem(props: ComponentProps<typeof SelectItemPrimitive>) {
 
 /** The part of an item's content that is its label, for an item that also has a description. */
 export function SelectItemLabel(props: ComponentProps<typeof SelectItemTextPrimitive>) {
-  return <SelectItemTextPrimitive {...props} class={partClass("text-xs/relaxed", props.class)} />;
+  return <SelectItemTextPrimitive {...props} class={pcn("text-xs/relaxed", props.class)} />;
 }
 
 export function SelectItemDescription(props: JSX.HTMLAttributes<HTMLSpanElement>) {
@@ -151,12 +123,12 @@ export function SelectItemIndicator(props: ComponentProps<typeof SelectItemIndic
   return (
     <SelectItemIndicatorPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "pointer-events-none absolute right-2 flex items-center justify-center",
         props.class,
       )}
     >
-      {(props.children as JSX.Element) ?? <CheckIcon />}
+      {(props.children as JSX.Element) ?? <Check class="size-3.5" />}
     </SelectItemIndicatorPrimitive>
   );
 }
@@ -169,7 +141,7 @@ export function SelectGroupLabel(props: ComponentProps<typeof SelectGroupLabelPr
   return (
     <SelectGroupLabelPrimitive
       {...props}
-      class={partClass("px-2 py-1.5 text-xs text-muted-foreground", props.class)}
+      class={pcn("px-2 py-1.5 text-xs text-muted-foreground", props.class)}
     />
   );
 }
@@ -178,7 +150,7 @@ export function SelectSeparator(props: ComponentProps<typeof SelectSeparatorPrim
   return (
     <SelectSeparatorPrimitive
       {...props}
-      class={partClass("pointer-events-none -mx-1 my-1 h-px bg-border", props.class)}
+      class={pcn("pointer-events-none -mx-1 my-1 h-px bg-border", props.class)}
     />
   );
 }

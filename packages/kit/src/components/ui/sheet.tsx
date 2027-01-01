@@ -1,3 +1,4 @@
+import X from "@lucide/solid/icons/x";
 import type { JSX } from "@solidjs/web";
 import {
   Drawer as DrawerPrimitive,
@@ -10,7 +11,7 @@ import {
 } from "@ui-sdk/solid/drawer";
 import { type ComponentProps, Show, omit } from "solid-js";
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 // A sheet is ui-sdk's Drawer from a side edge: it slides in, and can be swiped away.
 
@@ -27,7 +28,7 @@ export function SheetOverlay(props: ComponentProps<typeof DrawerBackdropPrimitiv
   return (
     <DrawerBackdropPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "fixed inset-0 z-50 bg-black/80 supports-backdrop-filter:backdrop-blur-xs",
         props.class,
       )}
@@ -45,7 +46,7 @@ export function SheetContent(
     <DrawerContentPrimitive
       data-close-button={(props.showCloseButton ?? true) ? "" : undefined}
       {...rest}
-      class={partClass(
+      class={pcn(
         "z-50 flex flex-col gap-4 bg-popover bg-clip-padding p-6 text-xs/relaxed text-popover-foreground shadow-lg outline-none data-[side=bottom]:h-auto data-[side=bottom]:w-full data-[side=bottom]:border-t data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:h-auto data-[side=top]:w-full data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
         props.class,
       )}
@@ -60,18 +61,7 @@ export function SheetContent(
             class: "absolute top-4 right-4",
           })}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
+          <X />
         </DrawerClosePrimitive>
       </Show>
     </DrawerContentPrimitive>
@@ -102,7 +92,7 @@ export function SheetTitle(props: ComponentProps<typeof DrawerTitlePrimitive>) {
   return (
     <DrawerTitlePrimitive
       {...props}
-      class={partClass("text-sm font-medium text-foreground", props.class)}
+      class={pcn("text-sm font-medium text-foreground", props.class)}
     />
   );
 }
@@ -111,7 +101,7 @@ export function SheetDescription(props: ComponentProps<typeof DrawerDescriptionP
   return (
     <DrawerDescriptionPrimitive
       {...props}
-      class={partClass("text-xs/relaxed text-muted-foreground", props.class)}
+      class={pcn("text-xs/relaxed text-muted-foreground", props.class)}
     />
   );
 }
@@ -126,7 +116,7 @@ export function SheetClose(
   return (
     <DrawerClosePrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         () => buttonVariants({ variant: props.variant ?? "outline", size: props.size }),
         props.class,
       )}

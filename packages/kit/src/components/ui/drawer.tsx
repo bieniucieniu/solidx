@@ -11,7 +11,7 @@ import {
 } from "@ui-sdk/solid/drawer";
 import { type ComponentProps, omit } from "solid-js";
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export { DrawerOutlet, createDrawerController } from "@ui-sdk/solid/drawer";
 
@@ -29,7 +29,7 @@ export function DrawerOverlay(props: ComponentProps<typeof DrawerBackdropPrimiti
   return (
     <DrawerBackdropPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "fixed inset-0 z-50 bg-black/80 supports-backdrop-filter:backdrop-blur-xs",
         props.class,
       )}
@@ -58,7 +58,7 @@ export function DrawerContent(
 ) {
   const rest = omit(props, "showHandle");
   return (
-    <DrawerContentPrimitive {...rest} class={partClass(drawerContentClass, props.class)}>
+    <DrawerContentPrimitive {...rest} class={pcn(drawerContentClass, props.class)}>
       {(props.showHandle ?? true) && (
         <DrawerHandlePrimitive class="mx-auto mt-3 hidden h-1.5 w-[100px] shrink-0 rounded-full bg-muted group-data-[side=bottom]/drawer-content:block" />
       )}
@@ -91,7 +91,7 @@ export function DrawerTitle(props: ComponentProps<typeof DrawerTitlePrimitive>) 
   return (
     <DrawerTitlePrimitive
       {...props}
-      class={partClass("text-sm font-medium text-foreground", props.class)}
+      class={pcn("text-sm font-medium text-foreground", props.class)}
     />
   );
 }
@@ -100,7 +100,7 @@ export function DrawerDescription(props: ComponentProps<typeof DrawerDescription
   return (
     <DrawerDescriptionPrimitive
       {...props}
-      class={partClass("text-xs/relaxed text-muted-foreground", props.class)}
+      class={pcn("text-xs/relaxed text-muted-foreground", props.class)}
     />
   );
 }
@@ -115,7 +115,7 @@ export function DrawerClose(
   return (
     <DrawerClosePrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         () => buttonVariants({ variant: props.variant ?? "outline", size: props.size }),
         props.class,
       )}

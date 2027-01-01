@@ -145,16 +145,17 @@ function isOptions(scheme: SchemeOptions | SchemeVars): scheme is SchemeOptions 
   return typeof scheme.seed === "string";
 }
 
+function block(selector: string, vars: SchemeVars) {
+  const lines = Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`);
+  return `${selector} {\n${lines.join("\n")}\n}`;
+}
+
 /** A stylesheet with the light vars on `selectors.light` and the dark vars on `selectors.dark`. */
 export function schemeCssFrom(
   light: SchemeVars,
   dark: SchemeVars,
   selectors: SchemeSelectors = { light: ":root", dark: ".dark" },
 ): string {
-  const block = (selector: string, vars: SchemeVars) => {
-    const lines = Object.entries(vars).map(([name, value]) => `  ${name}: ${value};`);
-    return `${selector} {\n${lines.join("\n")}\n}`;
-  };
   return `${block(selectors.light, light)}\n\n${block(selectors.dark, dark)}\n`;
 }
 

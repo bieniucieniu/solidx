@@ -214,7 +214,12 @@
       "name": "xyflow",
       "title": "XYFlow",
       "description": "Canvas.",
-      "dependencies": ["@xyflow/system@1.0.0", "solid-js@^2.0.3", "@solidjs/web@^2.0.3"],
+      "dependencies": [
+        "@xyflow/system@1.0.0",
+        "@lucide/solid@^1.96.0",
+        "solid-js@^2.0.3",
+        "@solidjs/web@^2.0.3"
+      ],
       "files": [
         {
           "path": "packages/kit/src/components/xyflow/index.ts",
@@ -424,8 +429,8 @@
     {
       "name": "utils",
       "title": "cn",
-      "description": "clsx + tailwind-merge class helper.",
-      "dependencies": ["clsx", "tailwind-merge"],
+      "description": "cn class helper.",
+      "dependencies": ["cn"],
       "files": [
         {
           "path": "packages/kit/src/lib/utils.ts",
@@ -454,7 +459,11 @@
       "name": "dialog",
       "title": "Dialog",
       "description": "Modal dialog. Styled wrapper around @ui-sdk/solid/dialog.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -517,6 +526,7 @@
       "name": "code-block",
       "title": "Code Block",
       "description": "Code block with header, copy button, line numbers, diff and highlighted lines, and Shiki syntax highlighting.",
+      "dependencies": ["@lucide/solid@^1.96.0"],
       "registryDependencies": [
         "bieniucieniu/solidx/button",
         "bieniucieniu/solidx/utils",
@@ -535,7 +545,11 @@
       "name": "checkbox",
       "title": "Checkbox",
       "description": "Checkbox. Styled wrapper around @ui-sdk/solid/checkbox.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -550,7 +564,11 @@
       "name": "accordion",
       "title": "Accordion",
       "description": "Accordion. Styled wrapper around @ui-sdk/solid/accordion.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -637,6 +655,7 @@
       "name": "breadcrumb",
       "title": "Breadcrumb",
       "description": "Breadcrumb. Styled HTML.",
+      "dependencies": ["@lucide/solid@^1.96.0"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -665,7 +684,11 @@
       "name": "calendar",
       "title": "Calendar",
       "description": "Date grid with single, multiple, and range selection. Styled wrapper around @ui-sdk/solid/calendar.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -694,7 +717,11 @@
       "name": "collapsible",
       "title": "Collapsible",
       "description": "Collapsible. Styled wrapper around @ui-sdk/solid/collapsible.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -709,7 +736,11 @@
       "name": "combobox",
       "title": "Combobox",
       "description": "Combobox. Styled wrapper around @ui-sdk/solid/combobox.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -754,7 +785,11 @@
       "name": "menu-parts",
       "title": "Menu parts",
       "description": "Shared menu parts for dropdown-menu, context-menu, and menubar.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -928,7 +963,11 @@
       "name": "input-otp",
       "title": "Input OTP",
       "description": "One-time code input with per-character slots. Styled wrapper around @ui-sdk/solid/otp-input.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1000,6 +1039,7 @@
       "name": "native-select",
       "title": "Native Select",
       "description": "Native select element. Styled HTML.",
+      "dependencies": ["@lucide/solid@^1.96.0"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1014,7 +1054,11 @@
       "name": "navigation-menu",
       "title": "Navigation Menu",
       "description": "Navigation menu. Several dropdowns that open on hover and share one viewport, from @ui-sdk/solid/navigation-menu.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1029,7 +1073,11 @@
       "name": "pagination",
       "title": "Pagination",
       "description": "Pagination. Styled wrapper around @ui-sdk/solid/pagination.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1118,7 +1166,11 @@
       "name": "select",
       "title": "Select",
       "description": "Select. Styled wrapper around @ui-sdk/solid/select.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1148,7 +1200,11 @@
       "name": "sheet",
       "title": "Sheet",
       "description": "Sheet. Styled wrapper around @ui-sdk/solid/drawer.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1192,6 +1248,7 @@
       "name": "spinner",
       "title": "Spinner",
       "description": "Spinner. Styled HTML.",
+      "dependencies": ["@lucide/solid@^1.96.0"],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1265,7 +1322,11 @@
       "name": "toast",
       "title": "Toast",
       "description": "Toast. Styled wrapper around @ui-sdk/solid/toast.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/button", "bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1423,7 +1484,11 @@
       "name": "m3-fab-menu",
       "title": "M3 FAB menu",
       "description": "FAB that opens a menu of related actions. Styled wrapper around @ui-sdk/solid/menu.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1452,7 +1517,11 @@
       "name": "m3-segmented-button",
       "title": "M3 Segmented button",
       "description": "Segmented button. Styled wrapper around @ui-sdk/solid/toggle.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1467,7 +1536,11 @@
       "name": "m3-split-button",
       "title": "M3 Split button",
       "description": "Main action joined to a menu trigger. Use with m3-menu.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/m3-button", "bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1482,7 +1555,11 @@
       "name": "m3-checkbox",
       "title": "M3 Checkbox",
       "description": "Checkbox. Styled wrapper around @ui-sdk/solid/checkbox.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1512,7 +1589,11 @@
       "name": "m3-switch",
       "title": "M3 Switch",
       "description": "Switch with an optional icon handle. Styled wrapper around @ui-sdk/solid/switch.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1542,7 +1623,11 @@
       "name": "m3-chip",
       "title": "M3 Chips",
       "description": "Assist, filter, input, and suggestion chips.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1587,6 +1672,7 @@
       "name": "m3-code-block",
       "title": "M3 Code block",
       "description": "Code block with M3 surfaces, copy button, line numbers, and Shiki syntax highlighting.",
+      "dependencies": ["@lucide/solid@^1.96.0"],
       "registryDependencies": [
         "bieniucieniu/solidx/m3-icon-button",
         "bieniucieniu/solidx/utils",
@@ -1692,7 +1778,11 @@
       "name": "m3-side-sheet",
       "title": "M3 Side sheet",
       "description": "Modal side sheet. Styled wrapper around @ui-sdk/solid/dialog.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1707,7 +1797,11 @@
       "name": "m3-menu",
       "title": "M3 Menu",
       "description": "Menu with submenus and selectable items. Styled wrapper around @ui-sdk/solid/menu.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {
@@ -1737,7 +1831,11 @@
       "name": "m3-snackbar",
       "title": "M3 Snackbar",
       "description": "Snackbar in its own toast region. Styled wrapper around @ui-sdk/solid/toast.",
-      "dependencies": ["@ui-sdk/core@0.1.0-beta.13", "@ui-sdk/solid@0.1.0-beta.13"],
+      "dependencies": [
+        "@lucide/solid@^1.96.0",
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/solid@0.1.0-beta.13"
+      ],
       "registryDependencies": ["bieniucieniu/solidx/utils"],
       "files": [
         {

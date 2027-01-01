@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from "@ui-sdk/solid/button";
 import type { ComponentProps } from "solid-js";
 import { omit } from "solid-js";
-import { type ClassValue, cn, partClass } from "@/lib/utils";
+import { type ClassValue, cn, pcn } from "@/lib/utils";
 
 const buttonBase =
   "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
@@ -60,10 +60,7 @@ export function Button(props: ButtonProps) {
       data-variant={props.variant ?? "default"}
       data-size={props.size ?? "default"}
       {...rest}
-      class={partClass(
-        () => buttonVariants({ variant: props.variant, size: props.size }),
-        props.class,
-      )}
+      class={pcn(() => buttonVariants({ variant: props.variant, size: props.size }), props.class)}
     />
   );
 }

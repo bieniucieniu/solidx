@@ -1,3 +1,4 @@
+import CircleAlert from "@lucide/solid/icons/circle-exclamation-point";
 import {
   Button,
   Item,
@@ -51,19 +52,7 @@ export function ItemDemo() {
       <VariantRow label="Media: icon">
         <Item variant="muted" class="w-full">
           <ItemMedia variant="icon">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 9v4" />
-              <path d="M12 17h.01" />
-              <circle cx="12" cy="12" r="10" />
-            </svg>
+            <CircleAlert />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Security alert</ItemTitle>

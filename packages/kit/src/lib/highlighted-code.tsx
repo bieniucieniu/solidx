@@ -47,12 +47,9 @@ export function createHighlightedCode(
     ({ source, lang }) => {
       const id = ++request;
       void highlightCode(source, lang).then(
-        (lines) => {
-          if (id === request) setHighlighted(lines ? { source, language: lang, lines } : undefined);
-        },
-        () => {
-          if (id === request) setHighlighted(undefined);
-        },
+        (lines) =>
+          id === request && setHighlighted(lines ? { source, language: lang, lines } : undefined),
+        () => id === request && setHighlighted(undefined),
       );
     },
   );
@@ -60,15 +57,19 @@ export function createHighlightedCode(
   const lines = createMemo<HighlightedLine[]>(() => {
     const text = code().replace(/\n$/, "").split("\n");
     const result = highlighted();
+
     if (!result || result.language !== language()) return text.map((content) => [{ content }]);
     if (result.source === code()) return result.lines;
+
     // A newer highlight is on its way. Keep the colors of lines whose text didn't change, so
     // editing doesn't flash the whole block back to plain text.
-    const previous = new Map<string, HighlightedLine>();
+    const previous: Map<string, HighlightedLine> = new Map();
+
     for (const line of result.lines) {
       const key = lineText(line);
       if (!previous.has(key)) previous.set(key, line);
     }
+
     return text.map((content) => previous.get(content) ?? [{ content }]);
   });
 

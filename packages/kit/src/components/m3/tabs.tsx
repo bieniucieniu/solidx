@@ -6,7 +6,7 @@ import {
   TabsTab as TabsTabPrimitive,
 } from "@ui-sdk/solid/tabs";
 import { type ComponentProps, createContext, omit, useContext } from "solid-js";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 export type TabsVariant = "primary" | "secondary";
 
@@ -35,7 +35,7 @@ export function Tabs(props: TabsProps) {
       <TabsPrimitive
         data-variant={props.variant ?? "primary"}
         {...rest}
-        class={partClass("group/tabs flex w-full flex-col", props.class)}
+        class={pcn("group/tabs flex w-full flex-col", props.class)}
       />
     </TabsContext>
   );
@@ -46,7 +46,7 @@ export function TabsList(props: TabsListProps) {
   return (
     <TabsListPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "relative flex w-full items-stretch overflow-x-auto border-b border-outline-variant bg-surface [scrollbar-width:none]",
         props.class,
       )}
@@ -66,7 +66,7 @@ export function TabsTrigger(props: TabsTriggerProps) {
   return (
     <TabsTabPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "relative flex min-h-12 min-w-24 flex-1 cursor-pointer items-center justify-center px-4 whitespace-nowrap text-on-surface-variant outline-none select-none state-layer focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-secondary motion-fast data-disabled:pointer-events-none data-disabled:text-on-surface/38 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-6",
           triggerVariantClasses[context.variant],
@@ -89,7 +89,7 @@ export function TabsIndicator(props: TabsIndicatorProps) {
   return (
     <TabsIndicatorPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "pointer-events-none absolute bottom-0 left-(--active-tab-left) w-(--active-tab-width) bg-primary motion-default",
           indicatorVariantClasses[context.variant],
@@ -104,7 +104,7 @@ export function TabsContent(props: TabsContentProps) {
   return (
     <TabsPanelPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "py-4 outline-none focus-visible:outline-3 focus-visible:outline-secondary",
         props.class,
       )}

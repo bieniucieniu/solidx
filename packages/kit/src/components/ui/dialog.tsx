@@ -1,3 +1,4 @@
+import X from "@lucide/solid/icons/x";
 import {
   Dialog as DialogPrimitive,
   DialogBackdrop as DialogBackdropPrimitive,
@@ -10,7 +11,7 @@ import {
 import type { JSX } from "@solidjs/web";
 import { type ComponentProps, Show, omit } from "solid-js";
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export { createDialogController } from "@ui-sdk/solid/dialog";
 
@@ -26,7 +27,7 @@ export function DialogOverlay(props: ComponentProps<typeof DialogBackdropPrimiti
   return (
     <DialogBackdropPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "fixed inset-0 isolate z-50 bg-black/80 transition-opacity duration-100 supports-backdrop-filter:backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0",
         props.class,
       )}
@@ -44,7 +45,7 @@ export function DialogContent(
   return (
     <DialogContentPrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         "fixed top-1/2 left-1/2 z-50 m-0 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border-0 bg-popover p-4 text-xs/relaxed text-popover-foreground ring-1 ring-foreground/10 transition-[opacity,scale] duration-100 outline-none sm:max-w-sm data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
         props.class,
       )}
@@ -59,18 +60,7 @@ export function DialogContent(
             class: "absolute top-2 right-2",
           })}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
+          <X />
         </DialogClosePrimitive>
       </Show>
     </DialogContentPrimitive>
@@ -94,14 +84,14 @@ export function DialogFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
 }
 
 export function DialogTitle(props: ComponentProps<typeof DialogTitlePrimitive>) {
-  return <DialogTitlePrimitive {...props} class={partClass("text-sm font-medium", props.class)} />;
+  return <DialogTitlePrimitive {...props} class={pcn("text-sm font-medium", props.class)} />;
 }
 
 export function DialogDescription(props: ComponentProps<typeof DialogDescriptionPrimitive>) {
   return (
     <DialogDescriptionPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "text-xs/relaxed text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         props.class,
       )}
@@ -119,7 +109,7 @@ export function DialogClose(
   return (
     <DialogClosePrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         () => buttonVariants({ variant: props.variant ?? "outline", size: props.size }),
         props.class,
       )}

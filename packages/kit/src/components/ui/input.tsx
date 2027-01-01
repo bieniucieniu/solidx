@@ -6,7 +6,7 @@ import {
 } from "@ui-sdk/solid/field";
 import { Input as InputPrimitive } from "@ui-sdk/solid/input";
 import { type ComponentProps } from "solid-js";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 /** Classes for a text control, exported for controls that should look like `InputControl`. */
 export const inputControlClass =
@@ -17,14 +17,14 @@ export const inputControlClass =
  * control. Pass `disabled` or `invalid` here; the value goes on `InputControl`.
  */
 export function Input(props: ComponentProps<typeof FieldPrimitive>) {
-  return <FieldPrimitive {...props} class={partClass("flex w-full flex-col gap-2", props.class)} />;
+  return <FieldPrimitive {...props} class={pcn("flex w-full flex-col gap-2", props.class)} />;
 }
 
 export function InputLabel(props: ComponentProps<typeof FieldLabelPrimitive>) {
   return (
     <FieldLabelPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "flex items-center gap-2 text-xs/relaxed leading-none font-medium select-none data-disabled:pointer-events-none data-disabled:opacity-50",
         props.class,
       )}
@@ -34,14 +34,14 @@ export function InputLabel(props: ComponentProps<typeof FieldLabelPrimitive>) {
 
 /** The native `<input>`. Takes `value`/`defaultValue`/`onValueChange` and every native attribute. */
 export function InputControl(props: ComponentProps<typeof InputPrimitive>) {
-  return <InputPrimitive {...props} class={partClass(inputControlClass, props.class)} />;
+  return <InputPrimitive {...props} class={pcn(inputControlClass, props.class)} />;
 }
 
 export function InputDescription(props: ComponentProps<typeof FieldDescriptionPrimitive>) {
   return (
     <FieldDescriptionPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "text-left text-xs/relaxed leading-normal font-normal text-muted-foreground",
         props.class,
       )}
@@ -54,7 +54,7 @@ export function InputErrorMessage(props: ComponentProps<typeof FieldErrorPrimiti
   return (
     <FieldErrorPrimitive
       {...props}
-      class={partClass("text-xs/relaxed font-normal text-destructive", props.class)}
+      class={pcn("text-xs/relaxed font-normal text-destructive", props.class)}
     />
   );
 }

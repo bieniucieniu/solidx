@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "packages/kit/src/components/ui/separator.tsx",
-      "content": "import { Separator as SeparatorPrimitive } from \"@ui-sdk/solid/separator\";\nimport { type ComponentProps } from \"solid-js\";\nimport { partClass } from \"@/lib/utils\";\n\nexport function Separator(props: ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      {...props}\n      class={partClass(\n        \"shrink-0 border-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n        props.class,\n      )}\n    />\n  );\n}\n",
+      "content": "import { Separator as SeparatorPrimitive } from \"@ui-sdk/solid/separator\";\nimport { type ComponentProps } from \"solid-js\";\nimport { pcn } from \"@/lib/utils\";\n\nexport function Separator(props: ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      {...props}\n      class={pcn(\n        \"shrink-0 border-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n        props.class,\n      )}\n    />\n  );\n}\n",
       "type": "registry:ui",
       "target": "@ui/separator.tsx"
     }

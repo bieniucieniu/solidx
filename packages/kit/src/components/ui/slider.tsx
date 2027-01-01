@@ -7,7 +7,7 @@ import {
   SliderValue as SliderValuePrimitive,
 } from "@ui-sdk/solid/slider";
 import { type ComponentProps } from "solid-js";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 /**
  * Compose it as `Slider > SliderControl > SliderTrack > (SliderIndicator, SliderThumb)`. Name a
@@ -17,7 +17,7 @@ export function Slider(props: ComponentProps<typeof SliderPrimitive>) {
   return (
     <SliderPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "flex w-full touch-none flex-col gap-2 data-disabled:opacity-50 data-[orientation=vertical]:h-40 data-[orientation=vertical]:w-fit",
         props.class,
       )}
@@ -30,7 +30,7 @@ export function SliderControl(props: ComponentProps<typeof SliderControlPrimitiv
   return (
     <SliderControlPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "flex w-full items-center select-none data-[orientation=horizontal]:h-4 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4 data-[orientation=vertical]:justify-center",
         props.class,
       )}
@@ -42,7 +42,7 @@ export function SliderTrack(props: ComponentProps<typeof SliderTrackPrimitive>) 
   return (
     <SliderTrackPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "relative grow rounded-md bg-muted select-none data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
         props.class,
       )}
@@ -55,7 +55,7 @@ export function SliderIndicator(props: ComponentProps<typeof SliderIndicatorPrim
   return (
     <SliderIndicatorPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "rounded-md bg-primary select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full data-disabled:bg-muted-foreground",
         props.class,
       )}
@@ -67,7 +67,7 @@ export function SliderThumb(props: ComponentProps<typeof SliderThumbPrimitive>) 
   return (
     <SliderThumbPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "block size-3 shrink-0 rounded-md border border-ring bg-white ring-ring/30 transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-2 has-[:focus-visible]:ring-2 data-dragging:ring-2 data-disabled:pointer-events-none data-disabled:opacity-50",
         props.class,
       )}
@@ -79,7 +79,7 @@ export function SliderValue(props: ComponentProps<typeof SliderValuePrimitive>) 
   return (
     <SliderValuePrimitive
       {...props}
-      class={partClass("text-xs/relaxed text-muted-foreground tabular-nums", props.class)}
+      class={pcn("text-xs/relaxed text-muted-foreground tabular-nums", props.class)}
     />
   );
 }

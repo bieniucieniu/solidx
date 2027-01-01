@@ -1,5 +1,5 @@
+import Plus from "@lucide/solid/icons/plus";
 import { Button, type ButtonSize, type ButtonVariant } from "@solidx/kit/ui";
-import { type JSX } from "@solidjs/web";
 import { For } from "solid-js";
 import { VariantRow, VariantStack } from "~/components/preview";
 
@@ -14,24 +14,6 @@ const variants: ButtonVariant[] = [
 const sizes: ButtonSize[] = ["xs", "sm", "default", "lg"];
 const iconSizes: ButtonSize[] = ["icon-xs", "icon-sm", "icon", "icon-lg"];
 
-function PlusIcon(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14" />
-      <path d="M12 5v14" />
-    </svg>
-  );
-}
-
 export function ButtonDemo() {
   return (
     <VariantStack>
@@ -45,14 +27,14 @@ export function ButtonDemo() {
         <For each={iconSizes}>
           {(size) => (
             <Button variant="outline" size={size} aria-label={`Add (${size})`}>
-              <PlusIcon />
+              <Plus />
             </Button>
           )}
         </For>
       </VariantRow>
       <VariantRow label="With icon / disabled">
         <Button>
-          <PlusIcon data-icon="inline-start" />
+          <Plus data-icon="inline-start" />
           New
         </Button>
         <Button disabled>Disabled</Button>

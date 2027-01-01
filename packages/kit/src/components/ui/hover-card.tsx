@@ -5,7 +5,7 @@ import {
   HoverCardTrigger as HoverCardTriggerPrimitive,
 } from "@ui-sdk/solid/hover-card";
 import { type ComponentProps } from "solid-js";
-import { partClass, popupMotion } from "@/lib/utils";
+import { pcn, popupMotion } from "@/lib/utils";
 
 export function HoverCard(props: ComponentProps<typeof HoverCardPrimitive>) {
   return <HoverCardPrimitive {...props} />;
@@ -21,7 +21,7 @@ export function HoverCardContent(props: ComponentProps<typeof HoverCardContentPr
     <HoverCardContentPrimitive
       sideOffset={4}
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "z-50 w-72 rounded-lg bg-popover p-2.5 text-xs/relaxed text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden",
           popupMotion,
@@ -36,7 +36,7 @@ export function HoverCardArrow(props: ComponentProps<typeof HoverCardArrowPrimit
   return (
     <HoverCardArrowPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "size-2.5 rotate-45 bg-popover data-[side=bottom]:-top-1.25 data-[side=left]:-right-1.25 data-[side=right]:-left-1.25 data-[side=top]:-bottom-1.25",
         props.class,
       )}

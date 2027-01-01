@@ -2,7 +2,9 @@ import { DocsPage } from "~/components/preview";
 import { ButtonGroupDemo } from "~/demos/ui/button-group";
 import source from "~/demos/ui/button-group.tsx?raw";
 
-const snippet = `import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@solidx/kit/ui";
+const snippet = `import Minus from "@lucide/solid/icons/minus";
+import Plus from "@lucide/solid/icons/plus";
+import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@solidx/kit/ui";
 
 // orientation: "horizontal" | "vertical"
 <ButtonGroup orientation="vertical">
@@ -12,9 +14,13 @@ const snippet = `import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroup
 
 <ButtonGroup>
   <ButtonGroupText>Zoom</ButtonGroupText>
-  <Button variant="secondary">-</Button>
+  <Button variant="secondary" size="icon" aria-label="Zoom out">
+    <Minus />
+  </Button>
   <ButtonGroupSeparator />
-  <Button variant="secondary">+</Button>
+  <Button variant="secondary" size="icon" aria-label="Zoom in">
+    <Plus />
+  </Button>
 </ButtonGroup>`;
 
 export default function ButtonGroupPage() {

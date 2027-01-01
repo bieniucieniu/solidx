@@ -18,7 +18,7 @@ import {
   createMenuItemIndicator,
   createMenuRadioItem,
 } from "./menu-parts";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 export { MenuSub as ContextMenuSub } from "@ui-sdk/solid/menu";
 
@@ -27,7 +27,7 @@ export const ContextMenu = Menu;
 
 /** The area that opens the menu. It renders a `div`. */
 export function ContextMenuTrigger(props: ComponentProps<typeof MenuContextTriggerPrimitive>) {
-  return <MenuContextTriggerPrimitive {...props} class={partClass("select-none", props.class)} />;
+  return <MenuContextTriggerPrimitive {...props} class={pcn("select-none", props.class)} />;
 }
 
 export const ContextMenuContent = MenuContent;

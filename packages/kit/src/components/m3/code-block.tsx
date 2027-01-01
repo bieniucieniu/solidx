@@ -1,3 +1,5 @@
+import Check from "@lucide/solid/icons/check";
+import Copy from "@lucide/solid/icons/copy";
 import type { JSX } from "@solidjs/web";
 import { children, createSignal, For, omit, onCleanup, Show } from "solid-js";
 import { IconButton, type IconButtonProps } from "./icon-button";
@@ -77,22 +79,6 @@ export function CodeBlockActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-function CopyIcon() {
-  return (
-    <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-      <path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Z" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-      <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" />
-    </svg>
-  );
-}
-
 /** A standard icon button that copies `value` and shows a check for two seconds. */
 export function CodeBlockCopyButton(props: IconButtonProps & { value: string }) {
   const rest = omit(props, "value");
@@ -127,8 +113,8 @@ export function CodeBlockCopyButton(props: IconButtonProps & { value: string }) 
       onClick={copy}
     >
       {props.children ?? (
-        <Show when={copied()} fallback={<CopyIcon />}>
-          <CheckIcon />
+        <Show when={copied()} fallback={<Copy />}>
+          <Check />
         </Show>
       )}
     </IconButton>

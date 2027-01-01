@@ -1,12 +1,10 @@
+import Ellipsis from "@lucide/solid/icons/ellipsis";
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { cn } from "@/lib/utils";
 
 // ui-sdk has no breadcrumb part. A breadcrumb is a `nav` landmark with a list of links, so
 // plain elements carry it.
-
-const listClass =
-  "flex flex-wrap items-center gap-1.5 text-xs/relaxed wrap-break-word text-muted-foreground";
 
 export function Breadcrumb(props: JSX.HTMLAttributes<HTMLElement>) {
   return (
@@ -23,7 +21,16 @@ export function Breadcrumb(props: JSX.HTMLAttributes<HTMLElement>) {
 }
 
 export function BreadcrumbList(props: JSX.OlHTMLAttributes<HTMLOListElement>) {
-  return <ol data-slot="breadcrumb-list" {...props} class={cn(listClass, props.class)} />;
+  return (
+    <ol
+      data-slot="breadcrumb-list"
+      {...props}
+      class={cn(
+        "flex flex-wrap items-center gap-1.5 text-xs/relaxed wrap-break-word text-muted-foreground",
+        props.class,
+      )}
+    />
+  );
 }
 
 export function BreadcrumbItem(props: JSX.LiHTMLAttributes<HTMLLIElement>) {
@@ -95,18 +102,7 @@ export function BreadcrumbEllipsis(props: JSX.HTMLAttributes<HTMLSpanElement>) {
       {...props}
       class={cn("flex size-4 items-center justify-center [&>svg]:size-3.5", props.class)}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="1" />
-        <circle cx="19" cy="12" r="1" />
-        <circle cx="5" cy="12" r="1" />
-      </svg>
+      <Ellipsis />
       <span class="sr-only">More</span>
     </span>
   );

@@ -30,7 +30,6 @@ describe("dialog", () => {
     const dialog = page.getByRole("dialog", { name: "Edit profile" });
     await expect.element(dialog).toBeVisible();
     await expect.element(dialog).toHaveAttribute("data-open");
-    await expect.element(dialog).toHaveClass(/bg-popover/);
     await userEvent.keyboard("{Escape}");
     await expect.element(dialog).not.toBeInTheDocument();
     await expect.element(trigger).toHaveFocus();

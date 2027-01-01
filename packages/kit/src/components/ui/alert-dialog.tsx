@@ -10,7 +10,7 @@ import {
 } from "@ui-sdk/solid/alert-dialog";
 import { type ComponentProps, omit } from "solid-js";
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export { createConfirm } from "@ui-sdk/solid/alert-dialog";
 
@@ -27,7 +27,7 @@ export function AlertDialogOverlay(props: ComponentProps<typeof AlertDialogBackd
   return (
     <AlertDialogBackdropPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "fixed inset-0 z-50 bg-black/80 transition-opacity duration-100 supports-backdrop-filter:backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0",
         props.class,
       )}
@@ -46,7 +46,7 @@ export function AlertDialogContent(
     <AlertDialogContentPrimitive
       data-size={props.size ?? "default"}
       {...rest}
-      class={partClass(
+      class={pcn(
         "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 m-0 grid w-full -translate-x-1/2 -translate-y-1/2 gap-3 rounded-xl bg-popover p-4 text-popover-foreground ring-1 ring-foreground/10 transition-[opacity,scale] duration-100 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-64 data-[size=default]:sm:max-w-sm data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
         props.class,
       )}
@@ -97,7 +97,7 @@ export function AlertDialogTitle(props: ComponentProps<typeof AlertDialogTitlePr
   return (
     <AlertDialogTitlePrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "text-sm font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         props.class,
       )}
@@ -111,7 +111,7 @@ export function AlertDialogDescription(
   return (
     <AlertDialogDescriptionPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "text-xs/relaxed text-balance text-muted-foreground md:text-pretty *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         props.class,
       )}
@@ -130,7 +130,7 @@ export function AlertDialogClose(
   return (
     <AlertDialogClosePrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         () => buttonVariants({ variant: props.variant ?? "outline", size: props.size }),
         props.class,
       )}

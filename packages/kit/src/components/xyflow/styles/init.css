@@ -454,6 +454,6 @@ svg.xy-flow__connectionline {
     width: 100%;
     max-width: 12px;
     max-height: 12px;
-    fill: currentColor;
+    fill: none;
   }
 }

@@ -13,6 +13,7 @@
 :root:root {
   --paper: #fff;
   --ink: #000;
+  --red: #f00;
   /* The two greys keep tracks, fields and switches visible. Nothing else is grey. */
   --soft: color-mix(in srgb, var(--ink) 18%, var(--paper));
   --mid: color-mix(in srgb, var(--ink) 45%, var(--paper));
@@ -25,7 +26,7 @@
 
 /* ui theme */
 :root:root {
-  --radius: 0px;
+  --radius: 4px;
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
@@ -38,8 +39,8 @@
   --muted-foreground: var(--ink);
   --accent: var(--ink);
   --accent-foreground: var(--paper);
-  --destructive: var(--ink);
-  --border: var(--ink);
+  --destructive: var(--red);
+  --border: var(--mid);
   --input: var(--mid);
   --ring: var(--ink);
 }

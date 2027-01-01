@@ -213,7 +213,12 @@
       "type": "registry:block",
       "title": "XYFlow",
       "description": "Canvas.",
-      "dependencies": ["@xyflow/system@1.0.0", "solid-js@^2.0.3", "@solidjs/web@^2.0.3"],
+      "dependencies": [
+        "@xyflow/system@1.0.0",
+        "@lucide/solid@^1.96.0",
+        "solid-js@^2.0.3",
+        "@solidjs/web@^2.0.3"
+      ],
       "files": [
         {
           "path": "src/components/xyflow/index.ts",

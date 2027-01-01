@@ -10,7 +10,7 @@ import {
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps, omit } from "solid-js";
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export function Dialog(props: ComponentProps<typeof DialogRootPrimitive>) {
   return <DialogRootPrimitive {...props} />;
@@ -21,7 +21,7 @@ export function DialogOverlay(props: ComponentProps<typeof DialogBackdropPrimiti
   return (
     <DialogBackdropPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "fixed inset-0 z-50 bg-scrim/32 transition-opacity duration-200 data-ending-style:duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0",
         props.class,
       )}
@@ -40,7 +40,7 @@ export function DialogContent(
     <DialogContentPrimitive
       data-full-screen={props.fullScreen ? "" : undefined}
       {...rest}
-      class={partClass(
+      class={pcn(
         [
           "group/dialog fixed z-50 flex flex-col text-on-surface outline-none",
           props.fullScreen
@@ -85,7 +85,7 @@ export function DialogHeadline(props: ComponentProps<typeof DialogTitlePrimitive
   return (
     <DialogTitlePrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "typescale-headline-small text-on-surface group-has-data-[slot=dialog-icon]/dialog:text-center",
         props.class,
       )}
@@ -97,7 +97,7 @@ export function DialogDescription(props: ComponentProps<typeof DialogDescription
   return (
     <DialogDescriptionPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "typescale-body-medium text-on-surface-variant group-data-full-screen/dialog:px-6",
         props.class,
       )}
@@ -140,7 +140,7 @@ export function DialogClose(
   return (
     <DialogClosePrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         () => buttonVariants({ variant: props.variant ?? "text", size: props.size }),
         props.class,
       )}

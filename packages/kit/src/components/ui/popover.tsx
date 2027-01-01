@@ -10,7 +10,7 @@ import {
 } from "@ui-sdk/solid/popover";
 import { type ComponentProps, omit } from "solid-js";
 import { type ButtonSize, type ButtonVariant, buttonVariants } from "./button";
-import { cn, partClass, popupMotion } from "@/lib/utils";
+import { cn, pcn, popupMotion } from "@/lib/utils";
 
 export { createPopoverController } from "@ui-sdk/solid/popover";
 
@@ -29,7 +29,7 @@ export function PopoverContent(props: ComponentProps<typeof PopoverContentPrimit
     <PopoverContentPrimitive
       sideOffset={4}
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "z-50 flex w-72 flex-col gap-4 rounded-lg bg-popover p-2.5 text-xs text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden",
           popupMotion,
@@ -51,15 +51,12 @@ export function PopoverHeader(props: JSX.HTMLAttributes<HTMLDivElement>) {
 }
 
 export function PopoverTitle(props: ComponentProps<typeof PopoverTitlePrimitive>) {
-  return <PopoverTitlePrimitive {...props} class={partClass("text-sm font-medium", props.class)} />;
+  return <PopoverTitlePrimitive {...props} class={pcn("text-sm font-medium", props.class)} />;
 }
 
 export function PopoverDescription(props: ComponentProps<typeof PopoverDescriptionPrimitive>) {
   return (
-    <PopoverDescriptionPrimitive
-      {...props}
-      class={partClass("text-muted-foreground", props.class)}
-    />
+    <PopoverDescriptionPrimitive {...props} class={pcn("text-muted-foreground", props.class)} />
   );
 }
 
@@ -73,7 +70,7 @@ export function PopoverClose(
   return (
     <PopoverClosePrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         () => buttonVariants({ variant: props.variant ?? "outline", size: props.size }),
         props.class,
       )}
@@ -85,7 +82,7 @@ export function PopoverArrow(props: ComponentProps<typeof PopoverArrowPrimitive>
   return (
     <PopoverArrowPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "size-2.5 rotate-45 bg-popover ring-1 ring-foreground/10 [clip-path:polygon(0_0,100%_0,0_100%)] data-[side=bottom]:-top-1.25 data-[side=left]:-right-1.25 data-[side=left]:[clip-path:polygon(100%_0,100%_100%,0_100%)] data-[side=right]:-left-1.25 data-[side=top]:-bottom-1.25 data-[side=top]:[clip-path:polygon(100%_0,100%_100%,0_100%)]",
         props.class,
       )}

@@ -1,3 +1,5 @@
+import ChevronLeft from "@lucide/solid/icons/chevron-left";
+import ChevronRight from "@lucide/solid/icons/chevron-right";
 import type { JSX } from "@solidjs/web";
 import {
   Pagination as PaginationPrimitive,
@@ -10,7 +12,7 @@ import {
 } from "@ui-sdk/solid/pagination";
 import { type ComponentProps, For } from "solid-js";
 import { buttonVariants } from "./button";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 export { createPaginationController, paginationRange } from "@ui-sdk/solid/pagination";
 
@@ -29,7 +31,7 @@ export function Pagination(props: ComponentProps<typeof PaginationPrimitive>) {
     <PaginationPrimitive
       aria-label="Pagination"
       {...props}
-      class={partClass("mx-auto flex w-full justify-center data-disabled:opacity-50", props.class)}
+      class={pcn("mx-auto flex w-full justify-center data-disabled:opacity-50", props.class)}
     />
   );
 }
@@ -38,18 +40,18 @@ export function PaginationList(props: ComponentProps<typeof PaginationListPrimit
   return (
     <PaginationListPrimitive
       {...props}
-      class={partClass("flex list-none items-center gap-0.5 p-0", props.class)}
+      class={pcn("flex list-none items-center gap-0.5 p-0", props.class)}
     />
   );
 }
 
 export function PaginationItem(props: ComponentProps<typeof PaginationItemPrimitive>) {
-  return <PaginationItemPrimitive {...props} class={partClass("flex", props.class)} />;
+  return <PaginationItemPrimitive {...props} class={pcn("flex", props.class)} />;
 }
 
 /** A page's link. It shows its page number unless you pass children. */
 export function PaginationLink(props: ComponentProps<typeof PaginationLinkPrimitive>) {
-  return <PaginationLinkPrimitive {...props} class={partClass(pageClass, props.class)} />;
+  return <PaginationLinkPrimitive {...props} class={pcn(pageClass, props.class)} />;
 }
 
 export function PaginationPrevious(props: ComponentProps<typeof PaginationPreviousPrimitive>) {
@@ -57,23 +59,14 @@ export function PaginationPrevious(props: ComponentProps<typeof PaginationPrevio
     <PaginationPreviousPrimitive
       aria-label="Go to previous page"
       {...props}
-      class={partClass(
+      class={pcn(
         [stepClass, "pl-2! data-disabled:pointer-events-none data-disabled:opacity-50"],
         props.class,
       )}
     >
       {(props.children as JSX.Element) ?? (
         <>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-            data-icon="inline-start"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
+          <ChevronLeft data-icon="inline-start" />
           <span class="hidden sm:block">Previous</span>
         </>
       )}
@@ -86,7 +79,7 @@ export function PaginationNext(props: ComponentProps<typeof PaginationNextPrimit
     <PaginationNextPrimitive
       aria-label="Go to next page"
       {...props}
-      class={partClass(
+      class={pcn(
         [stepClass, "pr-2! data-disabled:pointer-events-none data-disabled:opacity-50"],
         props.class,
       )}
@@ -94,16 +87,7 @@ export function PaginationNext(props: ComponentProps<typeof PaginationNextPrimit
       {(props.children as JSX.Element) ?? (
         <>
           <span class="hidden sm:block">Next</span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-            data-icon="inline-end"
-          >
-            <path d="m9 18 6-6-6-6" />
-          </svg>
+          <ChevronRight data-icon="inline-end" />
         </>
       )}
     </PaginationNextPrimitive>
@@ -114,7 +98,7 @@ export function PaginationEllipsis(props: ComponentProps<typeof PaginationEllips
   return (
     <PaginationEllipsisPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "flex size-7 items-center justify-center [&_svg:not([class*='size-'])]:size-3.5",
         props.class,
       )}

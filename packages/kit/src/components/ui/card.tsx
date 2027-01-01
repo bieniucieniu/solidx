@@ -55,7 +55,13 @@ export function CardAction(props: JSX.HTMLAttributes<HTMLDivElement>) {
 }
 
 export function CardContent(props: JSX.HTMLAttributes<HTMLDivElement>) {
-  return <div data-slot="card-content" {...props} class={cn("px-(--card-spacing)", props.class)} />;
+  return (
+    <div
+      data-slot="card-content"
+      {...props}
+      class={cn("px-(--card-spacing) flex-1", props.class)}
+    />
+  );
 }
 
 export function CardFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {

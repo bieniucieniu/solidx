@@ -1,3 +1,16 @@
+import Bold from "@lucide/solid/icons/letter-b";
+import Code from "@lucide/solid/icons/code";
+import Heading1 from "@lucide/solid/icons/heading-1";
+import Heading2 from "@lucide/solid/icons/heading-2";
+import Heading3 from "@lucide/solid/icons/heading-3";
+import Italic from "@lucide/solid/icons/italic";
+import List from "@lucide/solid/icons/list";
+import ListOrdered from "@lucide/solid/icons/list-ordered";
+import Redo2 from "@lucide/solid/icons/redo-2";
+import SquareCode from "@lucide/solid/icons/square-code";
+import Strikethrough from "@lucide/solid/icons/strikethrough";
+import TextQuote from "@lucide/solid/icons/text-quote";
+import Undo2 from "@lucide/solid/icons/undo-2";
 import { type JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { Button, ButtonGroup, Toggle } from "@solidx/kit/ui";
@@ -74,23 +87,6 @@ export function MenuToggle(props: {
   );
 }
 
-function Icon(props: { children: JSX.Element }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      {props.children}
-    </svg>
-  );
-}
-
 export function MarkButtons(props: { state: MenuState }) {
   const ctx = useTiptap();
   return (
@@ -100,31 +96,28 @@ export function MarkButtons(props: { state: MenuState }) {
         pressed={props.state().isBold}
         onToggle={() => ctx.editor.chain().focus().toggleBold().run()}
       >
-        <span class="font-bold">B</span>
+        <Bold />
       </MenuToggle>
       <MenuToggle
         label="Italic"
         pressed={props.state().isItalic}
         onToggle={() => ctx.editor.chain().focus().toggleItalic().run()}
       >
-        <span class="font-serif italic">I</span>
+        <Italic />
       </MenuToggle>
       <MenuToggle
         label="Strikethrough"
         pressed={props.state().isStrike}
         onToggle={() => ctx.editor.chain().focus().toggleStrike().run()}
       >
-        <span class="line-through">S</span>
+        <Strikethrough />
       </MenuToggle>
       <MenuToggle
         label="Inline code"
         pressed={props.state().isCode}
         onToggle={() => ctx.editor.chain().focus().toggleCode().run()}
       >
-        <Icon>
-          <path d="m16 18 6-6-6-6" />
-          <path d="m8 6-6 6 6 6" />
-        </Icon>
+        <Code />
       </MenuToggle>
     </ButtonGroup>
   );
@@ -132,6 +125,11 @@ export function MarkButtons(props: { state: MenuState }) {
 
 type HeadingLevel = 1 | 2 | 3;
 const headingLevels: HeadingLevel[] = [1, 2, 3];
+const headingIcons: Record<HeadingLevel, () => JSX.Element> = {
+  1: () => <Heading1 />,
+  2: () => <Heading2 />,
+  3: () => <Heading3 />,
+};
 
 export function HeadingButtons(props: { state: MenuState; levels?: HeadingLevel[] }) {
   const ctx = useTiptap();
@@ -151,7 +149,7 @@ export function HeadingButtons(props: { state: MenuState; levels?: HeadingLevel[
             pressed={pressed(level)}
             onToggle={() => ctx.editor.chain().focus().toggleHeading({ level }).run()}
           >
-            H{level}
+            {headingIcons[level]()}
           </MenuToggle>
         )}
       </For>
@@ -168,20 +166,14 @@ export function BlockButtons(props: { state: MenuState; compact?: boolean }) {
         pressed={props.state().isBulletList}
         onToggle={() => ctx.editor.chain().focus().toggleBulletList().run()}
       >
-        <Icon>
-          <path d="M9 6h11M9 12h11M9 18h11" />
-          <path d="M4 6h.01M4 12h.01M4 18h.01" />
-        </Icon>
+        <List />
       </MenuToggle>
       <MenuToggle
         label="Ordered list"
         pressed={props.state().isOrderedList}
         onToggle={() => ctx.editor.chain().focus().toggleOrderedList().run()}
       >
-        <Icon>
-          <path d="M10 6h10M10 12h10M10 18h10" />
-          <path d="M4 5h1v4M4 9h2M4 15h2l-2 3h2" />
-        </Icon>
+        <ListOrdered />
       </MenuToggle>
       <Show when={!props.compact}>
         <MenuToggle
@@ -189,20 +181,14 @@ export function BlockButtons(props: { state: MenuState; compact?: boolean }) {
           pressed={props.state().isBlockquote}
           onToggle={() => ctx.editor.chain().focus().toggleBlockquote().run()}
         >
-          <Icon>
-            <path d="M5 6v12" />
-            <path d="M10 8h9M10 12h9M10 16h6" />
-          </Icon>
+          <TextQuote />
         </MenuToggle>
         <MenuToggle
           label="Code block"
           pressed={props.state().isCodeBlock}
           onToggle={() => ctx.editor.chain().focus().toggleCodeBlock().run()}
         >
-          <Icon>
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="m10 10-2 2 2 2M14 10l2 2-2 2" />
-          </Icon>
+          <SquareCode />
         </MenuToggle>
       </Show>
     </ButtonGroup>
@@ -222,10 +208,7 @@ export function HistoryButtons(props: { state: MenuState }) {
         onMouseDown={keepSelection}
         onClick={() => ctx.editor.chain().focus().undo().run()}
       >
-        <Icon>
-          <path d="M9 14 4 9l5-5" />
-          <path d="M4 9h11a5 5 0 0 1 0 10h-3" />
-        </Icon>
+        <Undo2 />
       </Button>
       <Button
         variant="ghost"
@@ -236,10 +219,7 @@ export function HistoryButtons(props: { state: MenuState }) {
         onMouseDown={keepSelection}
         onClick={() => ctx.editor.chain().focus().redo().run()}
       >
-        <Icon>
-          <path d="m15 14 5-5-5-5" />
-          <path d="M20 9H9a5 5 0 0 0 0 10h3" />
-        </Icon>
+        <Redo2 />
       </Button>
     </ButtonGroup>
   );

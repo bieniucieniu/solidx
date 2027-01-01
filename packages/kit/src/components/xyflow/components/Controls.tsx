@@ -1,3 +1,6 @@
+import Maximize from "@lucide/solid/icons/maximize";
+import Minus from "@lucide/solid/icons/minus";
+import Plus from "@lucide/solid/icons/plus";
 import { useFlow } from "../context";
 
 export function Controls() {
@@ -17,7 +20,7 @@ export function Controls() {
         disabled={flow.transform[2] >= flow.maxZoom}
         onClick={() => void flow.zoomIn()}
       >
-        <PlusIcon />
+        <Plus />
       </button>
       <button
         type="button"
@@ -26,7 +29,7 @@ export function Controls() {
         disabled={flow.transform[2] <= flow.minZoom}
         onClick={() => void flow.zoomOut()}
       >
-        <MinusIcon />
+        <Minus />
       </button>
       <button
         type="button"
@@ -34,32 +37,8 @@ export function Controls() {
         aria-label="fit view"
         onClick={() => void flow.fitView()}
       >
-        <FitIcon />
+        <Maximize />
       </button>
     </div>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-      <path d="M14 14V8h4v6h6v4h-6v6h-4v-6H8v-4z" />
-    </svg>
-  );
-}
-
-function MinusIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-      <path d="M8 14h16v4H8z" />
-    </svg>
-  );
-}
-
-function FitIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-      <path d="M4 12V4h8v4h4V4h8v8h-4v4h4v8h-8v-4h-4v4H4v-8h4v-4zm4-4H8v4h4V8zm12 0h-4v4h4V8zM8 20v4h4v-4zm16 4v-4h-4v4z" />
-    </svg>
   );
 }

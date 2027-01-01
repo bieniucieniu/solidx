@@ -1,3 +1,5 @@
+import Terminal from "@lucide/solid/icons/terminal";
+import TextWrap from "@lucide/solid/icons/text-wrap";
 import {
   Button,
   CodeBlock,
@@ -35,42 +37,6 @@ const logs = Array.from(
   (_, index) => `[12:00:${String(index).padStart(2, "0")}] request ${index + 1} ok`,
 ).join("\n");
 
-function TerminalIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m4 17 6-6-6-6" />
-      <path d="M12 19h8" />
-    </svg>
-  );
-}
-
-function WrapIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M3 6h18" />
-      <path d="M3 12h15a3 3 0 1 1 0 6h-4" />
-      <path d="m16 16-2 2 2 2" />
-      <path d="M3 18h7" />
-    </svg>
-  );
-}
-
 export function CodeBlockDemo() {
   const highlighted = createHighlightedCode(
     () => component,
@@ -85,7 +51,7 @@ export function CodeBlockDemo() {
         <CodeBlock>
           <CodeBlockHeader>
             <CodeBlockTitle>
-              <TerminalIcon />
+              <Terminal />
               Terminal
             </CodeBlockTitle>
             <CodeBlockActions>
@@ -154,7 +120,7 @@ export function CodeBlockDemo() {
                   setWrap(!wrap());
                 }}
               >
-                <WrapIcon />
+                <TextWrap />
               </Button>
               <CodeBlockCopyButton value={longLine} />
             </CodeBlockActions>

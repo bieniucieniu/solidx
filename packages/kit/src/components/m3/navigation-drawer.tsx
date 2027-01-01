@@ -9,7 +9,7 @@ import {
 import { type JSX, type ValidComponent } from "@solidjs/web";
 import { type ComponentProps, omit } from "solid-js";
 import { dynamic } from "@solidjs/web";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 /** Standard (always visible) drawer: a 360px column of destinations. */
 export function NavigationDrawer(props: JSX.HTMLAttributes<HTMLElement>) {
@@ -113,7 +113,7 @@ export function ModalNavigationDrawerOverlay(
   return (
     <DrawerBackdropPrimitive
       {...props}
-      class={partClass("fixed inset-0 z-50 bg-scrim/32", props.class)}
+      class={pcn("fixed inset-0 z-50 bg-scrim/32", props.class)}
     />
   );
 }
@@ -122,7 +122,7 @@ export function ModalNavigationDrawerContent(props: ComponentProps<typeof Drawer
   return (
     <DrawerContentPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "z-50 h-full flex w-90 max-w-[calc(100%-3.5rem)] flex-col gap-0.5 overflow-y-auto rounded-e-large bg-surface-container-low p-3 text-on-surface-variant shadow-level-1 outline-none",
         props.class,
       )}

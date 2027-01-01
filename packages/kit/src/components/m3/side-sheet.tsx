@@ -1,3 +1,4 @@
+import X from "@lucide/solid/icons/x";
 import {
   Dialog as DialogRootPrimitive,
   DialogClose as DialogClosePrimitive,
@@ -9,7 +10,7 @@ import {
 } from "@ui-sdk/solid/dialog";
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps, omit } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 /** Modal side sheet (ui-sdk dialog). */
 export function SideSheet(props: ComponentProps<typeof DialogRootPrimitive>) {
@@ -20,7 +21,7 @@ export function SideSheetOverlay(props: ComponentProps<typeof DialogBackdropPrim
   return (
     <DialogBackdropPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "fixed inset-0 z-50 bg-scrim/32 transition-opacity duration-300 data-starting-style:opacity-0 data-ending-style:opacity-0",
         props.class,
       )}
@@ -42,7 +43,7 @@ export function SideSheetContent(
   return (
     <DialogContentPrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         [
           "fixed inset-y-0 z-50 m-0 flex h-full max-h-none w-[calc(100%-3.5rem)] max-w-100 flex-col bg-surface-container-low text-on-surface shadow-level-1 outline-none transition-transform duration-500 ease-default-spatial data-ending-style:duration-200",
           sideClasses[props.side ?? "end"],
@@ -67,7 +68,7 @@ export function SideSheetTitle(props: ComponentProps<typeof DialogTitlePrimitive
   return (
     <DialogTitlePrimitive
       {...props}
-      class={partClass("flex-1 typescale-title-large text-on-surface-variant", props.class)}
+      class={pcn("flex-1 typescale-title-large text-on-surface-variant", props.class)}
     />
   );
 }
@@ -76,7 +77,7 @@ export function SideSheetDescription(props: ComponentProps<typeof DialogDescript
   return (
     <DialogDescriptionPrimitive
       {...props}
-      class={partClass("px-6 typescale-body-medium text-on-surface-variant", props.class)}
+      class={pcn("px-6 typescale-body-medium text-on-surface-variant", props.class)}
     />
   );
 }
@@ -111,16 +112,12 @@ export function SideSheetClose(props: ComponentProps<typeof DialogClosePrimitive
     <DialogClosePrimitive
       aria-label="Close"
       {...props}
-      class={partClass(
+      class={pcn(
         "relative flex size-10 cursor-pointer items-center justify-center rounded-full text-on-surface-variant state-layer focus-ring [&_svg]:size-6",
         props.class,
       )}
     >
-      {props.children ?? (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-        </svg>
-      )}
+      {props.children ?? <X />}
     </DialogClosePrimitive>
   );
 }

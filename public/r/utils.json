@@ -2,12 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
   "title": "cn",
-  "description": "clsx + tailwind-merge class helper.",
-  "dependencies": ["clsx", "tailwind-merge"],
+  "description": "cn class helper.",
+  "dependencies": ["cn"],
   "files": [
     {
       "path": "packages/kit/src/lib/utils.ts",
-      "content": "import { type ClassValue, clsx } from \"clsx\";\n\nexport type { ClassValue };\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\n/** A ui-sdk part's `class`: class names, or a function of the part's state that returns them. */\nexport type PartClass<State> = ClassValue | ((state: State) => ClassValue);\n\n/**\n * Merges a part's own classes with the `class` a caller passed, which may be a function of the\n * part's state. Pass the result as the part's `class`; ui-sdk calls it with the current state.\n */\nexport function partClass<State>(\n  base: ClassValue | ((state: State) => ClassValue),\n  extra: PartClass<State> | undefined,\n): (state: State) => string {\n  return (state) =>\n    cn(\n      typeof base === \"function\" ? base(state) : base,\n      typeof extra === \"function\" ? extra(state) : extra,\n    );\n}\n\n/**\n * Enter and exit motion for anchored popups (popover, tooltip, menus). ui-sdk sets\n * `data-starting-style` on the first frame and `data-ending-style` while closing, and waits for\n * the transition before it unmounts.\n */\nexport const popupMotion =\n  \"origin-(--transform-origin) transition-[opacity,scale] duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0\";\n",
+      "content": "import { cn as cnImport, type ClassValue } from \"cn\";\n\nexport type { ClassValue };\n\nexport function cn(...inputs: ClassValue[]) {\n  return cnImport(inputs);\n}\n\n/** A ui-sdk part's `class`: class names, or a function of the part's state that returns them. */\nexport type PartClass<State> = ClassValue | ((state: State) => ClassValue);\n\n/**\n * Merges a part's own classes with the `class` a caller passed, which may be a function of the\n * part's state. Pass the result as the part's `class`; ui-sdk calls it with the current state.\n */\nexport function pcn<State>(\n  ...inputs: (ClassValue | ((state: State) => ClassValue))[]\n): (state: State) => string {\n  return (state) => cn(inputs.map((it) => (typeof it === \"function\" ? it(state) : it)));\n}\n\n/**\n * Enter and exit motion for anchored popups (popover, tooltip, menus). ui-sdk sets\n * `data-starting-style` on the first frame and `data-ending-style` while closing, and waits for\n * the transition before it unmounts.\n */\nexport const popupMotion =\n  \"origin-(--transform-origin) transition-[opacity,scale] duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0\";\n",
       "type": "registry:lib",
       "target": "@lib/utils.ts"
     }

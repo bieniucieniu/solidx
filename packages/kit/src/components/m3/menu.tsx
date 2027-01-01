@@ -1,3 +1,5 @@
+import Check from "@lucide/solid/icons/check";
+import ChevronRight from "@lucide/solid/icons/chevron-right";
 import {
   Menu as MenuRootPrimitive,
   MenuCheckboxItem as MenuCheckboxItemPrimitive,
@@ -16,7 +18,7 @@ import {
 } from "@ui-sdk/solid/menu";
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass, popupMotion } from "@/lib/utils";
+import { cn, pcn, popupMotion } from "@/lib/utils";
 
 const surfaceClass = [
   "z-50 flex max-h-(--available-height) min-w-28 max-w-70 flex-col gap-0.5 overflow-y-auto rounded-large bg-surface-container p-1 text-on-surface shadow-level-2 outline-none",
@@ -50,30 +52,12 @@ export function Menu(props: MenuProps) {
   return <MenuRootPrimitive {...props} />;
 }
 
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-    </svg>
-  );
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="ml-auto">
-      <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-    </svg>
-  );
-}
-
 export function MenuContent(props: MenuContentProps) {
-  return (
-    <MenuContentPrimitive sideOffset={4} {...props} class={partClass(surfaceClass, props.class)} />
-  );
+  return <MenuContentPrimitive sideOffset={4} {...props} class={pcn(surfaceClass, props.class)} />;
 }
 
 export function MenuItem(props: MenuItemProps) {
-  return <MenuItemPrimitive {...props} class={partClass(itemClass, props.class)} />;
+  return <MenuItemPrimitive {...props} class={pcn(itemClass, props.class)} />;
 }
 
 /** Leading icon slot, in on-surface-variant. */
@@ -107,8 +91,8 @@ export function MenuItemDescription(props: MenuItemDescriptionProps) {
 
 export function MenuItemIndicator(props: MenuItemIndicatorProps) {
   return (
-    <MenuItemIndicatorPrimitive {...props} class={partClass("ml-auto flex shrink-0", props.class)}>
-      {props.children ?? <CheckIcon />}
+    <MenuItemIndicatorPrimitive {...props} class={pcn("ml-auto flex shrink-0", props.class)}>
+      {props.children ?? <Check />}
     </MenuItemIndicatorPrimitive>
   );
 }
@@ -128,38 +112,30 @@ export function MenuCheckboxItem(props: MenuCheckboxItemProps) {
   return (
     <MenuCheckboxItemPrimitive
       {...props}
-      class={partClass([itemClass, selectableItemClass], props.class)}
+      class={pcn([itemClass, selectableItemClass], props.class)}
     />
   );
 }
 
 export function MenuRadioGroup(props: MenuRadioGroupProps) {
-  return (
-    <MenuRadioGroupPrimitive {...props} class={partClass("flex flex-col gap-0.5", props.class)} />
-  );
+  return <MenuRadioGroupPrimitive {...props} class={pcn("flex flex-col gap-0.5", props.class)} />;
 }
 
 export function MenuRadioItem(props: MenuRadioItemProps) {
   return (
-    <MenuRadioItemPrimitive
-      {...props}
-      class={partClass([itemClass, selectableItemClass], props.class)}
-    />
+    <MenuRadioItemPrimitive {...props} class={pcn([itemClass, selectableItemClass], props.class)} />
   );
 }
 
 export function MenuGroup(props: MenuGroupProps) {
-  return <MenuGroupPrimitive {...props} class={partClass("flex flex-col gap-0.5", props.class)} />;
+  return <MenuGroupPrimitive {...props} class={pcn("flex flex-col gap-0.5", props.class)} />;
 }
 
 export function MenuGroupLabel(props: MenuGroupLabelProps) {
   return (
     <MenuGroupLabelPrimitive
       {...props}
-      class={partClass(
-        "px-3 pt-2 pb-1 typescale-label-medium text-on-surface-variant",
-        props.class,
-      )}
+      class={pcn("px-3 pt-2 pb-1 typescale-label-medium text-on-surface-variant", props.class)}
     />
   );
 }
@@ -168,23 +144,23 @@ export function MenuSubTrigger(props: MenuSubTriggerProps) {
   return (
     <MenuSubTriggerPrimitive
       {...props}
-      class={partClass([itemClass, "data-open:bg-on-surface/8"], props.class)}
+      class={pcn([itemClass, "data-open:bg-on-surface/8"], props.class)}
     >
       {props.children}
-      <ChevronRightIcon />
+      <ChevronRight class="ml-auto" />
     </MenuSubTriggerPrimitive>
   );
 }
 
 export function MenuSubContent(props: MenuSubContentProps) {
-  return <MenuSubContentPrimitive {...props} class={partClass(surfaceClass, props.class)} />;
+  return <MenuSubContentPrimitive {...props} class={pcn(surfaceClass, props.class)} />;
 }
 
 export function MenuSeparator(props: MenuSeparatorProps) {
   return (
     <MenuSeparatorPrimitive
       {...props}
-      class={partClass("mx-3 my-1 h-px border-none bg-outline-variant", props.class)}
+      class={pcn("mx-3 my-1 h-px border-none bg-outline-variant", props.class)}
     />
   );
 }

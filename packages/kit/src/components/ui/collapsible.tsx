@@ -1,3 +1,4 @@
+import ChevronDown from "@lucide/solid/icons/chevron-down";
 import type { JSX } from "@solidjs/web";
 import {
   Collapsible as CollapsiblePrimitive,
@@ -5,7 +6,7 @@ import {
   CollapsibleTrigger as CollapsibleTriggerPrimitive,
 } from "@ui-sdk/solid/collapsible";
 import { type ComponentProps } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export function Collapsible(props: ComponentProps<typeof CollapsiblePrimitive>) {
   return <CollapsiblePrimitive {...props} />;
@@ -15,22 +16,13 @@ export function CollapsibleTrigger(props: ComponentProps<typeof CollapsibleTrigg
   return (
     <CollapsibleTriggerPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "group/collapsible-trigger inline-flex items-center gap-2 rounded-md text-xs/relaxed font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50",
         props.class,
       )}
     >
       {props.children as JSX.Element}
-      <svg
-        viewBox="0 0 24 24"
-        class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-open/collapsible-trigger:rotate-180"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+      <ChevronDown class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-open/collapsible-trigger:rotate-180" />
     </CollapsibleTriggerPrimitive>
   );
 }

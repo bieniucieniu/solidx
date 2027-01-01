@@ -8,7 +8,7 @@ import { Input as TextFieldInputPrimitive } from "@ui-sdk/solid/input";
 import { Textarea as TextFieldTextAreaPrimitive } from "@ui-sdk/solid/textarea";
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps, createContext, omit, useContext } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export type TextFieldVariant = "filled" | "outlined";
 
@@ -38,7 +38,7 @@ export function TextField(props: TextFieldProps) {
       <TextFieldPrimitive
         data-variant={props.variant ?? "filled"}
         {...rest}
-        class={partClass("group/text-field flex w-full flex-col", props.class)}
+        class={pcn("group/text-field flex w-full flex-col", props.class)}
       />
     </TextFieldContext>
   );
@@ -83,7 +83,7 @@ export function TextFieldLabel(props: TextFieldLabelProps) {
   return (
     <TextFieldLabelPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "pointer-events-none absolute top-1/2 left-4 z-10 max-w-[calc(100%-2rem)] origin-left -translate-y-1/2 truncate typescale-body-large text-on-surface-variant motion-fast group-focus-within/field:text-primary group-has-[textarea]/field:top-7 group-has-data-[slot=text-field-leading]/field:left-13 group-data-invalid/text-field:text-error group-data-disabled/text-field:text-on-surface/38",
           labelVariantClasses[context.variant],
@@ -108,7 +108,7 @@ export function TextFieldInput(props: TextFieldInputProps) {
     <TextFieldInputPrimitive
       placeholder=" "
       {...props}
-      class={partClass([inputBase, inputVariantClasses[context.variant]], props.class)}
+      class={pcn([inputBase, inputVariantClasses[context.variant]], props.class)}
     />
   );
 }
@@ -119,7 +119,7 @@ export function TextFieldTextArea(props: TextFieldTextAreaProps) {
     <TextFieldTextAreaPrimitive
       placeholder=" "
       {...props}
-      class={partClass(
+      class={pcn(
         [inputBase, inputVariantClasses[context.variant], "min-h-28 resize-y"],
         props.class,
       )}
@@ -159,7 +159,7 @@ export function TextFieldDescription(props: TextFieldDescriptionProps) {
   return (
     <TextFieldDescriptionPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "px-4 pt-1 typescale-body-small text-on-surface-variant group-data-disabled/text-field:text-on-surface/38",
         props.class,
       )}
@@ -171,7 +171,7 @@ export function TextFieldErrorMessage(props: TextFieldErrorMessageProps) {
   return (
     <TextFieldErrorMessagePrimitive
       {...props}
-      class={partClass("px-4 pt-1 typescale-body-small text-error", props.class)}
+      class={pcn("px-4 pt-1 typescale-body-small text-error", props.class)}
     />
   );
 }

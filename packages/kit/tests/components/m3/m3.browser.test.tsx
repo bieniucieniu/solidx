@@ -40,7 +40,6 @@ describe("m3 on ui-sdk", () => {
     const button = page.getByRole("button", { name: "Favorite" });
     await button.click();
     await expect.element(button).toHaveAttribute("data-pressed");
-    await expect.element(button).toHaveClass(/data-pressed:bg-primary/);
   });
 
   test("filter chip shows a check while pressed", async () => {

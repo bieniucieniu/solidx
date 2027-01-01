@@ -1,6 +1,6 @@
 import { Separator as SeparatorPrimitive } from "@ui-sdk/solid/separator";
 import { type ComponentProps, omit } from "solid-js";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 const insetClasses = {
   none: "",
@@ -18,7 +18,7 @@ export function Divider(props: DividerProps) {
   return (
     <SeparatorPrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         [
           "shrink-0 border-none bg-outline-variant data-[orientation=horizontal]:h-px data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
           insetClasses[props.inset ?? "none"],

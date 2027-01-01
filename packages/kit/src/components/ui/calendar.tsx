@@ -1,3 +1,5 @@
+import ChevronLeft from "@lucide/solid/icons/chevron-left";
+import ChevronRight from "@lucide/solid/icons/chevron-right";
 import {
   Calendar as CalendarPrimitive,
   CalendarDay as CalendarDayPrimitive,
@@ -11,7 +13,7 @@ import {
 } from "@ui-sdk/solid/calendar";
 import { type ComponentProps, For } from "solid-js";
 import { buttonVariants } from "./button";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 export {
   CalendarMonthSelect,
@@ -49,16 +51,14 @@ export function Calendar(props: ComponentProps<typeof CalendarPrimitive>) {
 
 /** The calendar root, for a custom layout. */
 export function CalendarRoot(props: ComponentProps<typeof CalendarPrimitive>) {
-  return (
-    <CalendarPrimitive {...props} class={partClass("flex w-fit flex-col gap-3 p-3", props.class)} />
-  );
+  return <CalendarPrimitive {...props} class={pcn("flex w-fit flex-col gap-3 p-3", props.class)} />;
 }
 
 export function CalendarHeading(props: ComponentProps<typeof CalendarHeadingPrimitive>) {
   return (
     <CalendarHeadingPrimitive
       {...props}
-      class={partClass("text-sm font-medium text-foreground select-none", props.class)}
+      class={pcn("text-sm font-medium text-foreground select-none", props.class)}
     />
   );
 }
@@ -74,60 +74,30 @@ export function CalendarPrevious(props: ComponentProps<typeof CalendarPreviousPr
     <CalendarPreviousPrimitive
       aria-label="Previous month"
       {...props}
-      class={partClass(navClass, props.class)}
+      class={pcn(navClass, props.class)}
     >
-      {props.children ?? (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      )}
+      {props.children ?? <ChevronLeft />}
     </CalendarPreviousPrimitive>
   );
 }
 
 export function CalendarNext(props: ComponentProps<typeof CalendarNextPrimitive>) {
   return (
-    <CalendarNextPrimitive
-      aria-label="Next month"
-      {...props}
-      class={partClass(navClass, props.class)}
-    >
-      {props.children ?? (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m9 18 6-6-6-6" />
-        </svg>
-      )}
+    <CalendarNextPrimitive aria-label="Next month" {...props} class={pcn(navClass, props.class)}>
+      {props.children ?? <ChevronRight />}
     </CalendarNextPrimitive>
   );
 }
 
 export function CalendarGrid(props: ComponentProps<typeof CalendarGridPrimitive>) {
-  return (
-    <CalendarGridPrimitive {...props} class={partClass("w-full border-collapse", props.class)} />
-  );
+  return <CalendarGridPrimitive {...props} class={pcn("w-full border-collapse", props.class)} />;
 }
 
 export function CalendarWeekday(props: ComponentProps<typeof CalendarWeekdayPrimitive>) {
   return (
     <CalendarWeekdayPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "w-7 pb-1 text-[0.7rem] font-normal text-muted-foreground select-none",
         props.class,
       )}
@@ -140,7 +110,7 @@ export function CalendarDay(props: ComponentProps<typeof CalendarDayPrimitive>) 
   return (
     <CalendarDayPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "size-7 rounded-md p-0 text-center text-xs font-normal tabular-nums transition-colors outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30",
           "data-today:font-medium data-outside:text-muted-foreground data-unavailable:text-muted-foreground data-unavailable:line-through data-disabled:pointer-events-none data-disabled:opacity-50",

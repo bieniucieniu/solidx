@@ -1,7 +1,9 @@
+import Check from "@lucide/solid/icons/check";
+import X from "@lucide/solid/icons/x";
 import { Toggle as ToggleButtonPrimitive } from "@ui-sdk/solid/toggle";
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps, Show, omit } from "solid-js";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 // Text nodes are invisible to selectors, so an icon next to plain text is both :first-child and
 // :last-child. A lone icon counts as leading; a trailing icon needs an element before it (a leading
@@ -51,14 +53,6 @@ export function SuggestionChip(props: ChipProps) {
   );
 }
 
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-4.5">
-      <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-    </svg>
-  );
-}
-
 type FilterChipProps = ComponentProps<typeof ToggleButtonPrimitive> & { elevated?: boolean };
 
 /**
@@ -70,7 +64,7 @@ export function FilterChip(props: FilterChipProps) {
   return (
     <ToggleButtonPrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         [
           chipBase,
           surface(props.elevated),
@@ -83,7 +77,7 @@ export function FilterChip(props: FilterChipProps) {
         <>
           {/* Mounted only while pressed: a hidden icon would still match the start-padding rule. */}
           <Show when={state.pressed}>
-            <CheckIcon />
+            <Check class="size-4.5" />
           </Show>
           {/* Plain children only; the check mark is prepended, so a render function is not supported. */}
           {props.children as JSX.Element}
@@ -125,11 +119,7 @@ export function InputChipRemove(props: JSX.ButtonHTMLAttributes<HTMLButtonElemen
         props.class,
       )}
     >
-      {props.children ?? (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-        </svg>
-      )}
+      {props.children ?? <X />}
     </button>
   );
 }

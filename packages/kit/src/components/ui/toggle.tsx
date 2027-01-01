@@ -1,6 +1,6 @@
 import { Toggle as TogglePrimitive } from "@ui-sdk/solid/toggle";
 import { type ComponentProps, omit } from "solid-js";
-import { type ClassValue, cn, partClass } from "@/lib/utils";
+import { type ClassValue, cn, pcn } from "@/lib/utils";
 
 const toggleVariantClasses = {
   default: "bg-transparent",
@@ -41,10 +41,7 @@ export function Toggle(props: ToggleProps) {
       data-variant={props.variant ?? "default"}
       data-size={props.size ?? "default"}
       {...rest}
-      class={partClass(
-        () => toggleVariants({ variant: props.variant, size: props.size }),
-        props.class,
-      )}
+      class={pcn(() => toggleVariants({ variant: props.variant, size: props.size }), props.class)}
     />
   );
 }

@@ -1,22 +1,15 @@
-import type { JSX } from "@solidjs/web";
+import LoaderCircle from "@lucide/solid/icons/loader-circle";
+import type { ComponentProps } from "solid-js";
 
 import { cn } from "@/lib/utils";
 
-export function Spinner(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
+export function Spinner(props: ComponentProps<typeof LoaderCircle>) {
   return (
-    <svg
+    <LoaderCircle
       role="status"
       aria-label="Loading"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
       {...props}
       class={cn("size-4 shrink-0 animate-spin", props.class)}
-    >
-      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-    </svg>
+    />
   );
 }

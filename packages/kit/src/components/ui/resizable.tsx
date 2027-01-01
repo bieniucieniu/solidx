@@ -5,7 +5,7 @@ import {
   ResizablePanel as ResizablePanelPrimitive,
 } from "@ui-sdk/solid/resizable";
 import { type ComponentProps, Show, omit } from "solid-js";
-import { partClass } from "@/lib/utils";
+import { pcn } from "@/lib/utils";
 
 export { createResizableController } from "@ui-sdk/solid/resizable";
 
@@ -14,14 +14,14 @@ export function Resizable(props: ComponentProps<typeof ResizablePrimitive>) {
   return (
     <ResizablePrimitive
       {...props}
-      class={partClass("flex size-full data-[orientation=vertical]:flex-col", props.class)}
+      class={pcn("flex size-full data-[orientation=vertical]:flex-col", props.class)}
     />
   );
 }
 
 /** `defaultSize`, `minSize` and `maxSize` are percentages of the space the panels share. */
 export function ResizablePanel(props: ComponentProps<typeof ResizablePanelPrimitive>) {
-  return <ResizablePanelPrimitive {...props} class={partClass("overflow-hidden", props.class)} />;
+  return <ResizablePanelPrimitive {...props} class={pcn("overflow-hidden", props.class)} />;
 }
 
 export function ResizableHandle(
@@ -32,7 +32,7 @@ export function ResizableHandle(
     <ResizableHandlePrimitive
       aria-label="Resize panels"
       {...rest}
-      class={partClass(
+      class={pcn(
         "relative flex w-px shrink-0 items-center justify-center bg-border p-0 outline-none after:absolute after:inset-y-0 after:left-1/2 after:w-2 after:-translate-x-1/2 focus-visible:ring-2 focus-visible:ring-ring/30 data-dragging:bg-ring data-hovering:bg-ring data-[orientation=vertical]:h-px data-[orientation=vertical]:w-full data-[orientation=vertical]:after:inset-x-0 data-[orientation=vertical]:after:inset-y-auto data-[orientation=vertical]:after:top-1/2 data-[orientation=vertical]:after:left-0 data-[orientation=vertical]:after:h-2 data-[orientation=vertical]:after:w-full data-[orientation=vertical]:after:translate-x-0 data-[orientation=vertical]:after:-translate-y-1/2 [&[data-orientation=vertical]>div]:rotate-90",
         props.class,
       )}

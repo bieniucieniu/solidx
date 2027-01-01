@@ -9,7 +9,7 @@ import {
   outlineWidthClass,
   useButtonGroupStyle,
 } from "./button";
-import { type ClassValue, cn, partClass } from "@/lib/utils";
+import { type ClassValue, cn, pcn } from "@/lib/utils";
 
 const iconButtonBase =
   "group/icon-button relative inline-flex shrink-0 cursor-pointer items-center justify-center select-none state-layer focus-ring motion-fast disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0";
@@ -139,7 +139,7 @@ export function ToggleIconButton(props: ToggleIconButtonProps) {
       data-variant={props.variant ?? "standard"}
       data-size={group.size}
       {...rest}
-      class={partClass(
+      class={pcn(
         () =>
           toggleIconButtonVariants({
             variant: props.variant,

@@ -1,8 +1,9 @@
+import ChevronDown from "@lucide/solid/icons/chevron-down";
 import { MenuTrigger as MenuTriggerPrimitive } from "@ui-sdk/solid/menu";
 import { type JSX } from "@solidjs/web";
 import { type ComponentProps, createContext, omit, useContext } from "solid-js";
 import { type ButtonSize, buttonVariants } from "./button";
-import { cn, partClass } from "@/lib/utils";
+import { cn, pcn } from "@/lib/utils";
 
 export type SplitButtonVariant = "elevated" | "filled" | "tonal" | "outlined";
 
@@ -85,19 +86,6 @@ export function SplitButtonAction(props: JSX.ButtonHTMLAttributes<HTMLButtonElem
   );
 }
 
-function ArrowDropDownIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      class="motion-fast group-data-open/split-trigger:rotate-180"
-    >
-      <path d="M7 10l5 5 5-5z" />
-    </svg>
-  );
-}
-
 type SplitButtonTriggerProps = ComponentProps<typeof MenuTriggerPrimitive>;
 
 /**
@@ -109,7 +97,7 @@ export function SplitButtonTrigger(props: SplitButtonTriggerProps) {
   return (
     <MenuTriggerPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         () =>
           buttonVariants({
             variant: context.variant,
@@ -122,7 +110,9 @@ export function SplitButtonTrigger(props: SplitButtonTriggerProps) {
         props.class,
       )}
     >
-      {props.children ?? <ArrowDropDownIcon />}
+      {props.children ?? (
+        <ChevronDown class="motion-fast group-data-open/split-trigger:rotate-180" />
+      )}
     </MenuTriggerPrimitive>
   );
 }

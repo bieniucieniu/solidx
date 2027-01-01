@@ -1,3 +1,4 @@
+import ChevronDown from "@lucide/solid/icons/chevron-down";
 import type { JSX } from "@solidjs/web";
 import {
   NavigationMenu as NavigationMenuPrimitive,
@@ -10,7 +11,7 @@ import {
   NavigationMenuViewport as NavigationMenuViewportPrimitive,
 } from "@ui-sdk/solid/navigation-menu";
 import { type ComponentProps, Show, omit } from "solid-js";
-import { partClass, popupMotion } from "@/lib/utils";
+import { pcn, popupMotion } from "@/lib/utils";
 
 export { NavigationMenuLinkIcon } from "@ui-sdk/solid/navigation-menu";
 
@@ -28,7 +29,7 @@ export function NavigationMenu(
   return (
     <NavigationMenuPrimitive
       {...rest}
-      class={partClass(
+      class={pcn(
         "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
         props.class,
       )}
@@ -45,16 +46,13 @@ export function NavigationMenuList(props: ComponentProps<typeof NavigationMenuLi
   return (
     <NavigationMenuListPrimitive
       {...props}
-      class={partClass(
-        "group flex flex-1 list-none items-center justify-center gap-0",
-        props.class,
-      )}
+      class={pcn("group flex flex-1 list-none items-center justify-center gap-0", props.class)}
     />
   );
 }
 
 export function NavigationMenuItem(props: ComponentProps<typeof NavigationMenuItemPrimitive>) {
-  return <NavigationMenuItemPrimitive {...props} class={partClass("relative", props.class)} />;
+  return <NavigationMenuItemPrimitive {...props} class={pcn("relative", props.class)} />;
 }
 
 export const navigationMenuTriggerStyle =
@@ -64,21 +62,9 @@ export function NavigationMenuTrigger(
   props: ComponentProps<typeof NavigationMenuTriggerPrimitive>,
 ) {
   return (
-    <NavigationMenuTriggerPrimitive
-      {...props}
-      class={partClass(navigationMenuTriggerStyle, props.class)}
-    >
+    <NavigationMenuTriggerPrimitive {...props} class={pcn(navigationMenuTriggerStyle, props.class)}>
       {props.children as JSX.Element}
-      <svg
-        viewBox="0 0 24 24"
-        class="relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+      <ChevronDown class="relative top-px ml-1 size-3 transition duration-300 group-data-open/navigation-menu-trigger:rotate-180" />
     </NavigationMenuTriggerPrimitive>
   );
 }
@@ -93,7 +79,7 @@ export function NavigationMenuContent(
   return (
     <NavigationMenuContentPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "absolute top-0 left-0 w-max p-1.5 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-[motion=from-end]:data-starting-style:translate-x-52 data-[motion=from-start]:data-starting-style:-translate-x-52 data-[motion=to-end]:data-ending-style:translate-x-52 data-[motion=to-start]:data-ending-style:-translate-x-52 data-starting-style:opacity-0 data-ending-style:opacity-0 **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
         props.class,
       )}
@@ -106,7 +92,7 @@ export function NavigationMenuLink(props: ComponentProps<typeof NavigationMenuLi
   return (
     <NavigationMenuLinkPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "flex items-center gap-1.5 rounded-lg p-2 text-xs/relaxed transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:outline-1 aria-[current=page]:bg-muted/50 aria-[current=page]:hover:bg-muted [&_svg:not([class*='size-'])]:size-4",
         props.class,
       )}
@@ -122,7 +108,7 @@ export function NavigationMenuViewport(
     <NavigationMenuViewportPrimitive
       sideOffset={6}
       {...props}
-      class={partClass(
+      class={pcn(
         [
           "z-50 h-(--viewport-height) w-(--viewport-width) overflow-hidden rounded-xl bg-popover text-xs/relaxed text-popover-foreground shadow-md ring-1 ring-foreground/10 transition-[width,height,opacity,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           popupMotion,
@@ -140,7 +126,7 @@ export function NavigationMenuIndicator(
   return (
     <NavigationMenuIndicatorPrimitive
       {...props}
-      class={partClass(
+      class={pcn(
         "absolute top-(--active-item-bottom) left-(--active-item-left) z-10 h-0.5 w-(--active-item-width) bg-foreground opacity-0 transition-all duration-200 data-visible:opacity-100",
         props.class,
       )}
