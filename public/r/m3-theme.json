@@ -3,9 +3,7 @@
   "name": "m3-theme",
   "title": "M3 theme",
   "description": "Material 3 Expressive tokens for Tailwind CSS 4: color roles, typescale-* utilities, shape, elevation, motion, state layer. Copies m3-tokens.css next to your Tailwind CSS file and imports it.",
-  "devDependencies": [
-    "tw-animate-css"
-  ],
+  "devDependencies": ["tw-animate-css"],
   "files": [
     {
       "path": "packages/m3/src/components/m3/tokens.css",
