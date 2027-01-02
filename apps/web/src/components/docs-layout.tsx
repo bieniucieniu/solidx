@@ -6,7 +6,12 @@ import { Footer } from "~/components/footer";
 import { isUnder, type NavItem, type PackageId, packages, sidebars } from "~/nav";
 
 /** A list of links. An item's children show only while its page, or one below it, is open. */
-function NavList(props: { items: NavItem[]; section?: boolean; nested?: boolean }) {
+function NavList(props: {
+  items: NavItem[];
+  section?: boolean;
+  nested?: boolean;
+  onNavigate?: () => void;
+}) {
   const location = useLocation();
   return (
     <ul class="flex flex-col gap-0.5">
@@ -23,11 +28,12 @@ function NavList(props: { items: NavItem[]; section?: boolean; nested?: boolean 
                   : "data-active:aria-[current=page]:bg-muted data-active:aria-[current=page]:font-bold",
               ]}
               variant="link"
+              onClick={() => props.onNavigate?.()}
               children={item.title}
               render={(props) => <a href={item.href} {...props} />}
             />
             <Show when={isUnder(location.pathname, item) && item.children}>
-              {(children) => <NavList items={children()} nested />}
+              {(children) => <NavList items={children()} nested onNavigate={props.onNavigate} />}
             </Show>
           </li>
         )}
@@ -46,7 +52,7 @@ function NavGroup(props: {
   return (
     <div class="flex flex-col gap-0.5">
       <h2 class="px-2 pb-1 text-xs font-bold">{props.title}</h2>
-      <NavList items={props.items} section={props.section} />
+      <NavList items={props.items} section={props.section} onNavigate={props.onNavigate} />
     </div>
   );
 }
