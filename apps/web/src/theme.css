@@ -48,6 +48,11 @@
   --ring: var(--ink);
 }
 
+/* `--radius-full` is computed on :root, where `--radius` is 0. M3 keeps its pills. */
+[data-m3] {
+  --radius-full: calc(infinity * 1px);
+}
+
 /*
  * The ground: a checker of squares tilted 45deg, with stepped pixel edges. Each 104px tile is a
  * 13x13 grid of 8px blocks. The diamond is 13 wide and 13 tall, so it touches all four neighbours.
