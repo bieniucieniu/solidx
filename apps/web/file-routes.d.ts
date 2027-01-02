@@ -485,9 +485,45 @@ declare module "virtual:file-routes" {
       $$route?: undefined;
     },
     {
-      path: "/ui/form";
+      path: "/ui/form/checkbox-field";
       page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form"), Extract<"default", keyof typeof import("./src/routes/ui/form")>>>;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/checkbox-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/checkbox-field")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form/";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/index"), Extract<"default", keyof typeof import("./src/routes/ui/form/index")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form/radio-group-field";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/radio-group-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/radio-group-field")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form/select-field";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/select-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/select-field")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form/switch-field";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/switch-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/switch-field")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form/text-field";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/text-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/text-field")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/ui/form/textarea-field";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/textarea-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/textarea-field")>>>;
       $$route?: undefined;
     },
     {
@@ -1060,14 +1096,6 @@ declare module "virtual:file-routes" {
           children?: undefined;
         },
         {
-          path: "/form";
-          id: "/form";
-          page: true;
-          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form"), Extract<"default", keyof typeof import("./src/routes/ui/form")>>>;
-          $$route?: undefined;
-          children?: undefined;
-        },
-        {
           path: "/item";
           id: "/item";
           page: true;
@@ -1112,6 +1140,14 @@ declare module "virtual:file-routes" {
           id: "/field";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/field"), Extract<"default", keyof typeof import("./src/routes/ui/field")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/form/";
+          id: "/form/";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/index"), Extract<"default", keyof typeof import("./src/routes/ui/form/index")>>>;
           $$route?: undefined;
           children?: undefined;
         },
@@ -1460,10 +1496,58 @@ declare module "virtual:file-routes" {
           children?: undefined;
         },
         {
+          path: "/form/text-field";
+          id: "/form/text-field";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/text-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/text-field")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
           path: "/navigation-menu";
           id: "/navigation-menu";
           page: true;
           $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/navigation-menu"), Extract<"default", keyof typeof import("./src/routes/ui/navigation-menu")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/form/select-field";
+          id: "/form/select-field";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/select-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/select-field")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/form/switch-field";
+          id: "/form/switch-field";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/switch-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/switch-field")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/form/checkbox-field";
+          id: "/form/checkbox-field";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/checkbox-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/checkbox-field")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/form/textarea-field";
+          id: "/form/textarea-field";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/textarea-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/textarea-field")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/form/radio-group-field";
+          id: "/form/radio-group-field";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/ui/form/radio-group-field"), Extract<"default", keyof typeof import("./src/routes/ui/form/radio-group-field")>>>;
           $$route?: undefined;
           children?: undefined;
         }

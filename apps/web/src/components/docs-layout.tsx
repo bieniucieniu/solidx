@@ -1,13 +1,40 @@
+import { Button } from "@/components/ui/button";
+import { useLocation } from "@solidjs/router";
 import type { JSX } from "@solidjs/web";
-import { For, onSettled } from "solid-js";
+import { For, onSettled, Show } from "solid-js";
 import { Footer } from "~/components/footer";
-import { navLink } from "~/components/links";
-import { type NavItem, type PackageId, packages, sidebars } from "~/nav";
+import { isUnder, type NavItem, type PackageId, packages, sidebars } from "~/nav";
 
-const itemClass = [
-  navLink,
-  "flex h-8 w-fit items-center px-2 text-sm lg:h-[1.875rem] lg:text-[0.8rem]",
-];
+/** A list of links. An item's children show only while its page, or one below it, is open. */
+function NavList(props: { items: NavItem[]; section?: boolean; nested?: boolean }) {
+  const location = useLocation();
+  return (
+    <ul class="flex flex-col gap-0.5">
+      <For each={props.items}>
+        {(item) => (
+          <li class="flex flex-col gap-0.5">
+            {/* The router sets both attributes. */}
+            <Button
+              class={[
+                "w-full justify-start",
+                props.nested && "pl-6",
+                props.section
+                  ? "data-active:bg-muted data-active:font-bold"
+                  : "data-active:aria-[current=page]:bg-muted data-active:aria-[current=page]:font-bold",
+              ]}
+              variant="link"
+              children={item.title}
+              render={(props) => <a href={item.href} {...props} />}
+            />
+            <Show when={isUnder(location.pathname, item) && item.children}>
+              {(children) => <NavList items={children()} nested />}
+            </Show>
+          </li>
+        )}
+      </For>
+    </ul>
+  );
+}
 
 function NavGroup(props: {
   title: string;
@@ -19,34 +46,13 @@ function NavGroup(props: {
   return (
     <div class="flex flex-col gap-0.5">
       <h2 class="px-2 pb-1 text-xs font-bold">{props.title}</h2>
-      <ul class="flex flex-col gap-0.5">
-        <For each={props.items}>
-          {(item) => (
-            <li>
-              {/* The router sets both attributes. */}
-              <a
-                href={item.href}
-                onClick={() => props.onNavigate?.()}
-                class={[
-                  itemClass,
-                  props.section
-                    ? "data-active:bg-muted data-active:font-bold"
-                    : "aria-[current=page]:bg-muted aria-[current=page]:font-bold",
-                ]}
-              >
-                {item.title}
-              </a>
-            </li>
-          )}
-        </For>
-      </ul>
+      <NavList items={props.items} section={props.section} />
     </div>
   );
 }
 
 /**
  * The packages, then the pages of one package. Used by the sidebar and the mobile menu.
- * The fill is `muted`: `data-m3` pages switch `secondary` to the M3 scheme, chrome included.
  */
 export function DocsNav(props: { pkg?: PackageId; onNavigate?: () => void }) {
   return (

@@ -72,25 +72,67 @@ export default function FormPage() {
           content: () => (
             <>
               <DocsTable
-                head={["Component", "Value", "Layout"]}
+                head={["Component", "Value", "Layout", "Page"]}
                 rows={[
-                  ["TextField", () => <Code>string</Code>, () => <Code>FieldLayout</Code>],
-                  ["TextareaField", () => <Code>string</Code>, () => <Code>FieldLayout</Code>],
-                  ["SelectField", () => "One of the options", () => <Code>FieldLayout</Code>],
+                  [
+                    "TextField",
+                    () => <Code>string</Code>,
+                    () => <Code>FieldLayout</Code>,
+                    () => (
+                      <a class="underline underline-offset-4" href="/ui/form/text-field">
+                        Text field
+                      </a>
+                    ),
+                  ],
+                  [
+                    "TextareaField",
+                    () => <Code>string</Code>,
+                    () => <Code>FieldLayout</Code>,
+                    () => (
+                      <a class="underline underline-offset-4" href="/ui/form/textarea-field">
+                        Textarea field
+                      </a>
+                    ),
+                  ],
+                  [
+                    "SelectField",
+                    () => "One of the options",
+                    () => <Code>FieldLayout</Code>,
+                    () => (
+                      <a class="underline underline-offset-4" href="/ui/form/select-field">
+                        Select field
+                      </a>
+                    ),
+                  ],
                   [
                     "RadioGroupField",
                     () => "One of the options",
                     () => <Code>FieldSetLayout</Code>,
+                    () => (
+                      <a class="underline underline-offset-4" href="/ui/form/radio-group-field">
+                        Radio group field
+                      </a>
+                    ),
                   ],
                   [
                     "CheckboxField",
                     () => <Code>boolean</Code>,
                     () => <Code>FieldChoiceLayout</Code>,
+                    () => (
+                      <a class="underline underline-offset-4" href="/ui/form/checkbox-field">
+                        Checkbox field
+                      </a>
+                    ),
                   ],
                   [
                     "SwitchField",
                     () => <Code>boolean</Code>,
                     () => <Code>FieldHorizontalLayout</Code>,
+                    () => (
+                      <a class="underline underline-offset-4" href="/ui/form/switch-field">
+                        Switch field
+                      </a>
+                    ),
                   ],
                 ]}
               />

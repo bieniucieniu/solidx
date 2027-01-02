@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { createMemo, For } from "solid-js";
 import { DocsArticle } from "~/components/docs-article";
 import { navLink } from "~/components/links";
 import { CodeExample } from "~/components/preview";
@@ -11,30 +11,27 @@ export function PackageIndex(props: {
   snippet: string;
   pages: NavItem[];
 }) {
+  const selections = createMemo(() => [
+    { id: "usage", title: "Usage", content: () => <CodeExample code={props.snippet} /> },
+    {
+      id: "pages",
+      title: "Pages",
+      content: () => (
+        <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          <For each={props.pages}>
+            {(item) => (
+              <li>
+                <a href={item.href} class={navLink}>
+                  {item.title}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+      ),
+    },
+  ]);
   return (
-    <DocsArticle
-      title={props.title}
-      description={props.description}
-      sections={[
-        { id: "usage", title: "Usage", content: () => <CodeExample code={props.snippet} /> },
-        {
-          id: "pages",
-          title: "Pages",
-          content: () => (
-            <ul class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
-              <For each={props.pages}>
-                {(item) => (
-                  <li>
-                    <a href={item.href} class={navLink}>
-                      {item.title}
-                    </a>
-                  </li>
-                )}
-              </For>
-            </ul>
-          ),
-        },
-      ]}
-    />
+    <DocsArticle title={props.title} description={props.description} sections={selections()} />
   );
 }

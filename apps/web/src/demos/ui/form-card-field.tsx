@@ -37,7 +37,7 @@ export function FormCardFieldDemo() {
   });
 
   return (
-    <Form of={form} onSubmit={() => {}} class="max-w-md">
+    <Form of={form} onSubmit={() => { }} class="max-w-md w-full">
       <FieldGroup>
         <Field of={form} path={["backups"]}>
           {(field) => (

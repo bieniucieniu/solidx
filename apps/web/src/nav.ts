@@ -3,6 +3,8 @@ export type PackageId = "ui" | "m3" | "motion" | "xyflow" | "tiptap";
 export type NavItem = {
   title: string;
   href: string;
+  /** Pages below this one. The sidebar shows them only while one of them, or this page, is open. */
+  children?: NavItem[];
 };
 
 export type PackageNav = {
@@ -70,7 +72,18 @@ export const sidebars: Record<PackageId, NavItem[]> = {
     { title: "Empty", href: "/ui/empty" },
     { title: "Field", href: "/ui/field" },
     { title: "Field layout", href: "/ui/field-layout" },
-    { title: "Form", href: "/ui/form" },
+    {
+      title: "Form",
+      href: "/ui/form",
+      children: [
+        { title: "Text field", href: "/ui/form/text-field" },
+        { title: "Textarea field", href: "/ui/form/textarea-field" },
+        { title: "Select field", href: "/ui/form/select-field" },
+        { title: "Radio group field", href: "/ui/form/radio-group-field" },
+        { title: "Checkbox field", href: "/ui/form/checkbox-field" },
+        { title: "Switch field", href: "/ui/form/switch-field" },
+      ],
+    },
     { title: "Hover card", href: "/ui/hover-card" },
     { title: "Input", href: "/ui/input" },
     { title: "Input group", href: "/ui/input-group" },
@@ -171,11 +184,21 @@ export function packageAt(path: string): PackageId | undefined {
   return first in sidebars ? (first as PackageId) : undefined;
 }
 
-/** The pages before and after a path in its package's sidebar. */
+/** Every page of a list in reading order: each one, then its children. */
+export function flattenNav(items: NavItem[]): NavItem[] {
+  return items.flatMap((item) => [item, ...flattenNav(item.children ?? [])]);
+}
+
+/** Whether a path is an item's page or a page below it. */
+export function isUnder(path: string, item: NavItem): boolean {
+  return path === item.href || path.startsWith(`${item.href}/`);
+}
+
+/** The pages before and after a path in its package's sidebar, children included. */
 export function neighbours(path: string): { previous?: NavItem; next?: NavItem } {
   const id = packageAt(path);
   if (!id) return {};
-  const pages = sidebars[id];
+  const pages = flattenNav(sidebars[id]);
   const index = pages.findIndex((item) => item.href === path.replace(/\/$/, ""));
   return index < 0 ? {} : { previous: pages[index - 1], next: pages[index + 1] };
 }

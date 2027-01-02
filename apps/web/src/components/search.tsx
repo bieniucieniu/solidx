@@ -1,13 +1,14 @@
 import Search from "@lucide/solid/icons/search";
-import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogOverlay, DialogTitle } from "@/components/ui/dialog";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
 import { useNavigate } from "@solidjs/router";
-import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
-import { packages, sidebars } from "~/nav";
+import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
+import { flattenNav, packages, sidebars } from "~/nav";
+import { Label } from "@/components/ui/label";
 
 const pages = packages.flatMap((pkg) =>
-  sidebars[pkg.id].map((item) => ({ ...item, group: pkg.title })),
+  flattenNav(sidebars[pkg.id]).map((item) => ({ ...item, group: pkg.title })),
 );
 
 /** The header's search: a button, or Cmd/Ctrl+K, opens a filtered list of every page. */
@@ -66,24 +67,30 @@ export function SiteSearch() {
     } else return;
     event.preventDefault();
   };
+  const id = createUniqueId();
 
   return (
     <>
-      <button
-        type="button"
-        aria-label="Search the docs"
-        aria-haspopup="dialog"
-        onClick={() => changeOpen(true)}
-        class={buttonVariants({
-          variant: "outline",
-          size: "lg",
-          class: "w-8 px-0 md:w-56 md:justify-start md:px-2.5",
-        })}
-      >
-        <Search />
-        <span class="hidden md:inline">Search docs...</span>
-        <Kbd class="ml-auto hidden md:inline-flex">⌘K</Kbd>
-      </button>
+      <InputGroup onClick={() => changeOpen(true)}>
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
+        <Label class="px-1" for={id}>
+          Search docs...
+        </Label>
+        <InputGroupInput
+          id={id}
+          type="button"
+          role="button"
+          aria-label="Search the docs"
+          children="Search docs..."
+          value={query()}
+          class="text-base md:text-sm w-full"
+        />
+        <InputGroupAddon align="inline-end">
+          <Kbd>⌘K</Kbd>
+        </InputGroupAddon>
+      </InputGroup>
       <Dialog open={open()} onOpenChange={changeOpen}>
         <DialogOverlay />
         <DialogContent
@@ -91,27 +98,31 @@ export function SiteSearch() {
           class="top-[15%] translate-y-0 gap-0 p-0 sm:max-w-lg"
         >
           <DialogTitle class="sr-only">Search the docs</DialogTitle>
-          <div class="flex items-center gap-2 border-b border-border px-3">
-            <Search class="size-4 shrink-0" />
-            <input
-              type="text"
-              role="combobox"
-              aria-label="Search the docs"
-              aria-expanded="true"
-              aria-controls="search-results"
-              aria-activedescendant={results().length ? `search-result-${active()}` : undefined}
-              autocomplete="off"
-              spellcheck={false}
-              placeholder="Search docs..."
-              value={query()}
-              onInput={(event) => {
-                setQuery(event.currentTarget.value);
-                setActive(0);
-                list?.scrollTo(0, 0);
-              }}
-              onKeyDown={onInputKeyDown}
-              class="h-11 min-w-0 flex-1 bg-transparent text-base outline-none md:text-sm"
-            />
+          <div class="p-1 pb-0">
+            <InputGroup class="h-9">
+              <InputGroupAddon>
+                <Search />
+              </InputGroupAddon>
+              <InputGroupInput
+                type="text"
+                role="combobox"
+                aria-label="Search the docs"
+                aria-expanded="true"
+                aria-controls="search-results"
+                aria-activedescendant={results().length ? `search-result-${active()}` : undefined}
+                autocomplete="off"
+                spellcheck={false}
+                placeholder="Search docs..."
+                value={query()}
+                onInput={(event) => {
+                  setQuery(event.currentTarget.value);
+                  setActive(0);
+                  list?.scrollTo(0, 0);
+                }}
+                onKeyDown={onInputKeyDown}
+                class="text-base md:text-sm"
+              />
+            </InputGroup>
           </div>
           <ul
             ref={(el) => (list = el)}

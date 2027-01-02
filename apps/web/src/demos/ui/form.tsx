@@ -34,7 +34,7 @@ export function FormDemo() {
       onSubmit={(output) => {
         setSaved(JSON.stringify(output, null, 2));
       }}
-      class="max-w-md"
+      class="max-w-md w-full"
     >
       <FieldGroup>
         <Field of={form} path={["email"]}>
