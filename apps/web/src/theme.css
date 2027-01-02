@@ -7,6 +7,7 @@
 
 @theme {
   --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --radius-full: calc(var(--radius) * 999);
 }
 
 :root:root {
