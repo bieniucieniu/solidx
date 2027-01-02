@@ -10,7 +10,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { For, createSignal } from "solid-js";
+import { For, createSignal, untrack } from "solid-js";
 
 type Theme = "light" | "dark";
 type ThemePreference = Theme | "system";
@@ -37,6 +37,7 @@ function readStoredPreference(): ThemePreference {
   try {
     return parsePreference(localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
+    localStorage.removeItem(THEME_STORAGE_KEY);
     // Storage blocked: keep following the OS.
     return "system";
   }
@@ -46,21 +47,21 @@ const isBrowser = typeof document !== "undefined";
 
 // The current theme lives in plain variables too: Solid 2 applies signal writes on the next
 // microtask, and the <html> class must change in the same task as the choice.
-let preferenceValue: ThemePreference = isBrowser ? readStoredPreference() : "system";
 let systemValue: Theme =
   isBrowser && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
-const [preference, setPreference] = createSignal<ThemePreference>(preferenceValue);
+const [preference, setPreference] = createSignal<ThemePreference>(
+  isBrowser ? readStoredPreference() : "system",
+);
 
-function applyTheme() {
+function applyTheme(preferenceValue: ThemePreference = untrack(preference)) {
   const theme = preferenceValue === "system" ? systemValue : preferenceValue;
   document.documentElement.classList.toggle("dark", theme === "dark");
 }
 
 function setThemePreference(next: ThemePreference) {
-  preferenceValue = next;
   setPreference(next);
-  applyTheme();
+  applyTheme(next);
   try {
     if (next === "system") localStorage.removeItem(THEME_STORAGE_KEY);
     else localStorage.setItem(THEME_STORAGE_KEY, next);
@@ -79,8 +80,7 @@ if (isBrowser) {
   // Keep other open tabs in step when the choice changes in one of them.
   window.addEventListener("storage", (event) => {
     if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
-    preferenceValue = parsePreference(event.newValue);
-    setPreference(preferenceValue);
+    setPreference(parsePreference(event.newValue));
     applyTheme();
   });
 }
