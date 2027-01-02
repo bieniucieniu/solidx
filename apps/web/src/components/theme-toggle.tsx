@@ -37,7 +37,6 @@ function readStoredPreference(): ThemePreference {
   try {
     return parsePreference(localStorage.getItem(THEME_STORAGE_KEY));
   } catch {
-    localStorage.removeItem(THEME_STORAGE_KEY);
     // Storage blocked: keep following the OS.
     return "system";
   }
@@ -80,8 +79,9 @@ if (isBrowser) {
   // Keep other open tabs in step when the choice changes in one of them.
   window.addEventListener("storage", (event) => {
     if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
-    setPreference(parsePreference(event.newValue));
-    applyTheme();
+    const next = parsePreference(event.newValue);
+    setPreference(next);
+    applyTheme(next);
   });
 }
 
