@@ -7,7 +7,6 @@
 
 @theme {
   --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
-  --radius-xs: 0;
 }
 
 :root:root {
@@ -26,14 +25,17 @@
 
 /* ui theme */
 :root:root {
-  --radius: 4px;
+  --radius: 0px;
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
+  /* tokens.css points primary and secondary at M3 inside [data-m3]. */
+  --primary: var(--ink);
   --primary-foreground: var(--paper);
+  --secondary: var(--soft);
   --secondary-foreground: var(--ink);
   --muted: var(--soft);
   --muted-foreground: var(--ink);
@@ -43,12 +45,6 @@
   --border: var(--mid);
   --input: var(--mid);
   --ring: var(--ink);
-}
-
-/* tokens.css points these two at M3 while a [data-m3] page is open. */
-:root:not(:has([data-m3])) {
-  --primary: var(--ink);
-  --secondary: var(--soft);
 }
 
 /*
@@ -72,18 +68,6 @@ html.dark {
  * The rest stays unlayered so it wins over the utilities of the kit's components.
  */
 
-/*
- * Square corners, also where a ui component asks for a pill. Radios stay round, so they don't read
- * as checkboxes. M3 pages are left out: there `--radius: 0px` alone squares the site around them.
- */
-:root:not(:has([data-m3])) :not([role="radio"], [role="radio"] *) {
-  &,
-  &::before,
-  &::after {
-    border-radius: 0 !important;
-  }
-}
-
 /* The ui overlays and cards ask for a 10% ring. */
 [class*="ring-foreground/10"] {
   --tw-ring-color: var(--ink);
@@ -94,7 +78,7 @@ html.dark {
 }
 
 /* A square thumb as tall as its track reads as half a fill. Shrunk, it reads as a knob. */
-:root:not(:has([data-m3])) [class~="group/switch"] > * {
+[class~="group/switch"]:not([data-m3] *) > * {
   scale: 0.7;
 }
 

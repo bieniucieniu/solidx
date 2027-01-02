@@ -134,7 +134,7 @@ Type styles are `typescale-*` rather than `text-*`: `tailwind-merge` reads an un
 
 ### Next to a shadcn theme
 
-`bg-primary` and `bg-secondary` read `--primary` / `--secondary`, the same variables shadcn uses. When an app also loads the `ui` theme (like this repo's web app), add the `m3-theme` item, delete the `--primary` / `--secondary` lines it adds to `src/index.css`, and put `data-m3` on the M3 part of the page. While an element with `data-m3` is mounted, `:root:has([data-m3])` points the two variables at M3, so portals (dialogs, menus, tooltips) follow too.
+`bg-primary` and `bg-secondary` read `--primary` / `--secondary`, the same variables shadcn uses. When an app also loads the `ui` theme (like this repo's web app), add the `m3-theme` item, delete the `--primary` / `--secondary` lines it adds to `src/index.css`, and put `data-m3` on the M3 part of the page. Inside it, `[data-m3]` points the two variables at M3. Dialogs, menus, and tooltips render in place, so they follow too. Content you move out with `container` needs its own `data-m3`.
 
 ### Dynamic color
 

@@ -11,9 +11,11 @@ import {
   createHighlightedCode,
 } from "@/components/ui/code-block";
 import { cn } from "@/lib/utils";
+import { useLocation } from "@solidjs/router";
 import type { JSX } from "@solidjs/web";
-import { createSignal, For } from "solid-js";
+import { createMemo, createSignal, For } from "solid-js";
 import { DocsArticle, type DocsSection } from "~/components/docs-article";
+import { packageAt } from "~/nav";
 
 /** The demo in a bordered card, with the start of its code below. A button shows the rest. */
 export function Preview(props: {
@@ -22,19 +24,21 @@ export function Preview(props: {
   class?: string;
   children: JSX.Element;
 }) {
+  const location = useLocation();
   const [expanded, setExpanded] = createSignal(false);
   return (
-    <div class="flex flex-col overflow-hidden border border-border bg-background">
+    <div class="flex flex-col overflow-hidden border border-border bg-background rounded-lg">
       <div
+        data-m3={packageAt(location.pathname) === "m3" ? "" : undefined}
         class={cn(
-          "flex min-h-72 flex-col justify-center p-6",
-          // Pages in `data-m3` show their demo on a stock M3 surface.
-          "in-data-m3:bg-surface in-data-m3:[font-family:var(--md-ref-typeface-plain)] in-data-m3:text-on-surface in-data-m3:[--radius:0.625rem]",
+          "flex min-h-72 flex-col justify-center items-center p-6",
+          // `data-m3` switches `primary` and `secondary` to M3. The demo sits on a stock M3 surface.
+          "data-m3:bg-surface data-m3:[font-family:var(--md-ref-typeface-plain)] data-m3:text-on-surface data-m3:[--radius:0.625rem]",
           props.class,
         )}
       >
         {/* A plain block, so a lone button keeps its own width. */}
-        <div>{props.children}</div>
+        {props.children}
       </div>
       <div class="relative border-t border-border">
         <CodeExample
@@ -90,28 +94,21 @@ export function DocsPage(props: {
   sections?: DocsSection[];
   children: JSX.Element;
 }) {
+  const selections = createMemo(() => [
+    {
+      id: "preview",
+      title: "Preview",
+      content: () => (
+        <Preview source={props.source} sourceTitle={props.sourceTitle} class={props.previewClass}>
+          {props.children}
+        </Preview>
+      ),
+    },
+    { id: "usage", title: "Usage", content: () => <CodeExample code={props.snippet} /> },
+    ...(props.sections ?? []),
+  ]);
   return (
-    <DocsArticle
-      title={props.title}
-      description={props.description}
-      sections={[
-        {
-          id: "preview",
-          title: "Preview",
-          content: () => (
-            <Preview
-              source={props.source}
-              sourceTitle={props.sourceTitle}
-              class={props.previewClass}
-            >
-              {props.children}
-            </Preview>
-          ),
-        },
-        { id: "usage", title: "Usage", content: () => <CodeExample code={props.snippet} /> },
-        ...(props.sections ?? []),
-      ]}
-    />
+    <DocsArticle title={props.title} description={props.description} sections={selections()} />
   );
 }
 
@@ -143,7 +140,7 @@ export function CodeExample(props: {
       <CodeBlockContent
         wrap={props.wrap}
         tabindex={props.collapsed ? -1 : 0}
-        class={props.collapsed ? "max-h-40 overflow-hidden" : "max-h-[32rem]"}
+        class={props.collapsed ? "max-h-40 overflow-hidden" : "max-h-128"}
       >
         <For each={lines()}>{(line) => <CodeBlockLine>{line}</CodeBlockLine>}</For>
       </CodeBlockContent>

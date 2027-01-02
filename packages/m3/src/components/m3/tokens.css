@@ -8,7 +8,7 @@
  *
  * bg-primary / bg-secondary read --primary / --secondary (the same mapping shadcn uses). theme.css
  * points them at M3 on :root. In an app that also loads a shadcn theme, the M3 values apply only
- * while an element with [data-m3] is on the page.
+ * inside an element with [data-m3].
  */
 
 :root {
@@ -243,13 +243,8 @@
   --md-sys-color-on-tertiary-fixed-variant: #633b48;
 }
 
-:root:has([data-m3]) {
-  --primary: var(--md-sys-color-primary);
-  --secondary: var(--md-sys-color-secondary);
-}
-
-:root:has([data-m3]) .dark,
-:root:has([data-m3]).dark {
+[data-m3],
+[data-m3] .dark {
   --primary: var(--md-sys-color-primary);
   --secondary: var(--md-sys-color-secondary);
 }
